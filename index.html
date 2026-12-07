@@ -62,8 +62,9 @@
 
     .header-top {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
@@ -73,9 +74,27 @@
       letter-spacing: 0.6px;
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      text-align: center;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .status-pill.live {
+      background: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+    }
+
+    .status-pill.offline {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
     }
 
     .search-box {
@@ -533,6 +552,7 @@
 <header>
   <div class="header-top">
     <div class="brand">✈️ ZAŁADUNKI</div>
+    <div id="syncStatus" class="status-pill">Ładowanie...</div>
   </div>
   <div class="search-box">
     <div class="prefix">SP-</div>
@@ -565,8 +585,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v11";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v11";
+  const STORAGE_KEY = "enter_zaladunki_cache_v12";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v12";
 
   let planesDB = [];
   let selectedPlane = null;
@@ -649,6 +669,7 @@
   }
 
   async function loadDatabase() {
+    const statusEl = document.getElementById("syncStatus");
     const footerEl = document.getElementById("footerInfo");
 
     try {
@@ -670,6 +691,8 @@
           localStorage.setItem(STORAGE_KEY, csvText);
           localStorage.setItem(STORAGE_TIME_KEY, nowStr);
         } catch (_) {}
+        statusEl.textContent = "Aktualne";
+        statusEl.className = "status-pill live";
         footerEl.textContent = `Zaktualizowano: ${nowStr} • Samolotów w bazie: ${planesDB.length}`;
         initUI();
         return;
@@ -686,9 +709,13 @@
       const cachedParsed = cached ? parseCSV(cached) : [];
       if (cachedParsed.length > 0) {
         planesDB = cachedParsed;
+        statusEl.textContent = "Offline (kopia)";
+        statusEl.className = "status-pill offline";
         footerEl.textContent = `Tryb offline • Ostatnia synchronizacja: ${cachedTime}`;
         initUI();
       } else {
+        statusEl.textContent = "Błąd CSV";
+        statusEl.className = "status-pill offline";
         footerEl.textContent = `Błąd ładowania: ${err.message || "CSV"}`;
         initUI();
         document.getElementById("appMain").innerHTML = `
