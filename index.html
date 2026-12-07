@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/png" href="ico.png" />
   <link rel="apple-touch-icon" href="ico.png" />
-  <title>Załadunki Samolotów</title>
+  <title>Załadunki</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -62,37 +62,20 @@
 
     .header-top {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       margin-bottom: 12px;
     }
 
     .brand {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.6px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-    }
-
-    .status-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-    }
-
-    .status-pill.live {
-      background: rgba(34, 197, 94, 0.22);
-      color: #86efac;
-    }
-
-    .status-pill.offline {
-      background: rgba(245, 158, 11, 0.25);
-      color: #fde68a;
+      text-align: center;
     }
 
     .search-box {
@@ -549,8 +532,7 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">✈️ ZAŁADUNKI SAMOLOTÓW</div>
-    <div id="syncStatus" class="status-pill">Ładowanie...</div>
+    <div class="brand">✈️ ZAŁADUNKI</div>
   </div>
   <div class="search-box">
     <div class="prefix">SP-</div>
@@ -559,6 +541,7 @@
       type="text"
       maxlength="6"
       placeholder="ENG / EXA"
+      autofocus
       autocomplete="off"
       autocorrect="off"
       autocapitalize="characters"
@@ -582,11 +565,23 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v9";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v9";
+  const STORAGE_KEY = "enter_zaladunki_cache_v11";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v11";
 
   let planesDB = [];
   let selectedPlane = null;
+
+  function focusSearchInput() {
+    const inputEl = document.getElementById("planeInput");
+    if (!inputEl) return;
+    requestAnimationFrame(() => {
+      try {
+        inputEl.focus({ preventScroll: true });
+      } catch (_) {
+        inputEl.focus();
+      }
+    });
+  }
 
   function parseCSV(text) {
     const cleanText = String(text || "").replace(/^\uFEFF/, "").trim();
@@ -654,7 +649,6 @@
   }
 
   async function loadDatabase() {
-    const statusEl = document.getElementById("syncStatus");
     const footerEl = document.getElementById("footerInfo");
 
     try {
@@ -676,8 +670,6 @@
           localStorage.setItem(STORAGE_KEY, csvText);
           localStorage.setItem(STORAGE_TIME_KEY, nowStr);
         } catch (_) {}
-        statusEl.textContent = "Online • Aktualne";
-        statusEl.className = "status-pill live";
         footerEl.textContent = `Zaktualizowano: ${nowStr} • Samolotów w bazie: ${planesDB.length}`;
         initUI();
         return;
@@ -694,13 +686,9 @@
       const cachedParsed = cached ? parseCSV(cached) : [];
       if (cachedParsed.length > 0) {
         planesDB = cachedParsed;
-        statusEl.textContent = "Offline (kopia)";
-        statusEl.className = "status-pill offline";
         footerEl.textContent = `Tryb offline • Ostatnia synchronizacja: ${cachedTime}`;
         initUI();
       } else {
-        statusEl.textContent = "Błąd pliku CSV";
-        statusEl.className = "status-pill offline";
         footerEl.textContent = `Błąd ładowania: ${err.message || "CSV"}`;
         initUI();
         document.getElementById("appMain").innerHTML = `
@@ -752,7 +740,7 @@
     });
   }
 
-  function goHome() {
+  function goHome(shouldFocus = false) {
     const inputEl = document.getElementById("planeInput");
     const clearBtn = document.getElementById("clearBtn");
     selectedPlane = null;
@@ -763,6 +751,9 @@
       renderHomeGrid();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (shouldFocus) {
+      focusSearchInput();
+    }
   }
 
   function renderHomeGrid() {
@@ -876,7 +867,7 @@
         <div class="empty-state">
           <h2>Nie znaleziono: ${fullCode}</h2>
           <p>Sprawdź poprawność liter rejestracji i spróbuj ponownie.</p>
-          <button type="button" class="home-btn" onclick="goHome()">🏠 Powrót na stronę główną</button>
+          <button type="button" class="home-btn" onclick="goHome(true)">🏠 Powrót na stronę główną</button>
         </div>
       `;
       return;
@@ -983,7 +974,7 @@
         <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
           🔄 Odznacz wszystkie pozycje
         </button>
-        <button type="button" class="home-btn" onclick="goHome()">
+        <button type="button" class="home-btn" onclick="goHome(true)">
           🏠 Powrót na stronę główną
         </button>
       </div>
@@ -1001,6 +992,7 @@
     if (planesDB.length > 0) {
       renderHomeGrid();
     }
+    focusSearchInput();
 
     inputEl.addEventListener("input", () => {
       const suffix = normalizeQuery(inputEl.value);
@@ -1031,15 +1023,18 @@
       if (suffix) {
         selectPlane(`SP-${suffix}`);
       } else {
-        inputEl.focus();
+        focusSearchInput();
       }
     });
 
     clearBtn.addEventListener("click", () => {
-      goHome();
-      inputEl.focus();
+      goHome(true);
     });
   }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    focusSearchInput();
+  });
 
   loadDatabase();
 </script>
