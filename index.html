@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Enter Air — Załadunki Samolotów</title>
+  <title>Załadunki Samolotów</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -523,7 +523,8 @@
     const cleanText = text.replace(/^﻿/, "").trim();
     if (!cleanText) return [];
 
-    const lines = cleanText.split(/?
+    const lines = cleanText.split(/
+?
 /);
     const delimiter = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
 
@@ -551,7 +552,8 @@
         } else if (ch === delimiter) {
           curRow.push(curVal.trim());
           curVal = "";
-        } else if (ch === "" && next === "
+        } else if (ch === "
+" && next === "
 ") {
           curRow.push(curVal.trim());
           rows.push(curRow);
@@ -559,7 +561,8 @@
           curVal = "";
           i++;
         } else if (ch === "
-" || ch === "") {
+" || ch === "
+") {
           curRow.push(curVal.trim());
           rows.push(curRow);
           curRow = [];
