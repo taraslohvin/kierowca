@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="ico.png" />
+  <link rel="apple-touch-icon" href="ico.png" />
   <title>Załadunki Samolotów</title>
   <style>
     :root {
@@ -723,7 +725,6 @@
       return qtyNum > 0 ? "qty-over" : "qty-ok";
     }
 
-    // Extract leading numeric limit (e.g. "4" from "4FS only ??" or "4FS/8HS")
     const leadMatch = limitStr.match(/^(\d+(?:[.,]\d+)?)/);
     if (leadMatch) {
       const limitNum = parseFloat(leadMatch[1].replace(",", "."));
@@ -788,3 +789,172 @@
 
   function selectPlane(code) {
     const fullCode = code.startsWith("SP-") ? code : `SP-${code}`;
+    const plane = planesDB.find((p) => (p.samolot || "").toUpperCase() === fullCode.toUpperCase());
+
+    const inputEl = document.getElementById("planeInput");
+    const clearBtn = document.getElementById("clearBtn");
+    inputEl.value = fullCode.replace(/^SP-/i, "");
+    clearBtn.classList.add("visible");
+
+    if (!plane) {
+      selectedPlane = null;
+      renderChips(inputEl.value);
+      document.getElementById("appMain").innerHTML = `
+        <div class="empty-state">
+          <h2>Nie znaleziono: ${fullCode}</h2>
+          <p>Sprawdź poprawność liter rejestracji i spróbuj ponownie.</p>
+        </div>
+      `;
+      return;
+    }
+
+    selectedPlane = plane;
+    renderChips(inputEl.value);
+
+    const badge = getBadgeInfo(plane);
+    const px = plane.przod_piec_limit || "-";
+    const ty = plane.tyl_piec_limit || "-";
+
+    const p11Class = evaluateQtyStatus(plane.przod_1_1_ilosc, plane.przod_1_1_limit);
+    const p12Class = evaluateQtyStatus(plane.przod_1_2_ilosc, plane.przod_1_2_limit);
+    const pPojClass = evaluateQtyStatus(plane.przod_poj_ilosc, plane.przod_poj_limit);
+    const pPiecClass = "qty-neutral";
+
+    const t11Class = evaluateQtyStatus(plane.tyl_1_1_ilosc, plane.tyl_1_1_limit);
+    const t12Class = evaluateQtyStatus(plane.tyl_1_2_ilosc, plane.tyl_1_2_limit);
+    const tPojClass = evaluateQtyStatus(plane.tyl_poj_ilosc, plane.tyl_poj_limit);
+    const tPiecClass = "qty-neutral";
+
+    const main = document.getElementById("appMain");
+
+    main.innerHTML = `
+      <div class="plane-header-card">
+        <div>
+          <h1 class="plane-title">${plane.samolot}</h1>
+        </div>
+        <div class="badges">
+          <span class="badge ${badge.cssClass}">${badge.label}</span>
+          <span class="badge badge-var">PIECE: PX ${px} / TY ${ty}</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-banner przod">
+          <span>⬆️ PRZÓD (FRONT GALLEY)</span>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">Wózek 1/1</div>
+            <div class="kpi-val ${p11Class}">${plane.przod_1_1_ilosc}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Wózek 1/2</div>
+            <div class="kpi-val ${p12Class}">${plane.przod_1_2_ilosc}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Pojemnik</div>
+            <div class="kpi-val ${pPojClass}">${plane.przod_poj_ilosc}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Piec</div>
+            <div class="kpi-val ${pPiecClass}">${plane.przod_piec_limit}</div>
+          </div>
+        </div>
+        ${buildUnitHTML("Wózek 1/1", plane.przod_1_1_ilosc, plane.przod_1_1_limit, plane.przod_1_1_zawartosc, "p11", true)}
+        ${buildUnitHTML("Wózek 1/2", plane.przod_1_2_ilosc, plane.przod_1_2_limit, plane.przod_1_2_zawartosc, "p12", true)}
+        ${buildUnitHTML("Pojemnik (Standard)", plane.przod_poj_ilosc, plane.przod_poj_limit, plane.przod_poj_zawartosc, "ppoj", true)}
+      </div>
+
+      <div class="section-card">
+        <div class="section-banner tyl">
+          <span>⬇️ TYŁ (AFT GALLEY)</span>
+          <span>Piec: ${plane.tyl_piec_limit || "-"}</span>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">Wózek 1/1</div>
+            <div class="kpi-val ${t11Class}">${plane.tyl_1_1_ilosc}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Wózek 1/2</div>
+            <div class="kpi-val ${t12Class}">${plane.tyl_1_2_ilosc}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Pojemnik</div>
+            <div class="kpi-val ${tPojClass}">${plane.tyl_poj_ilosc}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Piec</div>
+            <div class="kpi-val ${tPiecClass}">${plane.tyl_piec_limit}</div>
+          </div>
+        </div>
+        ${buildUnitHTML("Wózek 1/1", plane.tyl_1_1_ilosc, plane.tyl_1_1_limit, plane.tyl_1_1_zawartosc, "t11", true)}
+        ${buildUnitHTML("Wózek 1/2", plane.tyl_1_2_ilosc, plane.tyl_1_2_limit, plane.tyl_1_2_zawartosc, "t12", true)}
+        ${buildUnitHTML("Pojemnik (Standard)", plane.tyl_poj_ilosc, plane.tyl_poj_limit, plane.tyl_poj_zawartosc, "tpoj", true)}
+      </div>
+
+      <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
+        🔄 Odznacz wszystkie pozycje
+      </button>
+    `;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initUI() {
+    const inputEl = document.getElementById("planeInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const searchBtn = document.getElementById("searchBtn");
+
+    renderChips("");
+    if (planesDB.length > 0) {
+      renderHomeGrid();
+    }
+
+    inputEl.addEventListener("input", () => {
+      const suffix = normalizeQuery(inputEl.value);
+      inputEl.value = suffix;
+      clearBtn.classList.toggle("visible", suffix.length > 0);
+      renderChips(suffix);
+
+      if (suffix.length === 3) {
+        const exact = planesDB.find((p) => p.samolot === `SP-${suffix}`);
+        if (exact) {
+          selectPlane(exact.samolot);
+          inputEl.blur();
+        }
+      }
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const suffix = normalizeQuery(inputEl.value);
+        if (suffix) selectPlane(`SP-${suffix}`);
+        inputEl.blur();
+      }
+    });
+
+    searchBtn.addEventListener("click", () => {
+      const suffix = normalizeQuery(inputEl.value);
+      if (suffix) {
+        selectPlane(`SP-${suffix}`);
+      } else {
+        inputEl.focus();
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      inputEl.value = "";
+      selectedPlane = null;
+      clearBtn.classList.remove("visible");
+      renderChips("");
+      if (planesDB.length > 0) renderHomeGrid();
+      inputEl.focus();
+    });
+  }
+
+  loadDatabase();
+</script>
+</body>
+</html>
