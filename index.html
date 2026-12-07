@@ -585,8 +585,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v12";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v12";
+  const STORAGE_KEY = "enter_zaladunki_cache_v13";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v13";
 
   let planesDB = [];
   let selectedPlane = null;
@@ -740,6 +740,11 @@
     const chipsContainer = document.getElementById("quickChips");
     chipsContainer.innerHTML = "";
 
+    if (selectedPlane) {
+      chipsContainer.classList.remove("visible");
+      return;
+    }
+
     const query = (filterSuffix || "").trim().toUpperCase();
     if (!query) {
       chipsContainer.classList.remove("visible");
@@ -760,7 +765,7 @@
     matches.forEach((p) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "chip" + (selectedPlane && selectedPlane.samolot === p.samolot ? " active" : "");
+      btn.className = "chip";
       btn.textContent = p.samolot;
       btn.onclick = () => selectPlane(p.samolot);
       chipsContainer.appendChild(btn);
@@ -1024,6 +1029,7 @@
     inputEl.addEventListener("input", () => {
       const suffix = normalizeQuery(inputEl.value);
       inputEl.value = suffix;
+      selectedPlane = null;
       clearBtn.classList.toggle("visible", suffix.length > 0);
       renderChips(suffix);
 
