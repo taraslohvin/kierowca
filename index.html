@@ -513,21 +513,19 @@
 
 <script>
   const CSV_FILE = "zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v1";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v1";
+  const STORAGE_KEY = "enter_zaladunki_cache_v2";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v2";
 
   let planesDB = [];
   let selectedPlane = null;
 
-  // Reliable RFC-4180 CSV parser (handles quotes, semicolons/commas, newlines)
   function parseCSV(text) {
     const cleanText = text.replace(/^﻿/, "").trim();
     if (!cleanText) return [];
 
-    // Detect delimiter from first line
-    const firstLine = cleanText.split(/?
-/)[0];
-    const delimiter = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+    const lines = cleanText.split(/?
+/);
+    const delimiter = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
 
     const rows = [];
     let curVal = "";
@@ -592,7 +590,6 @@
     const footerEl = document.getElementById("footerInfo");
 
     try {
-      // Cache-busting query string guarantees fresh file from GitHub Pages / server
       const response = await fetch(`${CSV_FILE}?t=${Date.now()}`, { cache: "no-store" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const csvText = await response.text();
@@ -754,7 +751,6 @@
         </div>
       </div>
 
-      <!-- PRZÓD -->
       <div class="section-card">
         <div class="section-banner przod">
           <span>⬆️ PRZÓD (FRONT GALLEY)</span>
@@ -787,7 +783,6 @@
         ${buildUnitHTML("Pojemnik (Standard)", plane.przod_poj_ilosc, "Limit bufetu: " + plane.przod_poj_limit, plane.przod_poj_zawartosc, "ppoj")}
       </div>
 
-      <!-- TYŁ -->
       <div class="section-card">
         <div class="section-banner tyl">
           <span>⬇️ TYŁ (AFT GALLEY)</span>
