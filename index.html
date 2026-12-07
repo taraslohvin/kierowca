@@ -458,6 +458,40 @@
       opacity: 0.85;
     }
 
+    .extra-tyl-box {
+      padding: 14px 16px;
+      border-top: 1px solid #e2e8f0;
+      background: #fffbeb;
+    }
+
+    .extra-tyl-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--tyl-text);
+      margin-bottom: 10px;
+    }
+
+    .check-item.alert-item {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .check-item.alert-item.checked {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .alert-icon {
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
     .empty-unit {
       font-size: 13px;
       color: #94a3b8;
@@ -548,8 +582,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v7";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v7";
+  const STORAGE_KEY = "enter_zaladunki_cache_v9";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v9";
 
   let planesDB = [];
   let selectedPlane = null;
@@ -928,6 +962,21 @@
         ${buildUnitHTML("Wózek 1/1", plane.tyl_1_1_ilosc, plane.tyl_1_1_limit, plane.tyl_1_1_zawartosc, "t11", true)}
         ${buildUnitHTML("Wózek 1/2", plane.tyl_1_2_ilosc, plane.tyl_1_2_limit, plane.tyl_1_2_zawartosc, "t12", true)}
         ${buildUnitHTML("Pojemnik (Standard)", plane.tyl_poj_ilosc, plane.tyl_poj_limit, plane.tyl_poj_zawartosc, "tpoj", true)}
+
+        <div class="extra-tyl-box">
+          <div class="extra-tyl-title">Dodatkowe / przypomnienia</div>
+          <div class="checklist">
+            <label class="check-item" for="tyl_extra_sztucce">
+              <input type="checkbox" id="tyl_extra_sztucce" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
+              <span>Sztućce w torbie papierowej</span>
+            </label>
+            <label class="check-item alert-item" for="tyl_extra_lod">
+              <input type="checkbox" id="tyl_extra_lod" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
+              <span class="alert-icon">❗</span>
+              <span>Pamiętaj o pojemnik z lodem</span>
+            </label>
+          </div>
+        </div>
       </div>
 
       <div class="actions-stack">
