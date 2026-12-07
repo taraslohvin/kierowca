@@ -259,7 +259,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       border: 1px solid #e2e8f0;
+    }
+
+    .plane-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
 
     .plane-title {
@@ -267,13 +275,7 @@
       font-weight: 900;
       letter-spacing: 0.5px;
       margin: 0;
-    }
-
-    .badges {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
+      line-height: 1;
     }
 
     .badge {
@@ -282,6 +284,7 @@
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .badge-max8 {
@@ -299,6 +302,7 @@
     .badge-var {
       background: #f1f5f9;
       color: #334155;
+      border: 1px solid #e2e8f0;
     }
 
     .section-card {
@@ -544,8 +548,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v6";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v6";
+  const STORAGE_KEY = "enter_zaladunki_cache_v7";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v7";
 
   let planesDB = [];
   let selectedPlane = null;
@@ -848,6 +852,8 @@
     renderChips(inputEl.value);
 
     const badge = getBadgeInfo(plane);
+    const px = (plane.przod_piec_limit || "-").trim();
+    const ty = (plane.tyl_piec_limit || "-").trim();
 
     const p11Class = evaluateQtyStatus(plane.przod_1_1_ilosc, plane.przod_1_1_limit);
     const p12Class = evaluateQtyStatus(plane.przod_1_2_ilosc, plane.przod_1_2_limit);
@@ -863,13 +869,11 @@
 
     main.innerHTML = `
       <div class="plane-header-card">
-        <div>
+        <div class="plane-identity">
+          <span class="badge ${badge.cssClass}">${badge.label}</span>
           <h1 class="plane-title">${plane.samolot}</h1>
         </div>
-        <div class="badges">
-          <span class="badge ${badge.cssClass}">${badge.label}</span>
-          <span class="badge badge-var">PIECE: PX / TY</span>
-        </div>
+        <span class="badge badge-var">PIECE: P${px} / T${ty}</span>
       </div>
 
       <div class="section-card">
