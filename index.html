@@ -513,20 +513,18 @@
 
 <script>
   const CSV_FILE = "zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v2";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v2";
+  const STORAGE_KEY = "enter_zaladunki_cache_v3";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v3";
 
   let planesDB = [];
   let selectedPlane = null;
 
   function parseCSV(text) {
-    const cleanText = text.replace(/^﻿/, "").trim();
+    const cleanText = String(text || "").replace(/^\uFEFF/, "").trim();
     if (!cleanText) return [];
 
-    const lines = cleanText.split(/
-?
-/);
-    const delimiter = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
+    const firstLine = cleanText.split("\n")[0] || "";
+    const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
 
     const rows = [];
     let curVal = "";
@@ -546,46 +544,44 @@
         } else {
           curVal += ch;
         }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === delimiter) {
+        curRow.push(curVal.trim());
+        curVal = "";
+      } else if (ch === "\r" && next === "\n") {
+        curRow.push(curVal.trim());
+        rows.push(curRow);
+        curRow = [];
+        curVal = "";
+        i++;
+      } else if (ch === "\n" || ch === "\r") {
+        curRow.push(curVal.trim());
+        rows.push(curRow);
+        curRow = [];
+        curVal = "";
       } else {
-        if (ch === '"') {
-          inQuotes = true;
-        } else if (ch === delimiter) {
-          curRow.push(curVal.trim());
-          curVal = "";
-        } else if (ch === "
-" && next === "
-") {
-          curRow.push(curVal.trim());
-          rows.push(curRow);
-          curRow = [];
-          curVal = "";
-          i++;
-        } else if (ch === "
-" || ch === "
-") {
-          curRow.push(curVal.trim());
-          rows.push(curRow);
-          curRow = [];
-          curVal = "";
-        } else {
-          curVal += ch;
-        }
+        curVal += ch;
       }
     }
+
     if (curVal.length > 0 || curRow.length > 0) {
       curRow.push(curVal.trim());
       rows.push(curRow);
     }
 
     if (rows.length < 2) return [];
-    const headers = rows[0].map(h => h.toLowerCase());
-    return rows.slice(1).filter(r => r.length > 1 && r[0]).map(r => {
-      const obj = {};
-      headers.forEach((h, idx) => {
-        obj[h] = r[idx] !== undefined ? r[idx] : "-";
+    const headers = rows[0].map((h) => h.trim().toLowerCase());
+    return rows
+      .slice(1)
+      .filter((r) => r.length > 1 && r[0])
+      .map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = r[idx] !== undefined ? r[idx] : "-";
+        });
+        return obj;
       });
-      return obj;
-    });
   }
 
   async function loadDatabase() {
@@ -601,11 +597,16 @@
       if (parsed.length > 0) {
         planesDB = parsed;
         const nowStr = new Date().toLocaleString("pl-PL", {
-          day: "2-digit", month: "2-digit", year: "numeric",
-          hour: "2-digit", minute: "2-digit"
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
         });
-        localStorage.setItem(STORAGE_KEY, csvText);
-        localStorage.setItem(STORAGE_TIME_KEY, nowStr);
+        try {
+          localStorage.setItem(STORAGE_KEY, csvText);
+          localStorage.setItem(STORAGE_TIME_KEY, nowStr);
+        } catch (_) {}
         statusEl.textContent = "Online • Aktualne";
         statusEl.className = "status-pill live";
         footerEl.textContent = `Zaktualizowano: ${nowStr} • Samolotów w bazie: ${planesDB.length}`;
@@ -614,10 +615,16 @@
       }
       throw new Error("Pusty plik CSV");
     } catch (err) {
-      const cached = localStorage.getItem(STORAGE_KEY);
-      const cachedTime = localStorage.getItem(STORAGE_TIME_KEY) || "nieznana";
-      if (cached) {
-        planesDB = parseCSV(cached);
+      let cached = null;
+      let cachedTime = "nieznana";
+      try {
+        cached = localStorage.getItem(STORAGE_KEY);
+        cachedTime = localStorage.getItem(STORAGE_TIME_KEY) || "nieznana";
+      } catch (_) {}
+
+      const cachedParsed = cached ? parseCSV(cached) : [];
+      if (cachedParsed.length > 0) {
+        planesDB = cachedParsed;
         statusEl.textContent = "Offline (kopia)";
         statusEl.className = "status-pill offline";
         footerEl.textContent = `Tryb offline • Ostatnia synchronizacja: ${cachedTime}`;
@@ -625,10 +632,12 @@
       } else {
         statusEl.textContent = "Błąd pliku CSV";
         statusEl.className = "status-pill offline";
+        footerEl.textContent = `Błąd ładowania: ${err.message || "CSV"}`;
+        initUI();
         document.getElementById("appMain").innerHTML = `
           <div class="empty-state">
-            <h2>Nie znaleziono pliku ${CSV_FILE}</h2>
-            <p>Upewnij się, że plik <b>${CSV_FILE}</b> znajduje się w tym samym folderze co <b>index.html</b>.</p>
+            <h2>Nie udało się wczytać ${CSV_FILE}</h2>
+            <p>Powód: <b>${err.message || "błąd sieci lub formatu CSV"}</b>. Sprawdź plik <b>${CSV_FILE}</b> w repozytorium.</p>
           </div>
         `;
       }
@@ -648,7 +657,7 @@
     chipsContainer.innerHTML = "";
 
     const matches = planesDB.filter(p => {
-      const suffix = p.samolot.replace("SP-", "");
+      const suffix = (p.samolot || "").replace("SP-", "");
       return !filterSuffix || suffix.startsWith(filterSuffix);
     });
 
@@ -718,7 +727,7 @@
 
   function selectPlane(code) {
     const fullCode = code.startsWith("SP-") ? code : `SP-${code}`;
-    const plane = planesDB.find(p => p.samolot.toUpperCase() === fullCode.toUpperCase());
+    const plane = planesDB.find(p => (p.samolot || "").toUpperCase() === fullCode.toUpperCase());
 
     const inputEl = document.getElementById("planeInput");
     const clearBtn = document.getElementById("clearBtn");
@@ -832,7 +841,9 @@
     const searchBtn = document.getElementById("searchBtn");
 
     renderChips("");
-    renderHomeGrid();
+    if (planesDB.length > 0) {
+      renderHomeGrid();
+    }
 
     inputEl.addEventListener("input", () => {
       const suffix = normalizeQuery(inputEl.value);
@@ -872,7 +883,7 @@
       selectedPlane = null;
       clearBtn.classList.remove("visible");
       renderChips("");
-      renderHomeGrid();
+      if (planesDB.length > 0) renderHomeGrid();
       inputEl.focus();
     });
   }
