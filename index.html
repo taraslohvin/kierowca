@@ -585,8 +585,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v13";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v13";
+  const STORAGE_KEY = "enter_zaladunki_cache_v14";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v14";
 
   let planesDB = [];
   let selectedPlane = null;
@@ -957,7 +957,7 @@
         </div>
         ${buildUnitHTML("Wózek 1/1", plane.przod_1_1_ilosc, plane.przod_1_1_limit, plane.przod_1_1_zawartosc, "p11", true)}
         ${buildUnitHTML("Wózek 1/2", plane.przod_1_2_ilosc, plane.przod_1_2_limit, plane.przod_1_2_zawartosc, "p12", true)}
-        ${buildUnitHTML("Pojemnik (Standard)", plane.przod_poj_ilosc, plane.przod_poj_limit, plane.przod_poj_zawartosc, "ppoj", true)}
+        ${buildUnitHTML("Pojemnik", plane.przod_poj_ilosc, plane.przod_poj_limit, plane.przod_poj_zawartosc, "ppoj", true)}
       </div>
 
       <div class="section-card">
@@ -984,7 +984,7 @@
         </div>
         ${buildUnitHTML("Wózek 1/1", plane.tyl_1_1_ilosc, plane.tyl_1_1_limit, plane.tyl_1_1_zawartosc, "t11", true)}
         ${buildUnitHTML("Wózek 1/2", plane.tyl_1_2_ilosc, plane.tyl_1_2_limit, plane.tyl_1_2_zawartosc, "t12", true)}
-        ${buildUnitHTML("Pojemnik (Standard)", plane.tyl_poj_ilosc, plane.tyl_poj_limit, plane.tyl_poj_zawartosc, "tpoj", true)}
+        ${buildUnitHTML("Pojemnik", plane.tyl_poj_ilosc, plane.tyl_poj_limit, plane.tyl_poj_zawartosc, "tpoj", true)}
 
         <div class="extra-tyl-box">
           <div class="extra-tyl-title">Dodatkowe / przypomnienia</div>
