@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/png" href="ico.png" />
   <link rel="apple-touch-icon" href="ico.png" />
-  <title>Jak ładuje</title>
+  <title>JAK ŁADUJE ✈️</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -507,8 +507,14 @@
 
     .empty-unit {
       font-size: 13px;
-      color: #94a3b8;
+      color: #64748b;
       font-style: italic;
+    }
+
+    .none-unit {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
     }
 
     .actions-stack {
@@ -596,8 +602,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v15";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v15";
+  const STORAGE_KEY = "enter_zaladunki_cache_v16";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v16";
 
   let planesDB = [];
   let selectedPlane = null;
@@ -855,14 +861,22 @@
       badgeText = cleanLimit || "brak limitu";
     }
 
-    const itemsList = (itemsRaw && itemsRaw !== "-")
-      ? itemsRaw.split(";").map((s) => s.trim()).filter(Boolean)
-      : [];
+    const cleanQty = (qty !== undefined && qty !== null && String(qty).trim() !== "") ? String(qty).trim() : "-";
+    const qtyDisplay = cleanQty === "-" ? "-" : `${cleanQty} szt.`;
+
+    const rawTrimmed = (itemsRaw && itemsRaw !== "-") ? String(itemsRaw).trim() : "";
+    const isExplicitBrak = rawTrimmed.toLowerCase() === "brak";
+    const isZeroQty = parseFloat(cleanQty.replace(",", ".")) === 0;
 
     let itemsHTML = "";
-    if (itemsList.length === 0) {
+    if (cleanQty === "-" && !rawTrimmed) {
+      itemsHTML = `<div class="empty-unit">Brak informacji o załadunku</div>`;
+    } else if (isExplicitBrak || (isZeroQty && !rawTrimmed)) {
+      itemsHTML = `<div class="none-unit">brak (0 szt.)</div>`;
+    } else if (!rawTrimmed) {
       itemsHTML = `<div class="empty-unit">Brak informacji o załadunku</div>`;
     } else {
+      const itemsList = rawTrimmed.split(";").map((s) => s.trim()).filter(Boolean);
       itemsHTML = `<div class="checklist">` + itemsList.map((item, idx) => {
         const id = `${sectionKey}_${idx}`;
         return `
@@ -877,7 +891,7 @@
     return `
       <div class="unit-block">
         <div class="unit-header">
-          <div class="unit-title">${title} — <span class="${qtyStatusClass}">${qty} szt.</span></div>
+          <div class="unit-title">${title} — <span class="${qtyStatusClass}">${qtyDisplay}</span></div>
           <div class="limit-tag ${isWarning ? "warning" : ""}">${isWarning ? "⚠️ " : ""}${badgeText}</div>
         </div>
         ${itemsHTML}
