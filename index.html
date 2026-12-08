@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/png" href="ico.png" />
   <link rel="apple-touch-icon" href="ico.png" />
-  <title>JAK ŁADUJE ✈️</title>
+  <title>Jak ładuje</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -68,13 +68,24 @@
       margin-bottom: 12px;
     }
 
-    .brand {
+    .brand-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 0;
+      margin: 0;
+      font-family: inherit;
       font-size: 18px;
       font-weight: 800;
       letter-spacing: 0.6px;
       display: flex;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-btn:active {
+      opacity: 0.75;
     }
 
     .status-pill {
@@ -551,7 +562,7 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">JAK ŁADUJE ✈️</div>
+    <button type="button" class="brand-btn" onclick="goHome(true)" aria-label="Strona główna">JAK ŁADUJE ✈️</button>
     <div id="syncStatus" class="status-pill">Ładowanie...</div>
   </div>
   <div class="search-box">
@@ -560,7 +571,7 @@
       id="planeInput"
       type="text"
       maxlength="6"
-      placeholder="ENT .."
+      placeholder="ENG / EXA"
       autofocus
       autocomplete="off"
       autocorrect="off"
@@ -576,7 +587,7 @@
 <main id="appMain">
   <div class="empty-state">
     <h2>Wpisz znaki samolotu</h2>
-    <p>Wpisz 3 ostatnie litery rejestracji (np. <b>ENT</b> lub <b>EXA</b>), aby sprawdzić plan załadunku i limity wózków.</p>
+    <p>Wpisz 3 ostatnie litery rejestracji (np. <b>ENG</b> lub <b>EXA</b>), aby sprawdzić plan załadunku i limity wózków.</p>
     <div id="allPlanesGrid" class="grid-planes"></div>
   </div>
 </main>
@@ -585,8 +596,8 @@
 
 <script>
   const CSV_FILE = "enter-zaladunki.csv";
-  const STORAGE_KEY = "enter_zaladunki_cache_v14";
-  const STORAGE_TIME_KEY = "enter_zaladunki_time_v14";
+  const STORAGE_KEY = "enter_zaladunki_cache_v15";
+  const STORAGE_TIME_KEY = "enter_zaladunki_time_v15";
 
   let planesDB = [];
   let selectedPlane = null;
