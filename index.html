@@ -649,9 +649,9 @@
 <main id="appMain">
   <div class="empty-state">
     <h2>Wybierz linię lotniczą</h2>
-    <p>Wybierz <b>Enter Air</b> lub <b>LOT</b>, aby wyświetlić samoloty i wpisać rejestrację po <b>SP-</b>.</p>
+    <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty i wpisać rejestrację po <b>SP-</b>.</p>
     <div class="airline-selector">
-      <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter Air</button>
+      <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter</button>
       <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT</button>
     </div>
   </div>
@@ -864,7 +864,8 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       } else if (ch === delimiter) {
         curRow.push(curVal.trim());
         curVal = "";
-      } else if (ch === "" && next === "
+      } else if (ch === "
+" && next === "
 ") {
         curRow.push(curVal.trim());
         rows.push(curRow);
@@ -872,7 +873,8 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
         curVal = "";
         i++;
       } else if (ch === "
-" || ch === "") {
+" || ch === "
+") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
@@ -1120,9 +1122,9 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       main.innerHTML = `
         <div class="empty-state">
           <h2>Wybierz linię lotniczą</h2>
-          <p>Wybierz <b>Enter Air</b> lub <b>LOT</b>, aby wyświetlić samoloty i wpisać rejestrację po <b>SP-</b>.</p>
+          <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty i wpisać rejestrację po <b>SP-</b>.</p>
           <div class="airline-selector">
-            <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter Air (${eCount})</button>
+            <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
             <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
           </div>
         </div>
@@ -1131,14 +1133,14 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     }
 
     const list = getFilteredPlanes();
-    const activeLabel = activeOperatorFilter === "LOT" ? `LOT (${lCount})` : `Enter Air (${eCount})`;
+    const activeLabel = activeOperatorFilter === "LOT" ? `LOT (${lCount})` : `Enter (${eCount})`;
 
     main.innerHTML = `
       <div class="empty-state" style="padding-top:16px;">
         <h2>${activeLabel}</h2>
         <p>Wpisz 3 litery po <b>SP-</b>, wybierz samolot z paska na górze lub kliknij poniżej.</p>
         <div class="airline-selector" style="margin-bottom:14px;">
-          <button type="button" class="airline-pick-btn enter" style="opacity:${activeOperatorFilter === "ENTER" ? "1" : "0.65"};" onclick="setOperatorFilter('ENTER')">Enter Air (${eCount})</button>
+          <button type="button" class="airline-pick-btn enter" style="opacity:${activeOperatorFilter === "ENTER" ? "1" : "0.65"};" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
           <button type="button" class="airline-pick-btn lot" style="opacity:${activeOperatorFilter === "LOT" ? "1" : "0.65"};" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
         </div>
         <div id="allPlanesGrid" class="grid-planes"></div>
