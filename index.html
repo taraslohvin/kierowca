@@ -301,7 +301,6 @@
       background: var(--lot-color);
     }
 
-
     .airline-pick-btn.is-inactive {
       background: #94a3b8;
       color: #f8fafc;
@@ -310,28 +309,36 @@
     }
 
     .lot-trasa-group {
-      margin-top: 14px;
+      margin-top: 18px;
       text-align: left;
       background: var(--surface);
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
 
     .lot-trasa-title {
       font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: var(--lot-color);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 2px solid #e2e8f0;
+      text-align: center;
+      padding: 8px 12px 10px;
+      margin-bottom: 12px;
+      background: #f1f5f9;
+      border: 1px solid #dbe4ee;
+      border-bottom: 2px solid var(--lot-color);
+      border-radius: 10px;
     }
 
     .lot-model-block {
-      margin-top: 10px;
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border: 1px solid #d7e1ec;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     .lot-model-block:first-of-type {
@@ -339,17 +346,86 @@
     }
 
     .lot-model-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
+      color: var(--primary);
+      background: #e8f1f8;
+      border-bottom: 1.5px solid #93c5fd;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      gap: 8px;
+    }
+
+    .lot-model-name {
+      grid-column: 2;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .lot-model-count {
+      grid-column: 3;
+      justify-self: end;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--lot-color);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .lot-model-body {
+      padding: 10px;
+      background: var(--surface);
     }
 
     .lot-model-block .grid-planes {
       margin-top: 0;
+    }
+
+    .lot-vy-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lot-vy-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .lot-vy-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .lot-vy-divider::before,
+    .lot-vy-divider::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: #cbd5e1;
+    }
+
+    .lot-vy-divider-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 10px;
+      white-space: nowrap;
     }
 
     .grid-planes {
@@ -912,7 +988,8 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     const cleanText = String(text || "").replace(/^﻿/, "").trim();
     if (!cleanText) return [];
 
-    const firstLine = cleanText.split(/\r?\n/)[0] || "";
+    const firstLine = cleanText.split(/?
+/)[0] || "";
     const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
 
     const rows = [];
@@ -938,13 +1015,15 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       } else if (ch === delimiter) {
         curRow.push(curVal.trim());
         curVal = "";
-      } else if (ch === "\r" && next === "\n") {
+      } else if (ch === "" && next === "
+") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
         curVal = "";
         i++;
-      } else if (ch === "\n" || ch === "\r") {
+      } else if (ch === "
+" || ch === "") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
@@ -1183,6 +1262,36 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     });
   }
 
+  function isMax8Model(modelName, planesArr) {
+    const m = String(modelName || "").toUpperCase();
+    if (m.includes("MAX 8") || m.includes("MAX8") || m.includes("B38M")) return true;
+    return (planesArr || []).some((p) =>
+      String(p.badge || "").toUpperCase().includes("MAX8") ||
+      String(p.typ_samolotu || "").toUpperCase().includes("B38M")
+    );
+  }
+
+  function getMax8Subgroup(plane) {
+    const grp = String(plane.grupa_zaladunku || "").toUpperCase();
+    const reg = String(plane.samolot || "").toUpperCase();
+    if (grp.includes("_Y") || reg.startsWith("SP-LY")) return "Y";
+    return "V";
+  }
+
+  function buildPlaneGrid(planesArr) {
+    const grid = document.createElement("div");
+    grid.className = "grid-planes";
+    planesArr.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "grid-plane-btn";
+      btn.textContent = p.samolot;
+      btn.onclick = () => selectPlane(p.samolot);
+      grid.appendChild(btn);
+    });
+    return grid;
+  }
+
   function renderLotGroupedSections(list) {
     const trasaMap = new Map();
     list.forEach((p) => {
@@ -1220,21 +1329,49 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
 
         const modelLabel = document.createElement("div");
         modelLabel.className = "lot-model-label";
-        modelLabel.innerHTML = `<span>${modelName}</span><span>${planesArr.length}</span>`;
+        modelLabel.innerHTML = `<span class="lot-model-name">${modelName}</span><span class="lot-model-count">${planesArr.length}</span>`;
         modelBlock.appendChild(modelLabel);
 
-        const grid = document.createElement("div");
-        grid.className = "grid-planes";
-        planesArr.forEach((p) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "grid-plane-btn";
-          btn.textContent = p.samolot;
-          btn.onclick = () => selectPlane(p.samolot);
-          grid.appendChild(btn);
-        });
+        const modelBody = document.createElement("div");
+        modelBody.className = "lot-model-body";
 
-        modelBlock.appendChild(grid);
+        if (isMax8Model(modelName, planesArr)) {
+          const vPlanes = planesArr.filter((p) => getMax8Subgroup(p) === "V");
+          const yPlanes = planesArr.filter((p) => getMax8Subgroup(p) === "Y");
+
+          if (vPlanes.length > 0) {
+            const vSec = document.createElement("div");
+            vSec.className = "lot-vy-section";
+            const vTag = document.createElement("div");
+            vTag.className = "lot-vy-tag";
+            vTag.textContent = `V (${vPlanes.length})`;
+            vSec.appendChild(vTag);
+            vSec.appendChild(buildPlaneGrid(vPlanes));
+            modelBody.appendChild(vSec);
+          }
+
+          if (vPlanes.length > 0 && yPlanes.length > 0) {
+            const divider = document.createElement("div");
+            divider.className = "lot-vy-divider";
+            divider.innerHTML = `<span class="lot-vy-divider-label">V / Y</span>`;
+            modelBody.appendChild(divider);
+          }
+
+          if (yPlanes.length > 0) {
+            const ySec = document.createElement("div");
+            ySec.className = "lot-vy-section";
+            const yTag = document.createElement("div");
+            yTag.className = "lot-vy-tag";
+            yTag.textContent = `Y (${yPlanes.length})`;
+            ySec.appendChild(yTag);
+            ySec.appendChild(buildPlaneGrid(yPlanes));
+            modelBody.appendChild(ySec);
+          }
+        } else {
+          modelBody.appendChild(buildPlaneGrid(planesArr));
+        }
+
+        modelBlock.appendChild(modelBody);
         trasaCard.appendChild(modelBlock);
       });
 
