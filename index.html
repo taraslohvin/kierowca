@@ -649,7 +649,7 @@
 <main id="appMain">
   <div class="empty-state">
     <h2>Wybierz linię lotniczą</h2>
-    <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz rejestrację w wyszukiwarce.</p>
+    <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty i wpisać rejestrację po <b>SP-</b>.</p>
     <div class="airline-selector">
       <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter</button>
       <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT</button>
@@ -657,7 +657,7 @@
   </div>
 </main>
 
-<footer id="footerInfo">Baza danych: enter-zaladunki.csv + lot-zaladunki.csv</footer>
+<footer id="footerInfo">Ładowanie danych...</footer>
 
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
@@ -863,17 +863,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       } else if (ch === delimiter) {
         curRow.push(curVal.trim());
         curVal = "";
-      } else if (ch === "
-" && next === "
-") {
+      } else if (ch === "\r" && next === "\n") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
         curVal = "";
         i++;
-      } else if (ch === "
-" || ch === "
-") {
+      } else if (ch === "\n" || ch === "\r") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
