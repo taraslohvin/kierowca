@@ -431,25 +431,68 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       border: 1px solid #e2e8f0;
     }
 
-    .plane-identity {
-      flex: 1;
+    .plane-header-card.lot-header-card {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+      gap: 0;
+      padding: 14px 16px;
+    }
+
+    .lot-header-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding-right: 14px;
+      min-width: 0;
+    }
+
+    .lot-header-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding-left: 14px;
+      border-left: 1.5px solid #cbd5e1;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .lot-header-row {
+      display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .plane-identity > :first-child {
-      justify-self: start;
+    .lot-side-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
-    .plane-identity > :last-child:not(.plane-title) {
-      justify-self: end;
+    .lot-model-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: #475569;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .plane-identity {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
 
     .plane-title {
@@ -458,8 +501,7 @@
       letter-spacing: 0.5px;
       margin: 0;
       line-height: 1;
-      text-align: center;
-      justify-self: center;
+      white-space: nowrap;
     }
 
     .badge {
@@ -1512,13 +1554,20 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     const tyPiec = plane.tyl_piec_limit || "-";
 
     return `
-      <div class="plane-header-card">
-        <div class="plane-identity">
-          <span class="badge ${badge.cssClass}">${badge.label}</span>
-          <h1 class="plane-title">${plane.samolot}</h1>
-          <span style="font-size:14px;color:#475569;font-weight:700;white-space:nowrap;">${modelName}</span>
+      <div class="plane-header-card lot-header-card">
+        <div class="lot-header-main">
+          <div class="lot-header-row plane-identity">
+            <span class="badge ${badge.cssClass}">${badge.label}</span>
+            <h1 class="plane-title">${plane.samolot}</h1>
+          </div>
+          <div class="lot-header-row">
+            <span class="lot-model-text">${modelName}</span>
+          </div>
         </div>
-        <span class="badge badge-var">${liveryName}</span>
+        <div class="lot-header-side">
+          <span class="lot-side-label">Barwy</span>
+          <span class="badge badge-var">${liveryName}</span>
+        </div>
       </div>
 
       <div class="section-card">
