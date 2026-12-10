@@ -988,9 +988,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     const cleanText = String(text || "").replace(/^﻿/, "").trim();
     if (!cleanText) return [];
 
-    const firstLine = cleanText.split(/
-?
-/)[0] || "";
+    const firstLine = cleanText.split(/\r?\n/)[0] || "";
     const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
 
     const rows = [];
@@ -1016,17 +1014,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       } else if (ch === delimiter) {
         curRow.push(curVal.trim());
         curVal = "";
-      } else if (ch === "
-" && next === "
-") {
+      } else if (ch === "\r" && next === "\n") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
         curVal = "";
         i++;
-      } else if (ch === "
-" || ch === "
-") {
+      } else if (ch === "\n" || ch === "\r") {
         curRow.push(curVal.trim());
         rows.push(curRow);
         curRow = [];
