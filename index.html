@@ -394,7 +394,7 @@
     .lot-vy-divider {
       height: 1.5px;
       background: #cbd5e1;
-      margin: 20px 0;
+      margin: 12px 0;
     }
 
     .grid-planes {
@@ -478,7 +478,7 @@
     }
 
     .lot-banner-model {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.2px;
       color: var(--lot-color);
@@ -1665,6 +1665,54 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     const tyPoj = plane.tyl_poj_limit || "-";
     const tyPiec = plane.tyl_piec_limit || "-";
 
+    const isDreamliner =
+      String(plane.rodzaj_tras || "").toUpperCase().includes("DALEKO") ||
+      String(plane.typ_samolotu || "").toUpperCase().includes("787") ||
+      String(plane.model_samolotu || "").toUpperCase().includes("787") ||
+      String(plane.grupa_zaladunku || "").toUpperCase().startsWith("LH_");
+
+    const galleySectionsHTML = isDreamliner ? "" : `
+      <div class="section-card">
+        <div class="section-banner przod">
+          <span>⬆️ KONFIGURACJA BUFET PRZEDNI</span>
+        </div>
+        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-box">
+            <div class="kpi-label">Limit wózków</div>
+            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzWoz}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Limit pojemników</div>
+            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPoj}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Limit piecików</div>
+            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPiec}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-banner tyl">
+          <span>⬇️ KONFIGURACJA BUFET TYLNY</span>
+        </div>
+        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-box">
+            <div class="kpi-label">Limit wózków</div>
+            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyWoz}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Limit pojemników</div>
+            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPoj}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Limit piecików</div>
+            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPiec}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
     return `
       <div class="plane-header-card lot-header-card">
         <div class="plane-identity">
@@ -1704,51 +1752,16 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
         </div>
       </div>
 
-      <div class="section-card">
-        <div class="section-banner przod">
-          <span>⬆️ PRZÓD — LIMITY</span>
-        </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
-          <div class="kpi-box">
-            <div class="kpi-label">Limit wózków</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzWoz}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Limit pojemników</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPoj}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Limit piecików</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPiec}</div>
-          </div>
-        </div>
-      </div>
+      ${galleySectionsHTML}
 
-      <div class="section-card">
-        <div class="section-banner tyl">
-          <span>⬇️ TYŁ — LIMITY</span>
-        </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
-          <div class="kpi-box">
-            <div class="kpi-label">Limit wózków</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyWoz}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Limit pojemników</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPoj}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Limit piecików</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPiec}</div>
-          </div>
-        </div>
-        ${plane.uwagi ? `
-          <div class="extra-tyl-box">
+      ${plane.uwagi ? `
+        <div class="section-card">
+          <div class="extra-tyl-box" style="border-top:none;">
             <div class="extra-tyl-title">Uwagi</div>
             <div style="font-size:14px;font-weight:700;color:#92400e;">${plane.uwagi}</div>
           </div>
-        ` : ""}
-      </div>
+        </div>
+      ` : ""}
 
       <div class="actions-stack">
         <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
