@@ -1141,7 +1141,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       main.innerHTML = `
         <div class="empty-state">
           <h2>Wybierz linię lotniczą</h2>
-          <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty i wpisać rejestrację po <b>SP-</b>.</p>
+		  <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji po <b>SP-</b> (np. ENT lub LYA), aby sprawdzić plan załadunku i limity wózków.</p>
           <div class="airline-selector">
             <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
             <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
@@ -1157,7 +1157,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     main.innerHTML = `
       <div class="empty-state" style="padding-top:16px;">
         <h2>${activeLabel}</h2>
-        <p>Wpisz 3 litery po <b>SP-</b>, wybierz samolot z paska na górze lub kliknij poniżej.</p>
+        <p>Wpisz 3 ostatnie litery rejestracji po <b>SP-</b>, lub wybierz samolot z paska na górze albo kliknij poniżej.</p>
         <div class="airline-selector" style="margin-bottom:14px;">
           <button type="button" class="airline-pick-btn enter" style="opacity:${activeOperatorFilter === "ENTER" ? "1" : "0.65"};" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
           <button type="button" class="airline-pick-btn lot" style="opacity:${activeOperatorFilter === "LOT" ? "1" : "0.65"};" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
