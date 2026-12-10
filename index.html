@@ -435,80 +435,7 @@
       border: 1px solid #e2e8f0;
     }
 
-    .plane-header-card.lot-header-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: auto auto;
-      align-items: center;
-      gap: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .lot-model-cell {
-      grid-column: 1;
-      grid-row: 1;
-      display: flex;
-      align-items: center;
-      padding: 11px 16px;
-      border-bottom: 1.5px solid #cbd5e1;
-      border-right: 1.5px solid #cbd5e1;
-      min-width: 0;
-    }
-
-    .lot-side-title-cell {
-      grid-column: 2;
-      grid-row: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 16px;
-      border-bottom: 1.5px solid #cbd5e1;
-      min-width: 0;
-    }
-
-    .lot-main-cell {
-      grid-column: 1;
-      grid-row: 2;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      border-right: 1.5px solid #cbd5e1;
-      min-width: 0;
-    }
-
-    .lot-side-badge-cell {
-      grid-column: 2;
-      grid-row: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 16px;
-      min-width: 0;
-    }
-
-    .lot-side-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-muted);
-      line-height: 1.2;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    .lot-model-text {
-      font-size: 14px;
-      font-weight: 800;
-      color: #475569;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .plane-identity {
-      flex: 1;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -520,6 +447,57 @@
       font-weight: 900;
       letter-spacing: 0.5px;
       margin: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .lot-header-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      column-gap: 12px;
+      row-gap: 4px;
+      align-items: center;
+    }
+
+    .lot-type-badge {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .lot-reg-title {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .lot-model-sub {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lot-livery-wrap {
+      grid-column: 3;
+      grid-row: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      justify-self: end;
+      align-self: center;
+    }
+
+    .lot-livery-caption {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
       line-height: 1;
       white-space: nowrap;
     }
@@ -1575,19 +1553,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
 
     return `
       <div class="plane-header-card lot-header-card">
-        <div class="lot-model-cell">
-          <span class="lot-model-text">${modelName}</span>
-        </div>
-        <div class="lot-side-title-cell">
-          <span class="lot-side-label">Barwy</span>
-        </div>
-        <div class="lot-main-cell plane-identity">
-          <span class="badge ${badge.cssClass}">${badge.label}</span>
-          <h1 class="plane-title">${plane.samolot}</h1>
-        </div>
-        <div class="lot-side-badge-cell">
+        <span class="badge ${badge.cssClass} lot-type-badge">${badge.label}</span>
+        <h1 class="plane-title lot-reg-title">${plane.samolot}</h1>
+        <div class="lot-livery-wrap">
+          <span class="lot-livery-caption">Barwy</span>
           <span class="badge badge-var">${liveryName}</span>
         </div>
+        <span class="lot-model-sub">${modelName}</span>
       </div>
 
       <div class="section-card">
