@@ -478,7 +478,7 @@
     }
 
     .lot-banner-model {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.2px;
       color: var(--lot-color);
@@ -488,38 +488,102 @@
 
     .lot-merged-badge {
       display: inline-flex;
-      align-items: center;
+      align-items: stretch;
       gap: 0;
       padding: 0;
       overflow: hidden;
       border-radius: 10px;
-      border: 1.5px solid #38bdf8;
-      background: #e0f2fe;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border: 1.5px solid var(--lot-color);
+      background: var(--lot-color);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
     .lot-merged-badge .lot-mb-type {
-      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      color: #075985;
-      background: #e0f2fe;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: var(--lot-color);
       text-transform: uppercase;
       line-height: 1.1;
       white-space: nowrap;
     }
 
+    .lot-merged-badge .lot-mb-divider {
+      width: 2px;
+      background: #dc2626;
+      flex-shrink: 0;
+    }
+
     .lot-merged-badge .lot-mb-reg {
-      padding: 5px 12px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
       font-size: 22px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      color: var(--primary);
+      color: #0f172a;
       background: #ffffff;
-      border-left: 1.5px solid #38bdf8;
       line-height: 1.05;
       white-space: nowrap;
+    }
+
+    .lot-livery-badge {
+      background: var(--lot-color);
+      color: #ffffff;
+      border: 1px solid var(--lot-color);
+    }
+
+    .lot-livery-badge.livery-pekao,
+    .lot-livery-badge.livery-niepodlegly {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #dc2626;
+    }
+
+    .lot-livery-badge.livery-itaka {
+      background: #d8232a;
+      color: #ffffff;
+      border: 1px solid #d8232a;
+    }
+
+    .lot-livery-badge.livery-krosno {
+      background: #836d4e;
+      color: #0f172a;
+      border: 1px solid #6f5b40;
+    }
+
+    .lot-livery-badge.livery-retro {
+      background: #64748b;
+      color: #38bdf8;
+      border: 1px solid #475569;
+    }
+
+    .lot-livery-badge.livery-star-alliance {
+      background: #212529;
+      color: #ffffff;
+      border: 1px solid #212529;
+    }
+
+    .lot-livery-badge.livery-mazury {
+      background: #0284c7;
+      color: #ffffff;
+      border: 1px solid #0369a1;
+    }
+
+    .lot-livery-badge.livery-lubuskie {
+      background: #15803d;
+      color: #ffffff;
+      border: 1px solid #166534;
+    }
+
+    .lot-livery-badge.livery-franek {
+      background: #ffffff;
+      color: var(--lot-color);
+      border: 1.5px solid var(--lot-color);
     }
 
     .badge {
@@ -1553,6 +1617,29 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     const badge = getBadgeInfo(plane);
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
     const liveryName = plane.livery || "LOT";
+    function getLotLiveryClass(regRaw, liveryRaw) {
+      const reg = String(regRaw || "").trim().toUpperCase();
+      const liv = String(liveryRaw || "").trim().toUpperCase();
+
+      if (reg === "SP-LVG" || liv === "PEKAO") return "badge lot-livery-badge livery-pekao";
+      if (reg === "SP-LVL" || liv === "ITAKA") return "badge lot-livery-badge livery-itaka";
+      if (reg === "SP-LVK" || liv === "KROSNO") return "badge lot-livery-badge livery-krosno";
+      if (reg === "SP-LVD" || reg === "SP-LSC" || liv === "NIEPODLEGLY" || liv === "NIEPODLEGŁY") {
+        return "badge lot-livery-badge livery-niepodlegly";
+      }
+      if (reg === "SP-LIM" || liv.includes("RETRO")) return "badge lot-livery-badge livery-retro";
+      if (reg === "SP-LIO" || reg === "SP-LVF" || liv.includes("STAR ALLIANCE")) {
+        return "badge lot-livery-badge livery-star-alliance";
+      }
+      if (reg === "SP-LNM" || reg === "SP-LNF" || liv.includes("MAZURY")) {
+        return "badge lot-livery-badge livery-mazury";
+      }
+      if (reg === "SP-LIC" || liv.includes("LUBUSKIE")) return "badge lot-livery-badge livery-lubuskie";
+      if (reg === "SP-LRF" || liv.includes("FRANEK")) return "badge lot-livery-badge livery-franek";
+      return "badge lot-livery-badge";
+    }
+
+    const liveryBadgeClass = getLotLiveryClass(plane.samolot, liveryName);
     const equipmentRaw = plane.sprzet_zawartosc || "";
     const equipmentItems = equipmentRaw
       .split(/[;+]/)
@@ -1583,12 +1670,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
         <div class="plane-identity">
           <div class="lot-merged-badge" aria-label="${badge.label} ${plane.samolot}">
             <span class="lot-mb-type">${badge.label}</span>
+            <span class="lot-mb-divider" aria-hidden="true"></span>
             <span class="lot-mb-reg">${plane.samolot}</span>
           </div>
         </div>
         <div class="lot-livery-wrap">
           <span class="lot-livery-caption">Barwy</span>
-          <span class="badge badge-var">${liveryName}</span>
+          <span class="${liveryBadgeClass}">${liveryName}</span>
         </div>
       </div>
 
