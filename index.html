@@ -481,12 +481,44 @@
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.2px;
-      color: #252668;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 4px 10px;
+      color: var(--lot-color);
       line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .lot-merged-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1.5px solid #38bdf8;
+      background: #e0f2fe;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .lot-merged-badge .lot-mb-type {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #075985;
+      background: #e0f2fe;
+      text-transform: uppercase;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .lot-merged-badge .lot-mb-reg {
+      padding: 5px 12px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: #ffffff;
+      border-left: 1.5px solid #38bdf8;
+      line-height: 1.05;
       white-space: nowrap;
     }
 
@@ -1510,6 +1542,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     };
   }
 
+  function formatLotChecklistItem(rawItem) {
+    const item = String(rawItem || "").trim();
+    if (!item) return "";
+    // Replace "wózek" / "wózki" / "wózków" (not already followed by 1/2 or 1/1) with "wózek 1/2" etc.
+    return item.replace(/\b(wózek|wózki|wózków)(?!\s*1\/[12])\b/gi, "$1 1/2");
+  }
+
   function renderLotPlaneCard(plane) {
     const badge = getBadgeInfo(plane);
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
@@ -1517,7 +1556,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     const equipmentRaw = plane.sprzet_zawartosc || "";
     const equipmentItems = equipmentRaw
       .split(/[;+]/)
-      .map((s) => s.trim())
+      .map((s) => formatLotChecklistItem(s))
       .filter(Boolean);
 
     const equipChecklistHTML = equipmentItems.length
@@ -1542,8 +1581,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     return `
       <div class="plane-header-card lot-header-card">
         <div class="plane-identity">
-          <span class="badge ${badge.cssClass}">${badge.label}</span>
-          <h1 class="plane-title">${plane.samolot}</h1>
+          <div class="lot-merged-badge" aria-label="${badge.label} ${plane.samolot}">
+            <span class="lot-mb-type">${badge.label}</span>
+            <span class="lot-mb-reg">${plane.samolot}</span>
+          </div>
         </div>
         <div class="lot-livery-wrap">
           <span class="lot-livery-caption">Barwy</span>
@@ -1553,7 +1594,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
 
       <div class="section-card">
         <div class="section-banner przod">
-          <span>✈️ SPRZĘT I KONFIGURACJA</span>
+          <span>✈️ ZAWARTOŚĆ SPRZĘTU</span>
           <span class="lot-banner-model">${modelName}</span>
         </div>
         <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
@@ -1571,9 +1612,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
           </div>
         </div>
         <div class="unit-block">
-          <div class="unit-header">
-            <div class="unit-title">Zawartość sprzętu: ${plane.sprzet_zawartosc || "-"}</div>
-          </div>
           ${equipChecklistHTML}
         </div>
       </div>
