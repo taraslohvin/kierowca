@@ -232,15 +232,15 @@
     }
 
     .chip.chip-enter {
-      background: var(--enter-color);
-      color: #ffffff;
-      border-color: var(--enter-color);
+      background: #4abfe8;
+      color: #062838;
+      border-color: rgba(186, 230, 253, 0.55);
     }
 
     .chip.chip-lot {
-      background: var(--lot-color);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
+      background: #484c9e;
+      color: #f8fafc;
+      border-color: rgba(199, 210, 254, 0.35);
     }
 
     main {
@@ -299,6 +299,57 @@
 
     .airline-pick-btn.lot {
       background: var(--lot-color);
+    }
+
+
+    .airline-pick-btn.is-inactive {
+      background: #94a3b8;
+      color: #f8fafc;
+      box-shadow: none;
+      opacity: 0.72;
+    }
+
+    .lot-trasa-group {
+      margin-top: 14px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .lot-trasa-title {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--lot-color);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .lot-model-block {
+      margin-top: 10px;
+    }
+
+    .lot-model-block:first-of-type {
+      margin-top: 0;
+    }
+
+    .lot-model-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lot-model-block .grid-planes {
+      margin-top: 0;
     }
 
     .grid-planes {
@@ -1132,6 +1183,67 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     });
   }
 
+  function renderLotGroupedSections(list) {
+    const trasaMap = new Map();
+    list.forEach((p) => {
+      const trasa = (p.rodzaj_tras && String(p.rodzaj_tras).trim() && String(p.rodzaj_tras).trim() !== "-")
+        ? String(p.rodzaj_tras).trim()
+        : "Pozostałe trasy";
+      const model = (p.model_samolotu && String(p.model_samolotu).trim() && String(p.model_samolotu).trim() !== "-")
+        ? String(p.model_samolotu).trim()
+        : (p.typ_samolotu && String(p.typ_samolotu).trim() && String(p.typ_samolotu).trim() !== "-")
+          ? String(p.typ_samolotu).trim()
+          : "Inny model";
+
+      if (!trasaMap.has(trasa)) trasaMap.set(trasa, new Map());
+      const modelMap = trasaMap.get(trasa);
+      if (!modelMap.has(model)) modelMap.set(model, []);
+      modelMap.get(model).push(p);
+    });
+
+    const container = document.createElement("div");
+    container.id = "lotGroupedPlanes";
+
+    trasaMap.forEach((modelMap, trasaName) => {
+      const trasaCnt = Array.from(modelMap.values()).reduce((acc, arr) => acc + arr.length, 0);
+      const trasaCard = document.createElement("div");
+      trasaCard.className = "lot-trasa-group";
+
+      const trasaHeader = document.createElement("div");
+      trasaHeader.className = "lot-trasa-title";
+      trasaHeader.textContent = `${trasaName} (${trasaCnt})`;
+      trasaCard.appendChild(trasaHeader);
+
+      modelMap.forEach((planesArr, modelName) => {
+        const modelBlock = document.createElement("div");
+        modelBlock.className = "lot-model-block";
+
+        const modelLabel = document.createElement("div");
+        modelLabel.className = "lot-model-label";
+        modelLabel.innerHTML = `<span>${modelName}</span><span>${planesArr.length}</span>`;
+        modelBlock.appendChild(modelLabel);
+
+        const grid = document.createElement("div");
+        grid.className = "grid-planes";
+        planesArr.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "grid-plane-btn";
+          btn.textContent = p.samolot;
+          btn.onclick = () => selectPlane(p.samolot);
+          grid.appendChild(btn);
+        });
+
+        modelBlock.appendChild(grid);
+        trasaCard.appendChild(modelBlock);
+      });
+
+      container.appendChild(trasaCard);
+    });
+
+    return container;
+  }
+
   function renderHomeGrid() {
     const main = document.getElementById("appMain");
     const eCount = planesDB.filter((p) => p._operator === "ENTER").length;
@@ -1153,28 +1265,38 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
 
     const list = getFilteredPlanes();
     const activeLabel = activeOperatorFilter === "LOT" ? `LOT (${lCount})` : `Enter (${eCount})`;
+    const enterInactiveClass = activeOperatorFilter === "ENTER" ? "" : " is-inactive";
+    const lotInactiveClass = activeOperatorFilter === "LOT" ? "" : " is-inactive";
 
     main.innerHTML = `
       <div class="empty-state" style="padding-top:16px;">
         <h2>${activeLabel}</h2>
         <p>Wpisz 3 ostatnie litery rejestracji w wyszukiwarkę, lub wybierz samolot z paska na górze albo poniżej.</p>
         <div class="airline-selector" style="margin-bottom:14px;">
-          <button type="button" class="airline-pick-btn enter" style="opacity:${activeOperatorFilter === "ENTER" ? "1" : "0.65"};" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
-          <button type="button" class="airline-pick-btn lot" style="opacity:${activeOperatorFilter === "LOT" ? "1" : "0.65"};" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
+          <button type="button" class="airline-pick-btn enter${enterInactiveClass}" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
+          <button type="button" class="airline-pick-btn lot${lotInactiveClass}" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
         </div>
-        <div id="allPlanesGrid" class="grid-planes"></div>
+        <div id="planesContainer"></div>
       </div>
     `;
 
-    const grid = document.getElementById("allPlanesGrid");
-    list.forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "grid-plane-btn";
-      btn.textContent = p.samolot;
-      btn.onclick = () => selectPlane(p.samolot);
-      grid.appendChild(btn);
-    });
+    const planesContainer = document.getElementById("planesContainer");
+    if (activeOperatorFilter === "LOT") {
+      planesContainer.appendChild(renderLotGroupedSections(list));
+    } else {
+      const grid = document.createElement("div");
+      grid.id = "allPlanesGrid";
+      grid.className = "grid-planes";
+      list.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "grid-plane-btn";
+        btn.textContent = p.samolot;
+        btn.onclick = () => selectPlane(p.samolot);
+        grid.appendChild(btn);
+      });
+      planesContainer.appendChild(grid);
+    }
   }
 
   function evaluateQtyStatus(qtyRaw, limitRaw) {
