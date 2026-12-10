@@ -63,6 +63,7 @@
     }
 
     .header-top {
+      --search-btn-width: 92px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -70,16 +71,25 @@
       margin-bottom: 12px;
     }
 
+    .status-slot {
+      width: var(--search-btn-width);
+      flex: 0 0 var(--search-btn-width);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     .brand-btn {
       background: transparent;
       border: none;
       color: #ffffff;
-      padding: 4px 2px;
+      padding: 4px 2px 4px 16px;
       margin: 0;
       font-family: inherit;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: 0.6px;
+      line-height: 1.1;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -330,11 +340,20 @@
     }
 
     .plane-identity {
-      display: flex;
+      flex: 1;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 10px;
       min-width: 0;
-      flex-wrap: wrap;
+    }
+
+    .plane-identity > :first-child {
+      justify-self: start;
+    }
+
+    .plane-identity > :last-child:not(.plane-title) {
+      justify-self: end;
     }
 
     .plane-title {
@@ -343,6 +362,8 @@
       letter-spacing: 0.5px;
       margin: 0;
       line-height: 1;
+      text-align: center;
+      justify-self: center;
     }
 
     .badge {
@@ -625,7 +646,9 @@
 <header>
   <div class="header-top">
     <button type="button" id="brandBtn" class="brand-btn" aria-label="Strona główna">JAK ŁADUJE ✈️</button>
-    <div id="syncStatus" class="status-pill">Ładowanie...</div>
+    <div class="status-slot">
+      <div id="syncStatus" class="status-pill">Ładowanie...</div>
+    </div>
   </div>
   <div class="search-box">
     <div class="prefix">SP-</div>
@@ -817,6 +840,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       statusEl.textContent = "Błąd bazy";
       statusEl.className = "status-pill offline";
     }
+    syncSearchBtnSlotWidth();
   }
 
   function focusSearchInput(delay = 0) {
@@ -1503,10 +1527,19 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     window.scrollTo(0, 0);
   }
 
+  function syncSearchBtnSlotWidth() {
+    const searchBtn = document.getElementById("searchBtn");
+    const headerTop = document.querySelector(".header-top");
+    if (searchBtn && headerTop && searchBtn.offsetWidth > 0) {
+      headerTop.style.setProperty("--search-btn-width", `${searchBtn.offsetWidth}px`);
+    }
+  }
+
   function initUI() {
     const inputEl = document.getElementById("planeInput");
     const clearBtn = document.getElementById("clearBtn");
     const searchBtn = document.getElementById("searchBtn");
+    syncSearchBtnSlotWidth();
 
     bindBrandButton();
     renderChips(inputEl ? inputEl.value : "");
@@ -1559,7 +1592,9 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
 
   window.addEventListener("DOMContentLoaded", () => {
     bindBrandButton();
+    syncSearchBtnSlotWidth();
   });
+  window.addEventListener("resize", syncSearchBtnSlotWidth);
 
   loadDatabase();
 </script>
