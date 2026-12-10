@@ -1613,6 +1613,59 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     return item.replace(/\b(wózek|wózki|wózków)(?!\s*1\/[12])\b/gi, "$1 1/2");
   }
 
+    const LOT_UWAGI_BY_GRUPA = {
+    "Embraer": [
+      "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+      "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+      "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+      "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+      "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+      "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+      "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+      "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing": [
+      "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH)."
+    ]
+  };
+
+  const LOT_UWAGI_BY_ZALADUNEK = {
+    "E9A_2_PUSTE_POJEMNIKI": [
+      "!!! Pamiętaj o 2 PUSTE POJEMNIKI"
+    ],
+    "Boeing_V1": [
+      "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+      "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony."
+    ]
+  };
+
+  function collectLotNotes(plane) {
+    const notes = [];
+    const seen = new Set();
+    const pushNote = (txt) => {
+      const cleaned = String(txt || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return;
+      const key = cleaned.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      notes.push(cleaned);
+    };
+
+    const gKey = String(plane.grupa || "").trim();
+    const zKey = String(plane.grupa_zaladunku || "").trim();
+
+    (LOT_UWAGI_BY_GRUPA[gKey] || []).forEach(pushNote);
+    (LOT_UWAGI_BY_ZALADUNEK[zKey] || []).forEach(pushNote);
+
+    if (plane.uwagi && String(plane.uwagi).trim() && String(plane.uwagi).trim() !== "-") {
+      String(plane.uwagi)
+        .split(/[\r\n]+/)
+        .forEach(pushNote);
+    }
+
+    return notes;
+  }
+
   function renderLotPlaneCard(plane) {
     const badge = getBadgeInfo(plane);
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
@@ -1713,6 +1766,22 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       </div>
     `;
 
+    const notesList = collectLotNotes(plane);
+    const notesMeta = [plane.grupa, plane.grupa_zaladunku].filter(Boolean).join(" • ");
+    const uwagiHTML = notesList.length ? `
+      <div class="section-card">
+        <div class="extra-tyl-box" style="border-top:none;">
+          <div class="extra-tyl-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>Uwagi</span>
+            ${notesMeta ? `<span style="font-size:11px;font-weight:700;opacity:0.85;">${notesMeta}</span>` : ""}
+          </div>
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#92400e;line-height:1.4;">
+            ${notesList.map((n) => `<li>${n}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    ` : "";
+
     return `
       <div class="plane-header-card lot-header-card">
         <div class="plane-identity">
@@ -1754,14 +1823,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
 
       ${galleySectionsHTML}
 
-      ${plane.uwagi ? `
-        <div class="section-card">
-          <div class="extra-tyl-box" style="border-top:none;">
-            <div class="extra-tyl-title">Uwagi</div>
-            <div style="font-size:14px;font-weight:700;color:#92400e;">${plane.uwagi}</div>
-          </div>
-        </div>
-      ` : ""}
+      ${uwagiHTML}
 
       <div class="actions-stack">
         <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
