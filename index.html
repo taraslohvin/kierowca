@@ -389,43 +389,12 @@
     .lot-vy-section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .lot-vy-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-align: center;
     }
 
     .lot-vy-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .lot-vy-divider::before,
-    .lot-vy-divider::after {
-      content: "";
-      flex: 1;
       height: 1.5px;
       background: #cbd5e1;
-    }
-
-    .lot-vy-divider-label {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      color: var(--primary);
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 2px 10px;
-      white-space: nowrap;
+      margin: 12px 0;
     }
 
     .grid-planes {
@@ -1339,10 +1308,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
           if (vPlanes.length > 0) {
             const vSec = document.createElement("div");
             vSec.className = "lot-vy-section";
-            const vTag = document.createElement("div");
-            vTag.className = "lot-vy-tag";
-            vTag.textContent = `V (${vPlanes.length})`;
-            vSec.appendChild(vTag);
             vSec.appendChild(buildPlaneGrid(vPlanes));
             modelBody.appendChild(vSec);
           }
@@ -1350,17 +1315,12 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
           if (vPlanes.length > 0 && yPlanes.length > 0) {
             const divider = document.createElement("div");
             divider.className = "lot-vy-divider";
-            divider.innerHTML = `<span class="lot-vy-divider-label">V / Y</span>`;
             modelBody.appendChild(divider);
           }
 
           if (yPlanes.length > 0) {
             const ySec = document.createElement("div");
             ySec.className = "lot-vy-section";
-            const yTag = document.createElement("div");
-            yTag.className = "lot-vy-tag";
-            yTag.textContent = `Y (${yPlanes.length})`;
-            ySec.appendChild(yTag);
             ySec.appendChild(buildPlaneGrid(yPlanes));
             modelBody.appendChild(ySec);
           }
