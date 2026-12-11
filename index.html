@@ -946,8 +946,8 @@
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot_zaladunki.csv";
   const LOT_UWAGI_CSV_FILE = "lot_UWAGI.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v26";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v26";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v27";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v27";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_wozki_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_wozki_limit,tyl_poj_limit,tyl_piec_limit,uwagi
 SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,2HS only,,,,,,,,
@@ -1120,10 +1120,38 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
     }, delay);
   }
 
-  function parseCSV(text) {
-    const cleanText = String(text || "").replace(/^﻿/, "").trim();
-    if (!cleanText) return [];
+  function splitDelimitedLine(line, delimiter) {
+    const out = [];
+    let curVal = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      const next = line[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          curVal += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          curVal += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === delimiter) {
+        out.push(curVal.trim());
+        curVal = "";
+      } else {
+        curVal += ch;
+      }
+    }
+    out.push(curVal.trim());
+    return out;
+  }
 
+  function tokenizeCSVRows(text) {
+    const cleanText = String(text || "").replace(/^\uFEFF/, "").trim();
+    if (!cleanText) return [];
     const firstLine = cleanText.split(/\r?\n/)[0] || "";
     const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
 
@@ -1170,19 +1198,101 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
       curRow.push(curVal.trim());
       rows.push(curRow);
     }
+    return rows;
+  }
 
-    if (rows.length < 2) return [];
-    const headers = rows[0].map((h) => h.trim().toLowerCase());
-    return rows
-      .slice(1)
-      .filter((r) => r.length > 1 && r[0])
-      .map((r) => {
-        const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = r[idx] !== undefined ? r[idx] : "-";
-        });
-        return obj;
+  function parseCSV(text) {
+    const rawRows = tokenizeCSVRows(text);
+    if (rawRows.length < 2) return [];
+
+    let startIdx = 0;
+    if (rawRows[0].some((c) => /^(KEEP|SKIP)\s*:/i.test(String(c || "").trim()))) {
+      startIdx = 1;
+    }
+    if (rawRows.length <= startIdx + 1) return [];
+
+    const headers = rawRows[startIdx].map((h) => String(h || "").replace(/^\.+/, "").trim().toLowerCase());
+    const regColIdx = headers.findIndex(
+      (h) => h === "samolot" || h.includes("znaki_rejestracyjne") || h.includes("rejestracj")
+    );
+
+    const findIdx = (pred) => headers.findIndex(pred);
+    const idxRodzaj = findIdx((h) => h.includes("rodzaj_tras") || h.includes("trasa"));
+    const idxGrupa = findIdx((h) => h === "grupa");
+    const idxBadge = findIdx((h) => h === "badge");
+    const idxBadgeBlue = findIdx((h) => h.includes("badge_blue"));
+    const idxTyp = findIdx((h) => h.includes("typ_samolotu") || h === "typ");
+    const idxModel = findIdx((h) => h.includes("model_samolotu") || h === "model");
+    const idxLivery = findIdx((h) => h.includes("livery") || h.includes("barwy"));
+    const idxGrpZal = findIdx((h) => h.includes("grupa_zaladunku"));
+    const idxSprzet = findIdx((h) => h.includes("sprzęt_zawartość") || h.includes("sprzet_zawartosc") || h.includes("sprzet"));
+    const idxW12 = findIdx((h) => h.includes("wózek 1/2") || h.includes("wozek_1_2") || h.includes("wozek 1/2"));
+    const idxPoj = findIdx((h) => h.includes("pojemnik (szt.)") || h === "pojemnik");
+    const idxTorba = findIdx((h) => h.includes("torba (szt.)") || h === "torba");
+    const idxPzW11 = findIdx((h) => h.includes("przód limit wózków 1/1") || h.includes("przod_wozki_1_1_limit"));
+    const idxPzW12 = findIdx((h) => h.includes("przód limit wózków 1/2") || h.includes("przod_wozki_1_2_limit"));
+    const idxPzPoj = findIdx((h) => h.includes("przód limit pojemników") || h.includes("przod_poj_limit"));
+    const idxPzPiec = findIdx((h) => h.includes("przód limit piecików") || h.includes("przod_piec_limit"));
+    const idxTyW11 = findIdx((h) => h.includes("tył limit wózków 1/1") || h.includes("tyl_wozki_1_1_limit"));
+    const idxTyW12 = findIdx((h) => h.includes("tył limit wózków 1/2") || h.includes("tyl_wozki_1_2_limit"));
+    const idxTyPoj = findIdx((h) => h.includes("tył limit pojemników") || h.includes("tyl_poj_limit"));
+    const idxTyPiec = findIdx((h) => h.includes("tył limit piecików") || h.includes("tyl_piec_limit"));
+
+    const getCell = (r, idx, fallback = "-") => {
+      if (idx < 0 || idx >= r.length) return fallback;
+      const v = String(r[idx] ?? "").trim();
+      return v;
+    };
+
+    const records = [];
+    for (let i = startIdx + 1; i < rawRows.length; i++) {
+      const r = rawRows[i];
+      if (!r || !r.some((c) => String(c || "").trim())) continue;
+
+      const baseObj = {};
+      headers.forEach((h, idx) => {
+        if (h) baseObj[h] = r[idx] !== undefined ? String(r[idx]).trim() : "-";
       });
+
+      const rawRegField = regColIdx >= 0 ? getCell(r, regColIdx, "") : String(baseObj.samolot || "").trim();
+      if (!rawRegField) continue;
+
+      const regs = rawRegField
+        .split(/[;,\s]+/)
+        .map((s) => s.trim().toUpperCase())
+        .filter((s) => /^SP-[A-Z0-9]{3}$/.test(s));
+
+      if (regs.length === 0) continue;
+
+      for (const reg of regs) {
+        const rec = {
+          ...baseObj,
+          samolot: reg,
+          rodzaj_tras: getCell(r, idxRodzaj, baseObj.rodzaj_tras || "-"),
+          grupa: getCell(r, idxGrupa, baseObj.grupa || "-"),
+          badge: getCell(r, idxBadge, baseObj.badge || "-"),
+          badge_blue: getCell(r, idxBadgeBlue, baseObj.badge_blue || "-"),
+          typ_samolotu: getCell(r, idxTyp, baseObj.typ_samolotu || "-"),
+          model_samolotu: getCell(r, idxModel, baseObj.model_samolotu || "-"),
+          livery: getCell(r, idxLivery, baseObj.livery || "LOT"),
+          grupa_zaladunku: getCell(r, idxGrpZal, baseObj.grupa_zaladunku || "-"),
+          sprzet_zawartosc: getCell(r, idxSprzet, baseObj.sprzet_zawartosc || "-"),
+          wozek_1_2: getCell(r, idxW12, baseObj.wozek_1_2 || "-"),
+          pojemnik: getCell(r, idxPoj, baseObj.pojemnik || "-"),
+          torba: getCell(r, idxTorba, baseObj.torba || "-"),
+          przod_wozki_1_1_limit: getCell(r, idxPzW11, baseObj.przod_wozki_1_1_limit || "-"),
+          przod_wozki_1_2_limit: getCell(r, idxPzW12, baseObj.przod_wozki_1_2_limit || "-"),
+          przod_poj_limit: getCell(r, idxPzPoj, baseObj.przod_poj_limit || "-"),
+          przod_piec_limit: getCell(r, idxPzPiec, baseObj.przod_piec_limit || "-"),
+          tyl_wozki_1_1_limit: getCell(r, idxTyW11, baseObj.tyl_wozki_1_1_limit || "-"),
+          tyl_wozki_1_2_limit: getCell(r, idxTyW12, baseObj.tyl_wozki_1_2_limit || "-"),
+          tyl_poj_limit: getCell(r, idxTyPoj, baseObj.tyl_poj_limit || "-"),
+          tyl_piec_limit: getCell(r, idxTyPiec, baseObj.tyl_piec_limit || "-")
+        };
+        records.push(rec);
+      }
+    }
+    return records;
   }
 
   function detectOperator(row) {
