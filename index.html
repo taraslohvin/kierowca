@@ -944,9 +944,10 @@
 
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
-  const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v25";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v25";
+  const LOT_CSV_FILE = "lot_zaladunki.csv";
+  const LOT_UWAGI_CSV_FILE = "lot_UWAGI.csv";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v26";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v26";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_wozki_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_wozki_limit,tyl_poj_limit,tyl_piec_limit,uwagi
 SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,2HS only,,,,,,,,
@@ -1204,6 +1205,64 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
       });
   }
 
+
+  function parseLotUwagiCSV(text) {
+    const cleanText = String(text || "").replace(/^\uFEFF/, "").trim();
+    if (!cleanText) return {};
+    const firstLine = cleanText.split(/\r?\n/)[0] || "";
+    const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
+    const rows = [];
+    let curVal = "", inQuotes = false, curRow = [];
+    for (let i = 0; i < cleanText.length; i++) {
+      const ch = cleanText[i], next = cleanText[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { curVal += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { curVal += ch; }
+      } else if (ch === '"') { inQuotes = true; }
+      else if (ch === delimiter) { curRow.push(curVal.trim()); curVal = ""; }
+      else if (ch === "\r" && next === "\n") { curRow.push(curVal.trim()); rows.push(curRow); curRow = []; curVal = ""; i++; }
+      else if (ch === "\n" || ch === "\r") { curRow.push(curVal.trim()); rows.push(curRow); curRow = []; curVal = ""; }
+      else { curVal += ch; }
+    }
+    if (curVal.length > 0 || curRow.length > 0) { curRow.push(curVal.trim()); rows.push(curRow); }
+    if (rows.length < 2) return {};
+    const headers = rows[0].map((h) => h.trim().toLowerCase());
+    const idxGrpZal = headers.findIndex((h) => h.includes("grupa_zaladunku"));
+    if (idxGrpZal === -1) return {};
+    const out = {};
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r];
+      const keyZal = String(row[idxGrpZal] || "").trim();
+      if (!keyZal) continue;
+      const list = [];
+      const seen = new Set();
+      row.forEach((cell, cIdx) => {
+        if (cIdx === idxGrpZal) return;
+        const h = headers[cIdx] || "";
+        if (h === ".grupa" || h === "grupa") return;
+        const clean = String(cell || "").replace(/\s+/g, " ").trim();
+        if (!clean || clean.toUpperCase() === "BRAK") return;
+        const low = clean.toLowerCase();
+        if (!seen.has(low)) { seen.add(low); list.push(clean); }
+      });
+      if (list.length) out[keyZal] = list;
+    }
+    return out;
+  }
+
+  async function loadLotUwagiLive() {
+    try {
+      const res = await fetch(`${LOT_UWAGI_CSV_FILE}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const txt = await res.text();
+      const parsed = parseLotUwagiCSV(txt);
+      Object.keys(parsed).forEach((k) => {
+        LOT_UWAGI_BY_ZALADUNEK[k] = parsed[k];
+      });
+    } catch (_) {}
+  }
+
   async function tryFetchCSV(fileName) {
     const res = await fetch(`${fileName}?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`${fileName} HTTP ${res.status}`);
@@ -1226,10 +1285,16 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
       liveEnter = true;
     } catch (_) {}
 
+    await loadLotUwagiLive();
     try {
       lotData = normalizeDataset(await tryFetchCSV(LOT_CSV_FILE), "LOT");
       liveLot = true;
-    } catch (_) {}
+    } catch (_) {
+      try {
+        lotData = normalizeDataset(await tryFetchCSV("lot-zaladunki.csv"), "LOT");
+        liveLot = true;
+      } catch (_) {}
+    }
 
     if (liveEnter || liveLot) {
       if (!liveEnter) {
@@ -1660,7 +1725,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
   const LOT_UWAGI_BY_ZALADUNEK = {
     "E9A_2_PUSTE_POJEMNIKI": [
         "!!! Pamiętaj o 2 PUSTE POJEMNIKI",
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1670,7 +1735,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E7A_2PT": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1680,7 +1745,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E75_1WP": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1690,7 +1755,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E76_1WP": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1700,7 +1765,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E90_1WP": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1710,7 +1775,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E9A_1P2T": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1720,7 +1785,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E95_1WP": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1730,7 +1795,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E95_1P2T": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1740,7 +1805,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "E295_1WP": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
@@ -1750,10 +1815,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_V1": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
@@ -1763,10 +1828,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_V2": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
@@ -1776,10 +1841,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_V3": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
@@ -1789,10 +1854,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_V4": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 muszą być ustawione parami.",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
         "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1801,10 +1866,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_Y": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
@@ -1814,10 +1879,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_W1": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
@@ -1827,10 +1892,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_W2": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
@@ -1840,10 +1905,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
         "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_W3": [
-        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Zawsze weryfikuj kompletność wedlug wukazu u brygadzisty.",
         "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
         "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Podwójne stanowisko wózkow 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
         "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
         "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
         "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
