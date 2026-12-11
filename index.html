@@ -82,7 +82,6 @@
     .brand-btn {
       background: transparent;
       border: none;
-      color: #c2a67f;
       padding: 4px 2px 4px 16px;
       margin: 0;
       font-family: inherit;
@@ -97,6 +96,22 @@
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    .brand-gold-text {
+      display: inline-block;
+      background: linear-gradient(180deg, #fff3b0 0%, #f3c64f 36%, #c8962e 72%, #f7d87c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #e5b842;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+    }
+
+    .brand-plane {
+      display: inline-block;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .brand-btn:active {
@@ -531,6 +546,23 @@
       white-space: nowrap;
     }
 
+    .badge_blue {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #38bdf8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .lot-livery-badge {
       background: var(--lot-color);
       color: #ffffff;
@@ -865,7 +897,7 @@
 
 <header>
   <div class="header-top">
-    <button type="button" id="brandBtn" class="brand-btn" aria-label="Strona główna">JAK ŁADUJE ✈️</button>
+    <button type="button" id="brandBtn" class="brand-btn" aria-label="Strona główna"><span class="brand-gold-text">JAK ŁADUJE</span><span class="brand-plane" aria-hidden="true">✈️</span></button>
     <div class="status-slot">
       <div id="syncStatus" class="status-pill">Ładowanie...</div>
     </div>
@@ -905,98 +937,100 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v21";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v21";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v24";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v24";
 
-  const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,typ_samolotu,model_samolotu,livery,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_limit,tyl_poj_limit,tyl_piec_limit,uwagi
-SP-LII,Krótkodystansowe,Embraer,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,,,,,,
-SP-LIL,Krótkodystansowe,Embraer,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,,,,,,
-SP-LIN,Krótkodystansowe,Embraer,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,,,,,,
-SP-LIK,Krótkodystansowe,Embraer,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,,,,,,
-SP-LIM,Krótkodystansowe,Embraer,E75,E75,Embraer 175,Retro LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,,,,,,
-SP-LIO,Krótkodystansowe,Embraer,E75,E75,Embraer 175,STAR Alliance,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,,,,,,
-SP-LID,Krótkodystansowe,Embraer,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,,,,,,
-SP-LIP,Krótkodystansowe,Embraer,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,,,,,,
-SP-LIQ,Krótkodystansowe,Embraer,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,,,,,,
-SP-LIR,Krótkodystansowe,Embraer,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,,,,,,
-SP-LIC,Krótkodystansowe,Embraer,E76,E76,Embraer 175,Lubuskie,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,,,,,,
-SP-LMA,Krótkodystansowe,Embraer,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,,,,,,
-SP-LMB,Krótkodystansowe,Embraer,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,,,,,,
-SP-LMC,Krótkodystansowe,Embraer,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,,,,,,
-SP-LMD,Krótkodystansowe,Embraer,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,,,,,,
-SP-LMG,Krótkodystansowe,Embraer,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,,,,,,
-SP-LMH,Krótkodystansowe,Embraer,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,,,,,,
-SP-LME,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,LOT,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,!!! 2 PUSTE POJEMNIKI
-SP-LNN,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,
-SP-LNK,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,
-SP-LNL,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,
-SP-LMF,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,
-SP-LNI,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,N. Moravia,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,
-SP-LNM,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,Mazury,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,
-SP-LNH,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,LOT,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,!!! 2 PUSTE POJEMNIKI
-SP-LNG,Krótkodystansowe,Embraer,E9A,E9A,Embraer 195 LR,N. Moravia,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,,,,,,!!! 2 PUSTE POJEMNIKI
-SP-LNA,Krótkodystansowe,Embraer,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,,,,,,
-SP-LNB,Krótkodystansowe,Embraer,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,,,,,,
-SP-LNC,Krótkodystansowe,Embraer,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,,,,,,
-SP-LND,Krótkodystansowe,Embraer,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,,,,,,
-SP-LNE,Krótkodystansowe,Embraer,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,,,,,,
-SP-LNF,Krótkodystansowe,Embraer,E95,E95,Embraer 195 LR,Mazury,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,,,,,,
-SP-LNQ,Krótkodystansowe,Embraer,E95,E95,Embraer 195 AR,LOT,E95_1P2T,1 pojemnik + 2 torby,0,1,2,12HS only,,,,,,
-SP-LEA,Krótkodystansowe,Embraer,E295,E295,Embraer E195 E2,LOT,E295_1WP,1 wózek + 1 pojemnik,1,1,0,2HS only,,,,,,
-SP-LEB,Krótkodystansowe,Embraer,E295,E295,Embraer E195 E2,LOT,E295_1WP,1 wózek + 1 pojemnik,1,1,0,2HS only,,,,,,
-SP-LEC,Krótkodystansowe,Embraer,E295,E295,Embraer E195 E2,LOT,E295_1WP,1 wózek + 1 pojemnik,1,1,0,2HS only,,,,,,
-SP-LVA,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,,,,,
-SP-LVC,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,,,,,
-SP-LVB,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVS,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVT,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVQ,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVR,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVF,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,STAR Alliance,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVD,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,NIEPODLEGLY,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,2,,,,
-SP-LVI,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVO,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVM,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVP,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVN,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVL,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,ITAKA,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVK,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,KROSNO,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVH,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V4,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LVG,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,PEKAO,Boeing_V4,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,,,,
-SP-LYA,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYB,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYC,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYD,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYE,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYF,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYG,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYH,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYI,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYK,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYL,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYM,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LYJ,Średnio- i krótkodystansowe,Boeing,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,6,1,5FS/10HS,13,5,
-SP-LWA,Średnio- i krótkodystansowe,Boeing,B738,B738,Boeing 737-800,LOT,Boeing_W1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,3,,,,
-SP-LWC,Średnio- i krótkodystansowe,Boeing,B738,B738,Boeing 737-800,LOT,Boeing_W1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,3,,,,
-SP-LWD,Średnio- i krótkodystansowe,Boeing,B738,B738,Boeing 737-800,LOT,Boeing_W1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,3,,,,
-SP-LWB,Średnio- i krótkodystansowe,Boeing,B738,B738,Boeing 737-800,LOT,Boeing_W2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,,,,,,
-SP-LWF,Średnio- i krótkodystansowe,Boeing,B738,B738,Boeing 737-800,LOT,Boeing_W3,1 wózek + 2 pojemniki,1,2,0,3FS/8HS,2,2,,,,
-SP-LWG,Średnio- i krótkodystansowe,Boeing,B738,B738,Boeing 737-800,LOT,Boeing_W3,1 wózek + 2 pojemniki,1,2,0,3FS/8HS,2,2,,,,
-SP-LSA,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LSB,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LSD,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LSE,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LSF,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LSG,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LSC,Dalekodystansowe,Boeing,B789,B789,Boeing 787-9 Dreamliner,NIEPODLEGLY,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRA,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRB,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRC,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRD,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRE,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRG,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRH,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,
-SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,`;
+  const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_wozki_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_wozki_limit,tyl_poj_limit,tyl_piec_limit,uwagi
+SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,2HS only,,,,,,,,
+SP-LDI,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,2HS only,,,,,,,,
+SP-LII,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,5HS only,5HS only,,,,,,,,
+SP-LIL,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,5HS only,5HS only,,,,,,,,
+SP-LIN,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,5HS only,5HS only,,,,,,,,
+SP-LIK,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,5HS only,5HS only,,,,,,,,
+SP-LIM,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,Retro LOT,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,5HS only,5HS only,,,,,,,,
+SP-LIO,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,STAR Alliance,E75_1WP,1 wózek + 1 pojemnik,1,1,0,5HS only,5HS only,5HS only,,,,,,,,
+SP-LID,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,3HS only,3HS only,,,,,,,,
+SP-LIP,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,3HS only,3HS only,,,,,,,,
+SP-LIQ,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,3HS only,3HS only,,,,,,,,
+SP-LIR,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,3HS only,3HS only,,,,,,,,
+SP-LIC,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,Lubuskie,E76_1WP,1 wózek + 1 pojemnik,1,1,0,3HS only,3HS only,3HS only,,,,,,,,
+SP-LMA,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,8HS only,8HS only,,,,,,,,
+SP-LMB,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,8HS only,8HS only,,,,,,,,
+SP-LMC,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,8HS only,8HS only,,,,,,,,
+SP-LMD,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,8HS only,8HS only,,,,,,,,
+SP-LMG,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,8HS only,8HS only,,,,,,,,
+SP-LMH,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,E90_1WP,1 wózek + 1 pojemnik,1,1,0,8HS only,8HS only,8HS only,,,,,,,,
+SP-LME,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNN,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNK,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNL,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LMF,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNI,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,N. Moravia,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNM,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,Mazury,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNH,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNG,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,N. Moravia,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,2HS only,,,,,,,,
+SP-LNA,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,12HS only,12HS only,,,,,,,,
+SP-LNB,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,12HS only,12HS only,,,,,,,,
+SP-LNC,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,12HS only,12HS only,,,,,,,,
+SP-LND,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,12HS only,12HS only,,,,,,,,
+SP-LNE,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,12HS only,12HS only,,,,,,,,
+SP-LNF,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,Mazury,E95_1WP,1 wózek + 1 pojemnik,1,1,0,12HS only,12HS only,12HS only,,,,,,,,
+SP-LNQ,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 AR,LOT,E95_1P2T,1 pojemnik + 2 torby,0,1,2,12HS only,12HS only,12HS only,,,,,,,,
+SP-LEA,Krótkodystansowe,Embraer,E195-E2,E295,E295,Embraer E195 E2,LOT,E295_1WP,1 wózek + 1 pojemnik,1,1,0,2HS only,2HS only,2HS only,,,,,,,,
+SP-LEB,Krótkodystansowe,Embraer,E195-E2,E295,E295,Embraer E195 E2,LOT,E295_1WP,1 wózek + 1 pojemnik,1,1,0,2HS only,2HS only,2HS only,,,,,,,,
+SP-LEC,Krótkodystansowe,Embraer,E195-E2,E295,E295,Embraer E195 E2,LOT,E295_1WP,1 wózek + 1 pojemnik,1,1,0,2HS only,2HS only,2HS only,,,,,,,,
+SP-LVA,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,,,,,,,
+SP-LVC,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,,,,,,,
+SP-LVB,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVS,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVT,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVQ,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVR,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVF,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,STAR Alliance,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVD,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,NIEPODLEGLY,Boeing_V2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,2,,,,,,
+SP-LVI,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVO,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVM,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVP,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVN,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVL,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,ITAKA,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVK,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,KROSNO,Boeing_V3,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVH,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_V4,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LVG,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,PEKAO,Boeing_V4,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,,,,,,
+SP-LYA,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYB,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYC,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYD,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYE,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYF,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYG,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYH,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYI,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYK,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYL,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYM,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LYJ,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,Boeing_Y,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,5FS/10HS,13,5,
+SP-LWA,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,Boeing_W1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,3,,,,,,
+SP-LWC,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,Boeing_W1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,3,,,,,,
+SP-LWD,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,Boeing_W1,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,3,,,,,,
+SP-LWB,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,Boeing_W2,1 wózek + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,4FS/9HS,,,,,,,,
+SP-LWF,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,Boeing_W3,1 wózek + 2 pojemniki,1,2,0,3FS/8HS,3FS/8HS,3FS/8HS,2,2,,,,,,
+SP-LWG,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,Boeing_W3,1 wózek + 2 pojemniki,1,2,0,3FS/8HS,3FS/8HS,3FS/8HS,2,2,,,,,,
+SP-LSA,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LSB,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LSD,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LSE,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LSF,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LSG,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LSC,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,NIEPODLEGLY,LH_S,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRA,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRB,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRC,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRD,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRE,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRG,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRH,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,
+SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGODNIE Z WYKAZEM,,,,,,,,,,,,,,`;
 
   const EMBEDDED_ENTER_DB = [
     {"samolot":"SP-ENG","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
@@ -1613,31 +1647,204 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
     return item.replace(/\b(wózek|wózki|wózków)(?!\s*1\/[12])\b/gi, "$1 1/2");
   }
 
-    const LOT_UWAGI_BY_GRUPA = {
-    "Embraer": [
-      "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-      "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
-      "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
-      "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-      "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-      "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-      "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
-      "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
-    ],
-    "Boeing": [
-      "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH)."
-    ]
-  };
+    const LOT_UWAGI_BY_GRUPA = {};
 
   const LOT_UWAGI_BY_ZALADUNEK = {
     "E9A_2_PUSTE_POJEMNIKI": [
-      "!!! Pamiętaj o 2 PUSTE POJEMNIKI"
+        "!!! Pamiętaj o 2 PUSTE POJEMNIKI",
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E7A_2PT": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E75_1WP": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E76_1WP": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E90_1WP": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E9A_1P2T": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E95_1WP": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E95_1P2T": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "E295_1WP": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ],
     "Boeing_V1": [
-      "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
-      "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony."
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_V2": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_V3": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_V4": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 muszą być ustawione parami.",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_Y": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_W1": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_W2": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
+    ],
+    "Boeing_W3": [
+        "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
+        "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe.",
+        "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
+        "Podwójne stanowisko wózków 1/1: ustawiamy 2 wózki 1/1, albo żadne.",
+        "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
+        "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek: SP-LVG i SP-LVH).",
+        "Wózek śmietnikowy 1/2 musi być odpowiednio oznaczony.",
+        "Wózek PUSTY: przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
+        "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako pusty. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
+        "Po zakończeniu lotu: WSZYSTKIE wózki usuwamy z pokładu samolotu.",
+        "Kolejność wycofywania nadmiaru: 1. Pusty; 2. Duty Free; 3. Sky Bar."
     ]
-  };
+};
 
   function collectLotNotes(plane) {
     const notes = [];
@@ -1724,23 +1931,42 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       String(plane.model_samolotu || "").toUpperCase().includes("787") ||
       String(plane.grupa_zaladunku || "").toUpperCase().startsWith("LH_");
 
+    const pzW11 = plane.przod_wozki_1_1_limit || "-";
+    const pzW12 = plane.przod_wozki_1_2_limit || "-";
+    const pzPoj = plane.przod_poj_limit || "-";
+    const pzPiec = plane.przod_piec_limit || "-";
+    const tyW11 = plane.tyl_wozki_1_1_limit || "-";
+    const tyW12 = plane.tyl_wozki_1_2_limit || "-";
+    const tyPoj = plane.tyl_poj_limit || "-";
+    const tyPiec = plane.tyl_piec_limit || "-";
+
+    const isDreamliner =
+      String(plane.rodzaj_tras || "").toUpperCase().includes("DALEKO") ||
+      String(plane.typ_samolotu || "").toUpperCase().includes("787") ||
+      String(plane.model_samolotu || "").toUpperCase().includes("787") ||
+      String(plane.grupa_zaladunku || "").toUpperCase().startsWith("LH_");
+
     const galleySectionsHTML = isDreamliner ? "" : `
       <div class="section-card">
         <div class="section-banner przod">
           <span>⬆️ KONFIGURACJA BUFET PRZEDNI</span>
         </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi-row">
           <div class="kpi-box">
-            <div class="kpi-label">Limit wózków</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzWoz}</div>
+            <div class="kpi-label">Wózki 1/1</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzW11}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit pojemników</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPoj}</div>
+            <div class="kpi-label">Wózki 1/2</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzW12}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit piecików</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPiec}</div>
+            <div class="kpi-label">Pojemniki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPoj}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Pieciki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPiec}</div>
           </div>
         </div>
       </div>
@@ -1749,18 +1975,22 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
         <div class="section-banner tyl">
           <span>⬇️ KONFIGURACJA BUFET TYLNY</span>
         </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi-row">
           <div class="kpi-box">
-            <div class="kpi-label">Limit wózków</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyWoz}</div>
+            <div class="kpi-label">Wózki 1/1</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyW11}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit pojemników</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPoj}</div>
+            <div class="kpi-label">Wózki 1/2</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyW12}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit piecików</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPiec}</div>
+            <div class="kpi-label">Pojemniki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPoj}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Pieciki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPiec}</div>
           </div>
         </div>
       </div>
@@ -1782,14 +2012,20 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_R,ZGO
       </div>
     ` : "";
 
+    const blueBadgeVal = String(plane.badge_blue || "").trim();
+    const blueBadgeHTML = (blueBadgeVal && blueBadgeVal !== "-")
+      ? `<span class="badge_blue" title="Kod konfiguracji załadunku">${blueBadgeVal}</span>`
+      : "";
+
     return `
       <div class="plane-header-card lot-header-card">
-        <div class="plane-identity">
+        <div class="plane-identity" style="gap:8px;flex-wrap:wrap;">
           <div class="lot-merged-badge" aria-label="${badge.label} ${plane.samolot}">
             <span class="lot-mb-type">${badge.label}</span>
             <span class="lot-mb-divider" aria-hidden="true"></span>
             <span class="lot-mb-reg">${plane.samolot}</span>
           </div>
+          ${blueBadgeHTML}
         </div>
         <div class="lot-livery-wrap">
           <span class="lot-livery-caption">Barwy</span>
