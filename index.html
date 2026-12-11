@@ -100,12 +100,20 @@
 
     .brand-gold-text {
       display: inline-block;
-      background: linear-gradient(180deg, #fff3b0 0%, #f3c64f 36%, #c8962e 72%, #f7d87c 100%);
+      background: linear-gradient(
+        165deg,
+        #fff9cc 0%,
+        #ffd54f 22%,
+        #e6a822 48%,
+        #b87914 70%,
+        #ffe082 88%,
+        #d49b27 100%
+      );
       -webkit-background-clip: text;
       background-clip: text;
-      color: #e5b842;
+      color: #eab308;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
     }
 
     .brand-plane {
@@ -937,8 +945,8 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v24";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v24";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v25";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v25";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_wozki_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_wozki_limit,tyl_poj_limit,tyl_piec_limit,uwagi
 SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,2HS only,,,,,,,,
@@ -1917,19 +1925,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,LH_
           `;
         }).join("") + `</div>`
       : `<div class="empty-unit">Brak informacji o sprzęcie</div>`;
-
-    const pzWoz = plane.przod_wozki_limit || "-";
-    const pzPoj = plane.przod_poj_limit || "-";
-    const pzPiec = plane.przod_piec_limit || "-";
-    const tyWoz = plane.tyl_wozki_limit || "-";
-    const tyPoj = plane.tyl_poj_limit || "-";
-    const tyPiec = plane.tyl_piec_limit || "-";
-
-    const isDreamliner =
-      String(plane.rodzaj_tras || "").toUpperCase().includes("DALEKO") ||
-      String(plane.typ_samolotu || "").toUpperCase().includes("787") ||
-      String(plane.model_samolotu || "").toUpperCase().includes("787") ||
-      String(plane.grupa_zaladunku || "").toUpperCase().startsWith("LH_");
 
     const pzW11 = plane.przod_wozki_1_1_limit || "-";
     const pzW12 = plane.przod_wozki_1_2_limit || "-";
