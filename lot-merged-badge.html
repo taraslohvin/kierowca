@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOT Merged Badge — v2</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --surface: #ffffff;
+      --lot-blue: #252668;
+      --lot-red: #dc2626;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .plane-header-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #e2e8f0;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .plane-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Вариант 1: разделительная красная полоса в стиле ливреи LOT */
+    .lot-merged-badge {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1.5px solid var(--lot-blue);
+      background: var(--lot-blue);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .lot-merged-badge .lot-mb-type {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: var(--lot-blue);
+      text-transform: uppercase;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .lot-merged-badge .lot-mb-divider {
+      width: 4px;
+      background: var(--lot-red);
+      flex-shrink: 0;
+    }
+
+    .lot-merged-badge .lot-mb-reg {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    /* Вариант 2: более тонкий красный разделитель + красная окантовка у белой части */
+    .lot-merged-badge.accent-frame {
+      border-color: var(--lot-blue);
+    }
+
+    .lot-merged-badge.accent-frame .lot-mb-divider {
+      width: 3px;
+      background: var(--lot-red);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="plane-header-card">
+    <div class="plane-identity">
+      <div class="lot-merged-badge" aria-label="E75 SP-LIN">
+        <span class="lot-mb-type">E75</span>
+        <span class="lot-mb-divider" aria-hidden="true"></span>
+        <span class="lot-mb-reg">SP-LIN</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
