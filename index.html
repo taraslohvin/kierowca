@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="JAK ŁADUJE" />
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="JAK ŁADUJE" />
   <title>JAK ŁADUJE ✈️</title>
-  
   <style>
     :root {
       --bg: #f1f5f9;
@@ -428,6 +427,7 @@
       background: var(--accent-soft);
       border-color: var(--accent);
     }
+
 
     .plane-card {
       --navy: #141e55;
@@ -1049,7 +1049,7 @@
 <main id="appMain">
   <div class="empty-state">
     <h2>Wybierz linię lotniczą</h2>
-    <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji po <b>SP-</b> (np. ENT lub LYA), aby sprawdzić plan załadunku i limity wózków.</p>
+    <p>Kliknij <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji po <b>SP-</b> (np. ENT lub LYA), aby sprawdzić plan załadunku i limity wózków.</p>
     <div class="airline-selector">
       <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter</button>
       <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT</button>
@@ -1062,11 +1062,11 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v24";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v24";
-  const BASKET_ICE_LINE = "📋 Sprawdź obecność papierowej torby z ciastkami (jeśli dotyczy Twojego rejsu), koszyków wiklinowych oraz obowiązkowo wymień pojemniki z lodem.";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v25";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v25";
+  const BASKET_ICE_LINE = "📋 Sprawdź obecność torby papierowej z pieczywem (jeśli dotyczy Twojego rejsu) i koszyków wiklinowych, wymień pojemniki z lodem.";
 
-  const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,tyl_piec_limit
+  const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,PRZÓD limit piecyków,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,TYŁ limit piecyków
 SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,SP-LDH; SP-LDI,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,0,0,0,,0,0
 SP-LDI,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,SP-LDH; SP-LDI,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,0,0,0,,0,0
 SP-LII,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,SP-LII; SP-LIL; SP-LIN; SP-LIK,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
@@ -1177,7 +1177,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     {"samolot":"SP-ESF","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ESG","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ESH","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESI","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"3","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
+    {"samolot":"SP-ESI","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"3","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ESK","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ESL","badge":"B738","przod_1_1_ilosc":"-","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"-","przod_1_2_ilosc":"-","przod_1_2_limit":"3FS/6HS","przod_1_2_zawartosc":"-","przod_poj_ilosc":"-","przod_poj_limit":"3","przod_poj_zawartosc":"-","przod_piec_limit":"2","tyl_1_1_ilosc":"-","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"-","tyl_1_2_ilosc":"-","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"-","tyl_poj_ilosc":"-","tyl_poj_limit":"13","tyl_poj_zawartosc":"-","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ESM","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2 HS only","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
@@ -1325,12 +1325,12 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const pz11 = pick("przod_wozki_1_1_limit", "przód limit wózków 1/1", "przod limit wozkow 1/1");
     const pz12 = pick("przod_wozki_1_2_limit", "przód limit wózków 1/2", "przod limit wozkow 1/2");
     const pzPoj = pick("przod_poj_limit", "przód limit pojemników", "przod limit pojemnikow");
-    const pzPiec = pick("przod_piec_limit", "przód limit piecików", "przod limit piecykow", "przod limit piecow");
+    const pzPiec = pick("przod_piec_limit", "przód limit piecyków", "przód limit piecykow", "przod limit piecykow", "przod limit piecyków", "przod limit piecików", "przod limit piecykow", "przod limit piecow");
 
     const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1", "tyl limit wozkow 1/1");
     const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2", "tyl limit wozkow 1/2");
     const tyPoj = pick("tyl_poj_limit", "tył limit pojemników", "tyl limit pojemnikow");
-    const tyPiec = pick("tyl_piec_limit", "tył limit piecików", "tyl limit piecykow", "tyl limit piecow");
+    const tyPiec = pick("tyl_piec_limit", "tył limit piecyków", "tył limit piecykow", "tyl limit piecykow", "tyl limit piecyków", "tyl limit piecików", "tyl limit piecykow", "tyl limit piecow");
 
     return {
       ...raw,
@@ -1712,7 +1712,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       main.innerHTML = `
         <div class="empty-state">
           <h2>Wybierz linię lotniczą</h2>
-          <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji w wyszukiwarkę (np. ENT lub LYA), aby natychmiast sprawdzić plan załadunku i limity wózków.</p>
+          <p>Kliknij <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji w wyszukiwarkę (np. ENT lub LYA), aby natychmiast sprawdzić plan załadunku i limity wózków.</p>
           <div class="airline-selector">
             <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
             <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
@@ -2302,7 +2302,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPoj}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Pieciki</div>
+            <div class="kpi-label">Piecyki</div>
             <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPiec}</div>
           </div>
         </div>
@@ -2326,7 +2326,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPoj}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Pieciki</div>
+            <div class="kpi-label">Piecyki</div>
             <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPiec}</div>
           </div>
         </div>
