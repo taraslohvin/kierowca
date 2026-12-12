@@ -27,7 +27,7 @@
     }
 
     .playground {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -368,12 +368,12 @@
       gap: 12px;
     }
 
+    /* Левый блок: скругление внутрь справа + красная полоса 2px */
     #v2-work-scope .lot-mb-type-wrap {
       position: relative;
       display: inline-flex;
       align-items: stretch;
       align-self: stretch;
-      padding-right: 12px;
       flex-shrink: 0;
     }
 
@@ -425,90 +425,107 @@
       gap: 4px;
     }
 
+    /* Правый блок ливрей на всю высоту строки + зеркальное скругление слева + красная полоса 2px */
     #v2-work-scope .livery-list {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 18px 14px 0;
+      --livery-bg: #f1f5f9;
+      --livery-fg: #1e293b;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: stretch;
+      align-self: stretch;
+      flex-shrink: 0;
     }
 
-    /* .lot-livery-badge в стиле .lot-mb-type */
+    #v2-work-scope .livery-list[data-livery="LOT" i] {
+      --livery-bg: #252668;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="PEKAO" i] {
+      --livery-bg: #dc2626;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="ITAKA" i] {
+      --livery-bg: #d8232a;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="KROSNO" i] {
+      --livery-bg: #836d4e;
+      --livery-fg: #0f172a;
+    }
+
+    #v2-work-scope .livery-list[data-livery="NIEPODLEGLY" i] {
+      --livery-bg: #dc2626;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="RETRO LOT" i],
+    #v2-work-scope .livery-list[data-livery="RETRO" i] {
+      --livery-bg: #94a3b8;
+      --livery-fg: #0284c7;
+    }
+
+    #v2-work-scope .livery-list[data-livery="STAR ALLIANCE" i] {
+      --livery-bg: #212529;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="MAZURY" i] {
+      --livery-bg: #15803d;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="LUBUSKIE" i] {
+      --livery-bg: #166534;
+      --livery-fg: #ffffff;
+    }
+
+    #v2-work-scope .livery-list[data-livery="FRANEK" i] {
+      --livery-bg: #ffffff;
+      --livery-fg: #252668;
+    }
+
+    #v2-work-scope .lot-livery-curve-svg {
+      position: relative;
+      width: 14px;
+      height: 100%;
+      margin-right: -1px;
+      display: block;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    #v2-work-scope .lot-livery-curve-fill {
+      fill: var(--livery-bg);
+    }
+
+    #v2-work-scope .lot-livery-inner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px 0 10px;
+      background: var(--livery-bg);
+      color: var(--livery-fg);
+      z-index: 1;
+    }
+
     #v2-work-scope .lot-livery-badge {
       display: inline-flex;
       align-items: center;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       line-height: 1.1;
       white-space: nowrap;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="LOT" i] {
-      background: #252668;
-      color: #ffffff;
-      border-color: #252668;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="PEKAO" i] {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #dc2626;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="ITAKA" i] {
-      background: #d8232a;
-      color: #ffffff;
-      border-color: #d8232a;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="KROSNO" i] {
-      background: #836d4e;
-      color: #0f172a;
-      border-color: #836d4e;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #dc2626;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="RETRO LOT" i],
-    #v2-work-scope .lot-livery-badge[data-livery="RETRO" i] {
-      background: #94a3b8;
-      color: #0284c7;
-      border-color: #64748b;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
-      background: #212529;
-      color: #ffffff;
-      border-color: #212529;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="MAZURY" i] {
-      background: #15803d;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="LUBUSKIE" i] {
-      background: #166534;
-      color: #ffffff;
-      border-color: #166534;
-    }
-
-    #v2-work-scope .lot-livery-badge[data-livery="FRANEK" i] {
-      background: #ffffff;
-      color: #252668;
-      border-color: #252668;
+      color: var(--livery-fg);
+      background: transparent;
+      border: none;
+      padding: 0;
     }
   </style>
 </head>
@@ -563,7 +580,9 @@
 
     function renderComparison(sample) {
       const tags = parseLiveryTags(sample.livery);
-      const liveryHtml = tags
+      const primaryLivery = tags[0] || "LOT";
+
+      const liveryHtmlV1 = tags
         .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
         .join("");
 
@@ -576,7 +595,7 @@
           </div>
           <span class="lot-blue-badge">${escapeHtml(sample.badgeBlue)}</span>
           <div class="lot-livery-wrap">
-            ${liveryHtml}
+            ${liveryHtmlV1}
           </div>
         </div>
       `;
@@ -592,10 +611,14 @@
             ${blueBadgesV2Html}
           </div>
           <div class="livery-list">
-            ${liveryHtml}
+            ${liveryHtmlV1}
           </div>
         </section>
       `;
+
+      const liveryBadgesWorkHtml = tags
+        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
+        .join("");
 
       document.getElementById("v2-work-scope").innerHTML = `
         <section class="plane-header-card-v2-work" data-variant="plane-header-card-v2-work">
@@ -610,8 +633,14 @@
             <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
             ${blueBadgesV2Html}
           </div>
-          <div class="livery-list">
-            ${liveryHtml}
+          <div class="livery-list" data-livery="${escapeHtml(primaryLivery)}">
+            <svg class="lot-livery-curve-svg" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M14 0 L0 0 Q12 50 0 100 L14 100 Z" class="lot-livery-curve-fill" />
+              <path d="M0 0 Q12 50 0 100" fill="none" stroke="#dc2626" stroke-width="2" vector-effect="non-scaling-stroke" />
+            </svg>
+            <span class="lot-livery-inner">
+              ${liveryBadgesWorkHtml}
+            </span>
           </div>
         </section>
       `;
