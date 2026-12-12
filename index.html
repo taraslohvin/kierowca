@@ -1065,15 +1065,77 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     return "ENTER";
   }
 
+  function mapLotRowFields(raw) {
+    const pick = (...keys) => {
+      for (const k of keys) {
+        if (raw[k] !== undefined && String(raw[k]).trim() !== "") return String(raw[k]).trim();
+      }
+      return "";
+    };
+    const woz12 = pick("wozek_1_2", "wózek 1/2 (szt.)");
+    const poj = pick("pojemnik", "pojemnik (szt.)");
+    const torba = pick("torba", "torba (szt.)");
+
+    const pz11 = pick("przod_wozki_1_1_limit", "przód limit wózków 1/1");
+    const pz12 = pick("przod_wozki_1_2_limit", "przód limit wózków 1/2");
+    const pzWoz = pick("przod_wozki_limit") || (pz11 && pz12 && pz11 !== pz12 ? `${pz11} / ${pz12}` : (pz11 || pz12));
+    const pzPoj = pick("przod_poj_limit", "przód limit pojemników");
+    const pzPiec = pick("przod_piec_limit", "przód limit piecików");
+
+    const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1");
+    const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2");
+    const tyWoz = pick("tyl_wozki_limit") || (ty11 && ty12 && ty11 !== ty12 ? `${ty11} / ${ty12}` : (ty11 || ty12));
+    const tyPoj = pick("tyl_poj_limit", "tył limit pojemników");
+    const tyPiec = pick("tyl_piec_limit", "tył limit piecików");
+
+    return {
+      ...raw,
+      wozek_1_2: woz12 || "-",
+      pojemnik: poj || "-",
+      torba: torba || "-",
+      przod_wozki_1_1_limit: pz11,
+      przod_wozki_1_2_limit: pz12,
+      przod_wozki_limit: pzWoz || "-",
+      przod_poj_limit: pzPoj || "-",
+      przod_piec_limit: pzPiec || "-",
+      tyl_wozki_1_1_limit: ty11,
+      tyl_wozki_1_2_limit: ty12,
+      tyl_wozki_limit: tyWoz || "-",
+      tyl_poj_limit: tyPoj || "-",
+      tyl_piec_limit: tyPiec || "-"
+    };
+  }
+
   function normalizeDataset(rows, forcedOperator = null) {
-    return (rows || [])
-      .filter((r) => r && String(r.samolot || "").trim())
-      .map((r) => {
-        const copy = { ...r };
-        copy.samolot = String(copy.samolot).trim().toUpperCase();
-        copy._operator = forcedOperator || detectOperator(copy);
-        return copy;
-      });
+    const out = [];
+    (rows || []).forEach((r) => {
+      if (!r) return;
+      const op = forcedOperator || detectOperator(r);
+      const base = op === "LOT" ? mapLotRowFields(r) : { ...r };
+      const singleReg = String(base.samolot || "").trim();
+      const multiRegs = String(base.znaki_rejestracyjne || "").trim();
+
+      if (singleReg) {
+        out.push({
+          ...base,
+          samolot: singleReg.toUpperCase(),
+          _operator: op
+        });
+      } else if (multiRegs) {
+        multiRegs
+          .split(";")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((reg) => {
+            out.push({
+              ...base,
+              samolot: reg.toUpperCase(),
+              _operator: op
+            });
+          });
+      }
+    });
+    return out;
   }
 
   async function tryFetchCSV(fileName) {
@@ -1104,13 +1166,30 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     } catch (_) {}
 
     if (liveEnter || liveLot) {
+      let enterFallbackSource = "Offline";
+      let lotFallbackSource = "Offline";
+
       if (!liveEnter) {
         const cached = loadFromCache();
-        enterData = cached ? cached.filter((x) => x._operator === "ENTER") : normalizeDataset(EMBEDDED_ENTER_DB, "ENTER");
+        const cachedEnter = cached ? cached.filter((x) => x._operator === "ENTER") : [];
+        if (cachedEnter.length > 0) {
+          enterData = cachedEnter;
+          enterFallbackSource = "Cache";
+        } else {
+          enterData = normalizeDataset(EMBEDDED_ENTER_DB, "ENTER");
+          enterFallbackSource = "Offline";
+        }
       }
       if (!liveLot) {
         const cached = loadFromCache();
-        lotData = cached ? cached.filter((x) => x._operator === "LOT") : normalizeDataset(parseCSV(EMBEDDED_LOT_CSV), "LOT");
+        const cachedLot = cached ? cached.filter((x) => x._operator === "LOT") : [];
+        if (cachedLot.length > 0) {
+          lotData = cachedLot;
+          lotFallbackSource = "Cache";
+        } else {
+          lotData = normalizeDataset(parseCSV(EMBEDDED_LOT_CSV), "LOT");
+          lotFallbackSource = "Offline";
+        }
       }
 
       planesDB = [...enterData, ...lotData];
@@ -1126,8 +1205,12 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
         localStorage.setItem(STORAGE_TIME_KEY, nowStr);
       } catch (_) {}
 
-      setDbStatus(liveEnter && liveLot);
-      footerEl.textContent = `Zaktualizowano: ${nowStr} • Samolotów: ${planesDB.length} (ENTER: ${enterData.length}, LOT: ${lotData.length})`;
+      let sourceLabel = "Tryb: ONLINE";
+      if (liveEnter && !liveLot) sourceLabel = `Tryb: ONLINE ENTER + ${lotFallbackSource} LOT`;
+      if (!liveEnter && liveLot) sourceLabel = `Tryb: ONLINE LOT + ${enterFallbackSource} ENTER`;
+
+      setDbStatus(liveLot || liveEnter);
+      footerEl.textContent = `Zaktualizowano: ${nowStr} • ${sourceLabel} • Samolotów: ${planesDB.length} (ENTER: ${enterData.length}, LOT: ${lotData.length})`;
       initUI();
       return;
     }
@@ -1140,7 +1223,9 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       try {
         cachedTime = localStorage.getItem(STORAGE_TIME_KEY) || "nieznana";
       } catch (_) {}
-      footerEl.textContent = `Ostatnia synchronizacja: ${cachedTime} • Samolotów: ${planesDB.length}`;
+      const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
+      const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
+      footerEl.textContent = `Ostatnia synchronizacja: ${cachedTime} • Tryb: Cache only • Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
       initUI();
       return;
     }
@@ -1149,7 +1234,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     setDbStatus(false);
     const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
     const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
-    footerEl.textContent = `Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
+    footerEl.textContent = `Tryb: Offline • Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
     initUI();
   }
 
