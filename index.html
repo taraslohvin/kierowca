@@ -26,6 +26,9 @@
       --tyl-bg: #fef3c7;
       --tyl-border: #f59e0b;
       --tyl-text: #b45309;
+      --uwagi-bg: #fef9c3;
+      --uwagi-border: #eab308;
+      --uwagi-text: #854d0e;
       --danger-bg: #fee2e2;
       --danger-border: #ef4444;
       --danger-text: #b91c1c;
@@ -429,9 +432,10 @@
       margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       border: 1px solid #e2e8f0;
     }
 
@@ -490,9 +494,10 @@
     }
 
     .lot-livery-wrap {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: flex-start;
       gap: 6px;
     }
 
@@ -538,6 +543,12 @@
       background: var(--tyl-bg);
       color: var(--tyl-text);
       border-bottom: 2px solid var(--tyl-border);
+    }
+
+    .section-banner.uwagi-info {
+      background: var(--uwagi-bg);
+      color: var(--uwagi-text);
+      border-bottom: 2px solid var(--uwagi-border);
     }
 
     .kpi-row {
@@ -924,9 +935,9 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v21";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v21";
-  const BASKET_ICE_LINE = "📋 Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v22";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v22";
+  const BASKET_ICE_LINE = "📋 Sprawdź obecność papierowej torby z ciastkami (jeśli dotyczy Twojego rejsu), koszyków wiklinowych oraz obowiązkowo wymień pojemniki z lodem.";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,tyl_piec_limit
 SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,SP-LDH; SP-LDI,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,0,0,0,,0,0
@@ -1008,7 +1019,7 @@ SP-LSA,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA
 SP-LSB,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
 SP-LSD,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
 SP-LSE,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSF,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
+SP-LSF,Dalekodystansowe,Boeing,B789,B789,B38M,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
 SP-LSG,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
 SP-LSC,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,NIEPODLEGLY,SP-LSC,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
 SP-LRA,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
@@ -1184,31 +1195,27 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const poj = pick("pojemnik", "pojemnik (szt.)");
     const torba = pick("torba", "torba (szt.)");
 
-    const pz11 = pick("przod_wozki_1_1_limit", "przód limit wózków 1/1");
-    const pz12 = pick("przod_wozki_1_2_limit", "przód limit wózków 1/2");
-    const pzWoz = pick("przod_wozki_limit") || (pz11 && pz12 && pz11 !== pz12 ? `${pz11} / ${pz12}` : (pz11 || pz12));
-    const pzPoj = pick("przod_poj_limit", "przód limit pojemników");
-    const pzPiec = pick("przod_piec_limit", "przód limit piecików");
+    const pz11 = pick("przod_wozki_1_1_limit", "przód limit wózków 1/1", "przod limit wozkow 1/1");
+    const pz12 = pick("przod_wozki_1_2_limit", "przód limit wózków 1/2", "przod limit wozkow 1/2");
+    const pzPoj = pick("przod_poj_limit", "przód limit pojemników", "przod limit pojemnikow");
+    const pzPiec = pick("przod_piec_limit", "przód limit piecików", "przod limit piecykow", "przod limit piecow");
 
-    const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1");
-    const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2");
-    const tyWoz = pick("tyl_wozki_limit") || (ty11 && ty12 && ty11 !== ty12 ? `${ty11} / ${ty12}` : (ty11 || ty12));
-    const tyPoj = pick("tyl_poj_limit", "tył limit pojemników");
-    const tyPiec = pick("tyl_piec_limit", "tył limit piecików");
+    const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1", "tyl limit wozkow 1/1");
+    const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2", "tyl limit wozkow 1/2");
+    const tyPoj = pick("tyl_poj_limit", "tył limit pojemników", "tyl limit pojemnikow");
+    const tyPiec = pick("tyl_piec_limit", "tył limit piecików", "tyl limit piecykow", "tyl limit piecow");
 
     return {
       ...raw,
       wozek_1_2: woz12 || "-",
       pojemnik: poj || "-",
       torba: torba || "-",
-      przod_wozki_1_1_limit: pz11,
-      przod_wozki_1_2_limit: pz12,
-      przod_wozki_limit: pzWoz || "-",
+      przod_wozki_1_1_limit: pz11 || "-",
+      przod_wozki_1_2_limit: pz12 || "-",
       przod_poj_limit: pzPoj || "-",
       przod_piec_limit: pzPiec || "-",
-      tyl_wozki_1_1_limit: ty11,
-      tyl_wozki_1_2_limit: ty12,
-      tyl_wozki_limit: tyWoz || "-",
+      tyl_wozki_1_1_limit: ty11 || "-",
+      tyl_wozki_1_2_limit: ty12 || "-",
       tyl_poj_limit: tyPoj || "-",
       tyl_piec_limit: tyPiec || "-"
     };
@@ -2029,7 +2036,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
 
     return `
       <div class="section-card">
-        <div class="section-banner tyl">
+        <div class="section-banner uwagi-info">
           <span>⚠️ WAŻNA INFORMACJA</span>
         </div>
         ${ogolneHtml}
@@ -2066,10 +2073,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       ? `<div class="unit-after-check-note">${BASKET_ICE_LINE}</div>`
       : "";
 
-    const pzWoz = plane.przod_wozki_limit || "-";
+    const pzWoz11 = plane.przod_wozki_1_1_limit || "-";
+    const pzWoz12 = plane.przod_wozki_1_2_limit || "-";
     const pzPoj = plane.przod_poj_limit || "-";
     const pzPiec = plane.przod_piec_limit || "-";
-    const tyWoz = plane.tyl_wozki_limit || "-";
+
+    const tyWoz11 = plane.tyl_wozki_1_1_limit || "-";
+    const tyWoz12 = plane.tyl_wozki_1_2_limit || "-";
     const tyPoj = plane.tyl_poj_limit || "-";
     const tyPiec = plane.tyl_piec_limit || "-";
 
@@ -2083,15 +2093,13 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       .join("");
 
     return `
-      <div class="plane-header-card" style="gap:10px;">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
-          <div class="lot-merged-badge" aria-label="${badge.label} ${plane.samolot}">
-            <span class="lot-mb-type">${badge.label}</span>
-            <span class="lot-mb-divider" aria-hidden="true"></span>
-            <span class="lot-mb-reg">${plane.samolot}</span>
-          </div>
-          ${badgeBlueHTML}
+      <div class="plane-header-card">
+        <div class="lot-merged-badge" aria-label="${badge.label} ${plane.samolot}">
+          <span class="lot-mb-type">${badge.label}</span>
+          <span class="lot-mb-divider" aria-hidden="true"></span>
+          <span class="lot-mb-reg">${plane.samolot}</span>
         </div>
+        ${badgeBlueHTML}
         <div class="lot-livery-wrap">
           ${liveryBadgesHTML}
         </div>
@@ -2117,9 +2125,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
           </div>
         </div>
         <div class="unit-block">
-          <div class="unit-header">
-            <div class="unit-title">${plane.sprzet_zawartosc || "-"}</div>
-          </div>
           <div class="unit-subtitle">Sprawdź kompletność wyposażenia</div>
           ${equipChecklistHTML}
           ${afterCheckNoteHTML}
@@ -2130,18 +2135,22 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
         <div class="section-banner przod">
           <span>⬆️ PRZÓD KONFIGURACJA</span>
         </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi-row">
           <div class="kpi-box">
-            <div class="kpi-label">Limit wózków</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzWoz}</div>
+            <div class="kpi-label">Wózki 1/1</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzWoz11}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit pojemników</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPoj}</div>
+            <div class="kpi-label">Wózki 1/2</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzWoz12}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit piecików</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${pzPiec}</div>
+            <div class="kpi-label">Pojemniki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPoj}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Pieciki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPiec}</div>
           </div>
         </div>
       </div>
@@ -2150,18 +2159,22 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
         <div class="section-banner tyl">
           <span>⬇️ TYŁ KONFIGURACJA</span>
         </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi-row">
           <div class="kpi-box">
-            <div class="kpi-label">Limit wózków</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyWoz}</div>
+            <div class="kpi-label">Wózki 1/1</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyWoz11}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit pojemników</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPoj}</div>
+            <div class="kpi-label">Wózki 1/2</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyWoz12}</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Limit piecików</div>
-            <div class="kpi-val qty-neutral" style="font-size:16px;">${tyPiec}</div>
+            <div class="kpi-label">Pojemniki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPoj}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Pieciki</div>
+            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPiec}</div>
           </div>
         </div>
         ${plane.uwagi ? `
