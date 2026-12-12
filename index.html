@@ -22,6 +22,7 @@
       --text: #0f172a;
       --text-muted: #475569;
       --enter-color: #00a4d9;
+      --enter-silver: #abb8c3;
       --lot-color: #252668;
       --przod-bg: #e0f2fe;
       --przod-border: #38bdf8;
@@ -428,7 +429,9 @@
       border-color: var(--accent);
     }
 
-
+    /* =========================================================
+       КОМПОНЕНТ КАРТОЧКИ БОРТА LOT (PLANE-HEADER-CARD-V3-TINT)
+       ========================================================= */
     .plane-card {
       --navy: #141e55;
       --lot-red: #dc143c;
@@ -634,45 +637,79 @@
       --livery-border: #cb4f2c;
     }
 
-    .plane-header-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    /* =========================================================
+       КОМПОНЕНТ КАРТОЧКИ БОРТА ENTER (PLANE-HEADER-CARD-V2)
+       Цвета Enter Air: голубой (#00a4d9) и серый (#abb8c3)
+       ========================================================= */
+    .enter-header-card {
+      --ent-blue: #00a4d9;
+      --ent-silver: #abb8c3;
+
       display: flex;
-      justify-content: flex-start;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      border: 1px solid #e2e8f0;
+      min-height: 48px;
+      background: linear-gradient(90deg, #ffffff 55%, rgba(0, 164, 217, 0.06) 85%, rgba(171, 184, 195, 0.12) 100%);
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      padding-right: 12px;
+      margin-bottom: 14px;
+      user-select: none;
     }
 
-    .plane-identity {
-      flex: 1;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
+    .enter-header-card__left {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      height: 100%;
+      min-height: 46px;
       min-width: 0;
     }
 
-    .plane-identity > :first-child {
-      justify-self: start;
+    .enter-header-card__type {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 15px 0 13px;
+      background: var(--ent-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+      position: relative;
+      flex-shrink: 0;
     }
 
-    .plane-identity > :last-child:not(.plane-title) {
-      justify-self: end;
+    /* Двойная полоса как на борту и хвосте Enter Air: толстая голубая + узкая серая */
+    .enter-header-card__type::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 13px;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0 2px,
+        var(--ent-blue) 2px 9px,
+        var(--ent-silver) 9px 13px
+      );
+      clip-path: polygon(2px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
     }
 
-    .plane-title {
-      font-size: 28px;
+    .enter-header-card__reg {
+      margin-left: 10px;
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      margin: 0;
+      color: #0f172a;
+      letter-spacing: 0.4px;
       line-height: 1;
-      text-align: center;
-      justify-self: center;
+      white-space: nowrap;
     }
 
     .badge {
@@ -684,22 +721,10 @@
       white-space: nowrap;
     }
 
-    .badge-max8 {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #f59e0b;
-    }
-
-    .badge-b738 {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #38bdf8;
-    }
-
     .badge-var {
       background: #f1f5f9;
       color: #334155;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
     }
 
     .section-card {
@@ -976,7 +1001,7 @@
 
     .uwagi-box.caterer-box {
       background: #eff6ff;
-	  border-top: 1px dashed #e2e8f0;
+      border-top: 1px dashed #e2e8f0;
     }
 
     .uwagi-title {
@@ -2220,6 +2245,19 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
+  function renderEnterHeaderCard(plane, px, ty) {
+    const badge = getBadgeInfo(plane);
+    return `
+      <div class="enter-header-card">
+        <div class="enter-header-card__left">
+          <span class="enter-header-card__type">${escapeHTML(badge.label)}</span>
+          <span class="enter-header-card__reg">${escapeHTML(plane.samolot)}</span>
+        </div>
+        <span class="badge badge-var">PIECE: P${escapeHTML(px)} / T${escapeHTML(ty)}</span>
+      </div>
+    `;
+  }
+
   function renderLotPlaneCard(plane) {
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
     const equipmentRaw = plane.sprzet_zawartosc || "";
@@ -2384,7 +2422,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       return;
     }
 
-    const badge = getBadgeInfo(plane);
     const px = (plane.przod_piec_limit || "-").trim();
     const ty = (plane.tyl_piec_limit || "-").trim();
 
@@ -2401,13 +2438,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const main = document.getElementById("appMain");
 
     main.innerHTML = `
-      <div class="plane-header-card">
-        <div class="plane-identity">
-          <span class="badge ${badge.cssClass}">${badge.label}</span>
-          <h1 class="plane-title">${plane.samolot}</h1>
-        </div>
-        <span class="badge badge-var">PIECE: P${px} / T${ty}</span>
-      </div>
+      ${renderEnterHeaderCard(plane, px, ty)}
 
       <div class="section-card">
         <div class="section-banner przod">
