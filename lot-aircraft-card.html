@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karta samolotu — LOT</title>
+  <style>
+    :root {
+      --lot-color: #002a6c;
+      --lot-color-soft: rgba(0, 42, 108, 0.08);
+      --bg: #f4f6fa;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .lot-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 1. Шапка борта (без lot-model-sub) */
+    .plane-header-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--lot-color);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .plane-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plane-reg {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .lot-blue-badge {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #38bdf8;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .livery-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lot-livery-badge {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* 2. Секция zawartość sprzętu + lot-model-sub справа в цвете лота */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .lot-model-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lot-color);
+      text-align: right;
+    }
+
+    /* Блоки юнитов */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .unit-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .unit-check-hint {
+      margin: -4px 0 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .unit-extra-note {
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    /* Конфигурация PRZÓD / TYŁ */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .zone-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+
+    .zone-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--lot-color);
+    }
+
+    .zone-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Важная информация */
+    .info-card {
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #92400e;
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="lot-wrapper"></div>
+
+  <script>
+    const BASKET_ICE_NOTE =
+      "📋 Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem";
+
+    // Пример данных борта — подставляй реальные значения из таблицы/источника
+    const aircraftData = {
+      registration: "SP-LRA",
+      lotColor: "#002a6c",
+      blueBadges: ["LOT Polish Airlines", "Flota"],
+      livery: "Star Alliance, Retro", // может быть строкой с разделителями или массивом тегов
+      modelSub: "Boeing 737-800 · Konfiguracja Y186",
+      units: [
+        {
+          id: "galley-a",
+          title: "Galley A — Moduł serwisowy",
+          includeBasketIceNote: true,
+          items: [
+            "Wózek cateringowy standardowy",
+            "Zestaw kubków i sztućców",
+            "Termosy na napoje gorące"
+          ]
+        },
+        {
+          id: "galley-b",
+          title: "Galley B — Moduł tylny",
+          includeBasketIceNote: false,
+          items: [
+            "Wózek napojowy",
+            "Pojemniki na odpady"
+          ]
+        }
+      ],
+      frontConfig: [
+        "Rzędy 1–12: układ standardowy",
+        "Przegroda kabinowa: pozycja dzienna"
+      ],
+      rearConfig: [
+        "Rzędy 13–31: układ standardowy",
+        "Schowki nad rzędami 28–31: rezerwa"
+      ],
+      importantInfo: [
+        "Zweryfikuj plomby na wózkach przed startem.",
+        "Wszelkie niezgodności zgłoś w raporcie pokładowym."
+      ]
+    };
+
+    function parseLiveryTags(livery) {
+      if (Array.isArray(livery)) {
+        return livery.map((s) => String(s).trim()).filter(Boolean);
+      }
+      if (!livery) return [];
+      return String(livery)
+        .split(/[,;|]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAircraftCard(data) {
+      const liveryTags = parseLiveryTags(data.livery);
+
+      const blueBadgesHtml = (data.blueBadges || [])
+        .map((badge) => `<span class="lot-blue-badge">${escapeHtml(badge)}</span>`)
+        .join("");
+
+      const liveryBadgesHtml = liveryTags
+        .map(
+          (tag) =>
+            `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`
+        )
+        .join("");
+
+      const unitsHtml = (data.units || [])
+        .map((unit) => {
+          const checkboxesHtml = (unit.items || [])
+            .map(
+              (item, idx) => `
+                <li>
+                  <label>
+                    <input type="checkbox" name="${escapeHtml(unit.id)}_${idx}" />
+                    <span>${escapeHtml(item)}</span>
+                  </label>
+                </li>
+              `
+            )
+            .join("");
+
+          const extraNoteHtml = unit.includeBasketIceNote
+            ? `<div class="unit-extra-note">${escapeHtml(BASKET_ICE_NOTE)}</div>`
+            : "";
+
+          return `
+            <div class="unit-block" data-unit-id="${escapeHtml(unit.id)}">
+              <h3 class="unit-title">${escapeHtml(unit.title)}</h3>
+              <p class="unit-check-hint">Sprawdź kompletność wyposażenia</p>
+              <ul class="checklist">${checkboxesHtml}</ul>
+              ${extraNoteHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const frontListHtml = (data.frontConfig || [])
+        .map((row) => `<li>${escapeHtml(row)}</li>`)
+        .join("");
+
+      const rearListHtml = (data.rearConfig || [])
+        .map((row) => `<li>${escapeHtml(row)}</li>`)
+        .join("");
+
+      const importantListHtml = (data.importantInfo || [])
+        .map((note) => `<li>${escapeHtml(note)}</li>`)
+        .join("");
+
+      return `
+        <section class="plane-header-card" style="--lot-color: ${escapeHtml(data.lotColor || "#002a6c")};">
+          <div class="plane-title-group">
+            <h2 class="plane-reg">${escapeHtml(data.registration)}</h2>
+            ${blueBadgesHtml}
+          </div>
+          <div class="livery-list">${liveryBadgesHtml}</div>
+        </section>
+
+        <section class="section-card" style="--lot-color: ${escapeHtml(data.lotColor || "#002a6c")};">
+          <div class="section-card-header">
+            <h2 class="section-title">✈️ ZAWARTOŚĆ SPRZĘTU</h2>
+            <div class="lot-model-sub">${escapeHtml(data.modelSub)}</div>
+          </div>
+
+          <div class="units-grid">${unitsHtml}</div>
+
+          <div class="zones-grid">
+            <div class="zone-card">
+              <h3 class="zone-title">⬆️ PRZÓD KONFIGURACJA</h3>
+              <ul class="zone-list">${frontListHtml}</ul>
+            </div>
+            <div class="zone-card">
+              <h3 class="zone-title">⬇️ TYŁ KONFIGURACJA</h3>
+              <ul class="zone-list">${rearListHtml}</ul>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3 class="info-title">⚠️ WAŻNA INFORMACJA</h3>
+            <ul class="info-list">${importantListHtml}</ul>
+          </div>
+        </section>
+      `;
+    }
+
+    document.getElementById("app").innerHTML = renderAircraftCard(aircraftData);
+  </script>
+</body>
+</html>
