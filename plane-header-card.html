@@ -345,7 +345,6 @@
       --text: #0f172a;
       --border: #e2e8f0;
       --radius: 14px;
-      --curve-r: 16px;
     }
 
     #v2-work-scope .plane-header-card-v2-work {
@@ -369,7 +368,6 @@
       gap: 12px;
     }
 
-    /* Вогнутое скругление внутрь блока + красная полоса 2px вдоль изгиба */
     #v2-work-scope .lot-mb-type-wrap {
       position: relative;
       display: inline-flex;
@@ -431,19 +429,24 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 14px 18px 14px 0;
     }
 
+    /* .lot-livery-badge в стиле .lot-mb-type */
     #v2-work-scope .lot-livery-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 10px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
+      line-height: 1.1;
       white-space: nowrap;
       background: #f1f5f9;
-      color: #1e293b;
+      color: #334155;
       border: 1px solid #cbd5e1;
     }
 
