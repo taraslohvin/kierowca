@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLANE-HEADER-CARD-V3-TINT — Все ливреи</title>
 <style>
   * {
     box-sizing: border-box;
@@ -15,12 +16,11 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-width: 440px;
+    max-width: 460px;
     margin: 0 auto;
     color: #0f172a;
   }
 
-  /* Контейнер стенда (как у тебя на скриншотах) */
   .showcase-box {
     background: #ffffff;
     border-radius: 20px;
@@ -84,7 +84,7 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    padding: 0 15px 0 13px;
+    padding: 0 14px 0 12px;
     background: var(--navy);
     color: #ffffff;
     font-size: 12px;
@@ -108,7 +108,7 @@
 
   .plane-card__reg {
     margin-left: 8px;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 800;
     color: #0f172a;
     letter-spacing: -0.01em;
@@ -157,14 +157,42 @@
   /* =========================================================
      МОДИФИКАТОР 2: ПОДСВЕТКА СПЕЦБОРТОВ (V3-TINT)
      ========================================================= */
-  .plane-card--tinted.livery-pekao {
+  .plane-card--tinted.livery-pekao,
+  .plane-card--tinted.livery-itaka,
+  .plane-card--tinted.livery-niepodlegla {
     --card-bg: linear-gradient(90deg, #ffffff 45%, rgba(217, 27, 36, 0.09) 100%);
     --card-border: rgba(217, 27, 36, 0.28);
+  }
+
+  .plane-card--tinted.livery-krosno {
+    --card-bg: linear-gradient(90deg, #ffffff 45%, rgba(131, 109, 78, 0.11) 100%);
+    --card-border: rgba(131, 109, 78, 0.32);
+  }
+
+  .plane-card--tinted.livery-retro,
+  .plane-card--tinted.livery-retro--metal {
+    --card-bg: linear-gradient(90deg, #ffffff 42%, rgba(115, 120, 125, 0.09) 76%, rgba(2, 132, 199, 0.11) 100%);
+    --card-border: rgba(2, 132, 199, 0.28);
+  }
+
+  .plane-card--tinted.livery-star {
+    --card-bg: linear-gradient(90deg, #ffffff 48%, rgba(15, 23, 42, 0.08) 100%);
+    --card-border: rgba(15, 23, 42, 0.26);
   }
 
   .plane-card--tinted.livery-mazury {
     --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(22, 163, 74, 0.10) 75%, rgba(2, 132, 199, 0.12) 100%);
     --card-border: rgba(22, 163, 74, 0.30);
+  }
+
+  .plane-card--tinted.livery-lubuskie {
+    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(153, 204, 51, 0.12) 72%, rgba(0, 102, 204, 0.11) 100%);
+    --card-border: rgba(0, 102, 204, 0.28);
+  }
+
+  .plane-card--tinted.livery-franek {
+    --card-bg: linear-gradient(90deg, #ffffff 50%, rgba(20, 30, 85, 0.07) 100%);
+    --card-border: rgba(20, 30, 85, 0.25);
   }
 
   .plane-card--tinted.livery-moravia {
@@ -182,20 +210,68 @@
   }
 
   .livery-pekao {
-    --livery-bg: #d91b24;
+    --livery-bg: #d71920;
+    --livery-color: #ffffff;
+    --livery-border: transparent;
+  }
+
+  .livery-itaka {
+    --livery-bg: #e04c47;
+    --livery-color: #ffffff;
+    --livery-border: transparent;
+  }
+
+  .livery-krosno {
+    --livery-bg: #836d4e;
+    --livery-color: #000000;
+    --livery-border: rgba(0, 0, 0, 0.25);
+  }
+
+  .livery-niepodlegla {
+    --livery-bg: #d5233f;
+    --livery-color: #ffffff;
+    --livery-border: transparent;
+  }
+
+  .livery-retro {
+    --livery-bg: #73787d;
+    --livery-color: #38bdf8;
+    --livery-border: rgba(2, 132, 199, 0.35);
+  }
+
+  .livery-retro--metal {
+    --livery-bg: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 62%, #0284c7 100%);
+    --livery-color: #0f172a;
+    --livery-border: rgba(2, 132, 199, 0.35);
+  }
+
+  .livery-star {
+    --livery-bg: #000000;
     --livery-color: #ffffff;
     --livery-border: transparent;
   }
 
   .livery-mazury {
-    --livery-bg: linear-gradient(135deg, #c2d500 0%, #16a34a 55%, #0284c7 100%);
-    --livery-color: #ffffff;
+    --livery-bg: linear-gradient(135deg, #fadc00 0%, #53af32 52%, #28b3e8 100%);
+    --livery-color: #1e293b;
     --livery-border: transparent;
   }
 
+  .livery-lubuskie {
+    --livery-bg: linear-gradient(135deg, #99cc33 0%, #99ccff 52%, #ffee00 100%);
+    --livery-color: #0066cc;
+    --livery-border: transparent;
+  }
+
+  .livery-franek {
+    --livery-bg: #ffffff;
+    --livery-color: #141e55;
+    --livery-border: #141e55;
+  }
+
   .livery-moravia {
-    --livery-bg: linear-gradient(135deg, #eab308 0%, #84cc16 55%, #ea580c 100%);
-    --livery-color: #1e293b;
+    --livery-bg: linear-gradient(135deg, #f0c821 0%, #a2c037 52%, #cb4f2c 100%);
+    --livery-color: #244a8d;
     --livery-border: transparent;
   }
 </style>
@@ -284,7 +360,7 @@
     </div>
   </div>
 
-  <!-- БЛОК 3: V3-TINT (С подсветкой спецбортов) -->
+  <!-- БЛОК 3: V3-TINT (С подсветкой спецбортов — все ливреи) -->
   <div class="showcase-box">
     <div class="showcase-badge badge-tint">PLANE-HEADER-CARD-V3-TINT (РАБОЧИЙ)</div>
 
@@ -306,6 +382,60 @@
       <span class="plane-card__livery">PEKAO</span>
     </div>
 
+    <div class="plane-card plane-card--tinted livery-itaka">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVL</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">ITAKA</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-krosno">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVK</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">KROSNO</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-niepodlegla">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVD</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">NIEPODLEGŁA</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-retro">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E175</span>
+        <span class="plane-card__reg">SP-LIM</span>
+        <span class="plane-card__cfg">E75</span>
+      </div>
+      <span class="plane-card__livery">RETRO</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-retro--metal">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E175</span>
+        <span class="plane-card__reg">SP-LIM</span>
+        <span class="plane-card__cfg">E75</span>
+      </div>
+      <span class="plane-card__livery">RETRO · METAL</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-star">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVF</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">STAR ALLIANCE</span>
+    </div>
+
     <div class="plane-card plane-card--tinted livery-mazury">
       <div class="plane-card__left">
         <span class="plane-card__type">E195</span>
@@ -313,6 +443,24 @@
         <span class="plane-card__cfg">E9A</span>
       </div>
       <span class="plane-card__livery">MAZURY</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-lubuskie">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E175</span>
+        <span class="plane-card__reg">SP-LIC</span>
+        <span class="plane-card__cfg">E76</span>
+      </div>
+      <span class="plane-card__livery">LUBUSKIE</span>
+    </div>
+
+    <div class="plane-card plane-card--tinted livery-franek">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B788</span>
+        <span class="plane-card__reg">SP-LRF</span>
+        <span class="plane-card__cfg">B788</span>
+      </div>
+      <span class="plane-card__livery">FRANEK</span>
     </div>
 
     <div class="plane-card plane-card--tinted livery-moravia">
