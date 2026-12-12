@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLANE-HEADER-CARD-V3-TINT — Все ливреи</title>
+<title>PLANE-HEADER-CARD-V3-TINT (РАБОЧИЙ)</title>
 <style>
   * {
     box-sizing: border-box;
@@ -43,9 +43,10 @@
     margin-bottom: 2px;
   }
 
-  .badge-v3 { background: #e2e8f0; color: #334155; }
-  .badge-pill { background: #dbeafe; color: #1d4ed8; }
-  .badge-tint { background: #dcfce7; color: #15803d; }
+  .badge-tint {
+    background: #dcfce7;
+    color: #15803d;
+  }
 
   /* =========================================================
      БАЗОВЫЙ КОМПОНЕНТ КАРТОЧКИ (V3)
@@ -143,19 +144,7 @@
   }
 
   /* =========================================================
-     МОДИФИКАТОР 1: ПИЛЮЛЯ (V3-PILL)
-     ========================================================= */
-  .plane-card--pill {
-    border-radius: 999px;
-    padding-right: 8px;
-  }
-
-  .plane-card--pill .plane-card__type {
-    padding-left: 16px;
-  }
-
-  /* =========================================================
-     МОДИФИКАТОР 2: ПОДСВЕТКА СПЕЦБОРТОВ (V3-TINT)
+     МОДИФИКАТОР: ПОДСВЕТКА СПЕЦБОРТОВ (V3-TINT)
      ========================================================= */
   .plane-card--tinted.livery-pekao,
   .plane-card--tinted.livery-itaka,
@@ -169,8 +158,7 @@
     --card-border: rgba(131, 109, 78, 0.32);
   }
 
-  .plane-card--tinted.livery-retro,
-  .plane-card--tinted.livery-retro--metal {
+  .plane-card--tinted.livery-retro {
     --card-bg: linear-gradient(90deg, #ffffff 42%, rgba(115, 120, 125, 0.09) 76%, rgba(2, 132, 199, 0.11) 100%);
     --card-border: rgba(2, 132, 199, 0.28);
   }
@@ -181,13 +169,13 @@
   }
 
   .plane-card--tinted.livery-mazury {
-    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(22, 163, 74, 0.10) 75%, rgba(2, 132, 199, 0.12) 100%);
-    --card-border: rgba(22, 163, 74, 0.30);
+    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(22, 163, 74, 0.10) 75%, rgba(40, 179, 232, 0.12) 100%);
+    --card-border: rgba(40, 179, 232, 0.34);
   }
 
   .plane-card--tinted.livery-lubuskie {
     --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(153, 204, 51, 0.12) 72%, rgba(0, 102, 204, 0.11) 100%);
-    --card-border: rgba(0, 102, 204, 0.28);
+    --card-border: rgba(153, 204, 51, 0.36);
   }
 
   .plane-card--tinted.livery-franek {
@@ -196,8 +184,8 @@
   }
 
   .plane-card--tinted.livery-moravia {
-    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(234, 179, 8, 0.12) 75%, rgba(234, 88, 12, 0.12) 100%);
-    --card-border: rgba(234, 179, 8, 0.35);
+    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(240, 200, 33, 0.12) 75%, rgba(203, 79, 44, 0.12) 100%);
+    --card-border: rgba(203, 79, 44, 0.35);
   }
 
   /* =========================================================
@@ -239,12 +227,6 @@
     --livery-border: rgba(2, 132, 199, 0.35);
   }
 
-  .livery-retro--metal {
-    --livery-bg: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 62%, #0284c7 100%);
-    --livery-color: #0f172a;
-    --livery-border: rgba(2, 132, 199, 0.35);
-  }
-
   .livery-star {
     --livery-bg: #000000;
     --livery-color: #ffffff;
@@ -253,14 +235,14 @@
 
   .livery-mazury {
     --livery-bg: linear-gradient(135deg, #fadc00 0%, #53af32 52%, #28b3e8 100%);
-    --livery-color: #1e293b;
-    --livery-border: transparent;
+    --livery-color: #ffffff;
+    --livery-border: #28b3e8;
   }
 
   .livery-lubuskie {
-    --livery-bg: linear-gradient(135deg, #99cc33 0%, #99ccff 52%, #ffee00 100%);
+    --livery-bg: linear-gradient(135deg, #99cc33 15%, #99ccff 52%, #ffee00 100%);
     --livery-color: #0066cc;
-    --livery-border: transparent;
+    --livery-border: #99cc33;
   }
 
   .livery-franek {
@@ -270,97 +252,14 @@
   }
 
   .livery-moravia {
-    --livery-bg: linear-gradient(135deg, #f0c821 0%, #a2c037 52%, #cb4f2c 100%);
+    --livery-bg: linear-gradient(135deg, #f0c821 25%, #a2c037 55%);
     --livery-color: #244a8d;
-    --livery-border: transparent;
+    --livery-border: #cb4f2c;
   }
 </style>
 </head>
 <body>
 
-  <!-- БЛОК 1: V3 (Компактная карточка) -->
-  <div class="showcase-box">
-    <div class="showcase-badge badge-v3">PLANE-HEADER-CARD-V3 (БАЗОВЫЙ)</div>
-
-    <div class="plane-card livery-lot">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E170</span>
-        <span class="plane-card__reg">SP-LDH</span>
-        <span class="plane-card__cfg">E7A</span>
-      </div>
-      <span class="plane-card__livery">LOT</span>
-    </div>
-
-    <div class="plane-card livery-pekao">
-      <div class="plane-card__left">
-        <span class="plane-card__type">B38M</span>
-        <span class="plane-card__reg">SP-LVG</span>
-        <span class="plane-card__cfg">MAX8</span>
-      </div>
-      <span class="plane-card__livery">PEKAO</span>
-    </div>
-
-    <div class="plane-card livery-mazury">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E195</span>
-        <span class="plane-card__reg">SP-LNM</span>
-        <span class="plane-card__cfg">E9A</span>
-      </div>
-      <span class="plane-card__livery">MAZURY</span>
-    </div>
-
-    <div class="plane-card livery-moravia">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E195</span>
-        <span class="plane-card__reg">SP-LNG</span>
-        <span class="plane-card__cfg">E9A</span>
-      </div>
-      <span class="plane-card__livery">N. MORAVIA</span>
-    </div>
-  </div>
-
-  <!-- БЛОК 2: V3-PILL (Цельная пилюля) -->
-  <div class="showcase-box">
-    <div class="showcase-badge badge-pill">PLANE-HEADER-CARD-V3-PILL (ПИЛЮЛЯ)</div>
-
-    <div class="plane-card plane-card--pill livery-lot">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E170</span>
-        <span class="plane-card__reg">SP-LDH</span>
-        <span class="plane-card__cfg">E7A</span>
-      </div>
-      <span class="plane-card__livery">LOT</span>
-    </div>
-
-    <div class="plane-card plane-card--pill livery-pekao">
-      <div class="plane-card__left">
-        <span class="plane-card__type">B38M</span>
-        <span class="plane-card__reg">SP-LVG</span>
-        <span class="plane-card__cfg">MAX8</span>
-      </div>
-      <span class="plane-card__livery">PEKAO</span>
-    </div>
-
-    <div class="plane-card plane-card--pill livery-mazury">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E195</span>
-        <span class="plane-card__reg">SP-LNM</span>
-        <span class="plane-card__cfg">E9A</span>
-      </div>
-      <span class="plane-card__livery">MAZURY</span>
-    </div>
-
-    <div class="plane-card plane-card--pill livery-moravia">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E195</span>
-        <span class="plane-card__reg">SP-LNG</span>
-        <span class="plane-card__cfg">E9A</span>
-      </div>
-      <span class="plane-card__livery">N. MORAVIA</span>
-    </div>
-  </div>
-
-  <!-- БЛОК 3: V3-TINT (С подсветкой спецбортов — все ливреи) -->
   <div class="showcase-box">
     <div class="showcase-badge badge-tint">PLANE-HEADER-CARD-V3-TINT (РАБОЧИЙ)</div>
 
@@ -416,15 +315,6 @@
         <span class="plane-card__cfg">E75</span>
       </div>
       <span class="plane-card__livery">RETRO</span>
-    </div>
-
-    <div class="plane-card plane-card--tinted livery-retro--metal">
-      <div class="plane-card__left">
-        <span class="plane-card__type">E175</span>
-        <span class="plane-card__reg">SP-LIM</span>
-        <span class="plane-card__cfg">E75</span>
-      </div>
-      <span class="plane-card__livery">RETRO · METAL</span>
     </div>
 
     <div class="plane-card plane-card--tinted livery-star">
