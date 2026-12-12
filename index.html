@@ -649,7 +649,7 @@
        Градиент + двойная левая полоса в стиле хвоста Enter Air:
        7px #00a4d9 и правее 3px #abb8c3 со скруглением
        ========================================================= */
-    .enter-card-v2 {
+    enter-card-v2 {
       --enter-stripe-blue: #00a4d9;
       --enter-stripe-silver: #abb8c3;
       --enter-card-radius: 14px;
@@ -666,16 +666,17 @@
       border-radius: var(--enter-card-radius);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       overflow: hidden;
-      padding: 12px 14px 12px 24px;
+      padding: 12px 14px 12px 22px;
       margin-bottom: 14px;
       user-select: none;
     }
 
-    /* [ENTER] Первая полоса слева: 7px solid #00a4d9 со скруглением */
+    /* [ENTER] Голубая (7px) и сразу вплотную серая (3px) полосы со скруглением */
     .enter-card-v2__stripes {
       position: absolute;
       inset: 0 auto 0 0;
-      width: 15px;
+      width: 10px;
+      background: var(--enter-stripe-silver);
       border-left: 7px solid var(--enter-stripe-blue);
       border-radius: var(--enter-card-radius) 0 0 var(--enter-card-radius);
       pointer-events: none;
@@ -2282,9 +2283,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const aircraftModel = getEnterAircraftModel(plane);
     return `
       <section class="enter-card-v2" data-variant="plane-header-card-v2-enter" aria-label="${escapeHTML(plane.samolot)} ${escapeHTML(badge.label)}">
-        <span class="enter-card-v2__stripes" aria-hidden="true">
-          <span class="enter-card-v2__stripe-silver" aria-hidden="true"></span>
-        </span>
+        <span class="enter-card-v2__stripes" aria-hidden="true"></span>
         <div class="enter-card-v2__left">
           <span class="enter-card-v2__reg">${escapeHTML(plane.samolot)}</span>
           <span class="enter-card-v2__code-pill">${escapeHTML(badge.label)}</span>
