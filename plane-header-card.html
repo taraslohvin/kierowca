@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warianty plane-header-card (LOT)</title>
+  <title>Plane Header Card — v1 vs plane-header-card-v2</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
       --primary: #0f172a;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --przod-bg: #e0f2fe;
-      --przod-border: #38bdf8;
-      --przod-text: #0369a1;
+      --border: #cbd5e1;
+      --lot-color: #252668;
       --radius: 16px;
     }
 
@@ -27,247 +23,412 @@
       padding: 20px 16px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
+      color: var(--primary);
     }
 
-    .variant-label {
-      font-size: 13px;
+    .playground {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .toolbar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .toolbar-label {
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
+      color: #475569;
+      margin-right: 4px;
+    }
+
+    .sample-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sample-btn.active {
+      background: var(--lot-color);
+      color: #ffffff;
+      border-color: var(--lot-color);
+    }
+
+    .compare-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .compare-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
       letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin: 24px 0 8px;
-      padding-left: 4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin-bottom: 12px;
     }
 
-    .variant-label:first-of-type {
-      margin-top: 0;
+    .compare-tag.v2 {
+      background: #dbeafe;
+      color: #1e3a8a;
     }
 
-    .plane-header-card {
-      background: var(--surface);
+    /* =====================================================================
+       ВАРИАНТ 1: текущая .plane-header-card (изолирован в #v1-scope)
+       ===================================================================== */
+    #v1-scope {
+      --lot-color: #252668;
+      --radius: 16px;
+    }
+
+    #v1-scope .plane-header-card {
+      background: #ffffff;
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       border: 1px solid #e2e8f0;
     }
 
-    .plane-identity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+    #v1-scope .lot-merged-badge {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1.5px solid var(--lot-color);
+      background: var(--lot-color);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
     }
 
-    .plane-title {
-      font-size: 28px;
+    #v1-scope .lot-merged-badge .lot-mb-type {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      margin: 0;
-      line-height: 1;
+      color: #ffffff;
+      background: var(--lot-color);
+      text-transform: uppercase;
+      line-height: 1.1;
       white-space: nowrap;
     }
 
-    .badge {
+    #v1-scope .lot-merged-badge .lot-mb-divider {
+      width: 2px;
+      background: #dc2626;
+      flex-shrink: 0;
+    }
+
+    #v1-scope .lot-merged-badge .lot-mb-reg {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    #v1-scope .lot-blue-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #38bdf8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #v1-scope .lot-livery-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    #v1-scope .lot-livery-badge {
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
 
-    .badge-b738 {
+    #v1-scope .lot-livery-badge[data-livery="LOT" i] {
+      background: #252668;
+      color: #ffffff;
+      border-color: #252668;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="PEKAO" i] {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="ITAKA" i] {
+      background: #d8232a;
+      color: #ffffff;
+      border-color: #d8232a;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="KROSNO" i] {
+      background: #836d4e;
+      color: #0f172a;
+      border-color: #836d4e;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="RETRO LOT" i],
+    #v1-scope .lot-livery-badge[data-livery="RETRO" i] {
+      background: #94a3b8;
+      color: #0284c7;
+      border-color: #64748b;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
+      background: #212529;
+      color: #ffffff;
+      border-color: #212529;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="MAZURY" i] {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="LUBUSKIE" i] {
+      background: #166534;
+      color: #ffffff;
+      border-color: #166534;
+    }
+
+    #v1-scope .lot-livery-badge[data-livery="FRANEK" i] {
+      background: #ffffff;
+      color: #252668;
+      border-color: #252668;
+    }
+
+    /* =====================================================================
+       ВАРИАНТ 2: блок из lot-aircraft-card.html с меткой plane-header-card-v2
+       ===================================================================== */
+    #v2-scope {
+      --lot-color: #002a6c;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    #v2-scope .plane-header-card-v2 {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--lot-color);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    #v2-scope .plane-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #v2-scope .plane-reg {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    #v2-scope .lot-blue-badge {
       background: #e0f2fe;
       color: #075985;
       border: 1px solid #38bdf8;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .badge-var {
+    #v2-scope .livery-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #v2-scope .lot-livery-badge {
       background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-    }
-
-    /* ================= WARIANT 1 ================= */
-    .v1-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .v1-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
-
-    .v1-model {
-      font-size: 14px;
-      font-weight: 800;
-      color: #334155;
-    }
-
-    .v1-livery-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .v1-livery-label {
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
       font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* ================= WARIANT 2 ================= */
-    .v2-header {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .v2-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .v2-model {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .v2-livery-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .v2-livery-caption {
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    .v2-bottom-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* ================= WARIANT 3 ================= */
-    .v3-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .v3-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .v3-title-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .v3-subtitle {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .v3-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .v3-livery-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      line-height: 1;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
+  <div class="playground">
+    <div class="toolbar" id="sampleToolbar">
+      <span class="toolbar-label">Борт:</span>
+    </div>
 
-  <div class="variant-label">Wariant 1 — Чистая шапка + мета-плашка ниже</div>
-  <div class="plane-header-card v1-header">
-    <div class="plane-identity">
-      <span class="badge badge-b738">E75</span>
-      <h1 class="plane-title">SP-LIO</h1>
+    <div class="compare-box">
+      <span class="compare-tag">plane-header-card</span>
+      <div id="v1-scope"></div>
     </div>
-  </div>
-  <div class="v1-meta-bar">
-    <span class="v1-model">Embraer 175</span>
-    <div class="v1-livery-wrap">
-      <span class="v1-livery-label">Barwy:</span>
-      <span class="badge badge-var">STAR ALLIANCE</span>
-    </div>
-  </div>
 
-  <div class="variant-label">Wariant 2 — Двухэтажная карточка без линий и перегородок</div>
-  <div class="plane-header-card v2-header">
-    <div class="v2-top-row">
-      <span class="v2-model">Embraer 175</span>
-      <div class="v2-livery-group">
-        <span class="v2-livery-caption">Barwy:</span>
-        <span class="badge badge-var">STAR ALLIANCE</span>
-      </div>
-    </div>
-    <div class="v2-bottom-row">
-      <span class="badge badge-b738">E75</span>
-      <h1 class="plane-title">SP-LIO</h1>
+    <div class="compare-box">
+      <span class="compare-tag v2">plane-header-card-v2</span>
+      <div id="v2-scope"></div>
     </div>
   </div>
 
-  <div class="variant-label">Wariant 3 — Модель под регистрацией, ливрея справа по центру</div>
-  <div class="plane-header-card v3-header">
-    <div class="v3-left">
-      <span class="badge badge-b738">E75</span>
-      <div class="v3-title-stack">
-        <h1 class="plane-title">SP-LIO</h1>
-        <span class="v3-subtitle">Embraer 175</span>
-      </div>
-    </div>
-    <div class="v3-right">
-      <span class="v3-livery-label">Barwy</span>
-      <span class="badge badge-var">STAR ALLIANCE</span>
-    </div>
-  </div>
+  <script>
+    const SAMPLES = [
+      { samolot: "SP-LVG", badge: "B38M", badgeBlue: "MAX8", livery: "PEKAO", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LVL", badge: "B38M", badgeBlue: "MAX8", livery: "ITAKA", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LVK", badge: "B38M", badgeBlue: "MAX8", livery: "KROSNO", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LVD", badge: "B38M", badgeBlue: "MAX8", livery: "NIEPODLEGLY", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LIM", badge: "E175", badgeBlue: "E75", livery: "Retro LOT", blueBadgesV2: ["E75", "Embraer 175"] },
+      { samolot: "SP-LVF", badge: "B38M", badgeBlue: "MAX8", livery: "STAR Alliance", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LNM", badge: "E195", badgeBlue: "E9A", livery: "Mazury", blueBadgesV2: ["E9A", "Embraer 195 LR"] },
+      { samolot: "SP-LIC", badge: "E175", badgeBlue: "E76", livery: "Lubuskie", blueBadgesV2: ["E76", "Embraer 175"] },
+      { samolot: "SP-LRF", badge: "B788", badgeBlue: "B788", livery: "Franek", blueBadgesV2: ["B788", "Boeing 787-8"] }
+    ];
 
+    function parseLiveryTags(liveryRaw) {
+      const val = String(liveryRaw || "").trim();
+      if (!val || val === "-") return ["LOT"];
+      return val.split(/[,;|/]+/).map((s) => s.trim()).filter(Boolean);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderComparison(sample) {
+      const tags = parseLiveryTags(sample.livery);
+      const liveryHtml = tags
+        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
+        .join("");
+
+      document.getElementById("v1-scope").innerHTML = `
+        <div class="plane-header-card">
+          <div class="lot-merged-badge" aria-label="${escapeHtml(sample.badge)} ${escapeHtml(sample.samolot)}">
+            <span class="lot-mb-type">${escapeHtml(sample.badge)}</span>
+            <span class="lot-mb-divider" aria-hidden="true"></span>
+            <span class="lot-mb-reg">${escapeHtml(sample.samolot)}</span>
+          </div>
+          <span class="lot-blue-badge">${escapeHtml(sample.badgeBlue)}</span>
+          <div class="lot-livery-wrap">
+            ${liveryHtml}
+          </div>
+        </div>
+      `;
+
+      const blueBadgesV2Html = (sample.blueBadgesV2 || [])
+        .map((b) => `<span class="lot-blue-badge">${escapeHtml(b)}</span>`)
+        .join("");
+
+      document.getElementById("v2-scope").innerHTML = `
+        <section class="plane-header-card-v2" data-variant="plane-header-card-v2">
+          <div class="plane-title-group">
+            <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
+            ${blueBadgesV2Html}
+          </div>
+          <div class="livery-list">
+            ${liveryHtml}
+          </div>
+        </section>
+      `;
+
+      document.querySelectorAll(".sample-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.reg === sample.samolot);
+      });
+    }
+
+    const toolbar = document.getElementById("sampleToolbar");
+    SAMPLES.forEach((sample) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sample-btn";
+      btn.dataset.reg = sample.samolot;
+      btn.textContent = sample.samolot;
+      btn.onclick = () => renderComparison(sample);
+      toolbar.appendChild(btn);
+    });
+
+    renderComparison(SAMPLES[0]);
+  </script>
 </body>
 </html>
