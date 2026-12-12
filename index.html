@@ -513,6 +513,67 @@
       border: 1px solid #cbd5e1;
     }
 
+    .lot-livery-badge[data-livery="LOT" i] {
+      background: #252668;
+      color: #ffffff;
+      border-color: #252668;
+    }
+
+    .lot-livery-badge[data-livery="PEKAO" i] {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .lot-livery-badge[data-livery="ITAKA" i] {
+      background: #d8232a;
+      color: #ffffff;
+      border-color: #d8232a;
+    }
+
+    .lot-livery-badge[data-livery="KROSNO" i] {
+      background: #836d4e;
+      color: #0f172a;
+      border-color: #836d4e;
+    }
+
+    .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .lot-livery-badge[data-livery="RETRO LOT" i],
+    .lot-livery-badge[data-livery="RETRO" i] {
+      background: #94a3b8;
+      color: #0284c7;
+      border-color: #64748b;
+    }
+
+    .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
+      background: #212529;
+      color: #ffffff;
+      border-color: #212529;
+    }
+
+    .lot-livery-badge[data-livery="MAZURY" i] {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .lot-livery-badge[data-livery="LUBUSKIE" i] {
+      background: #166534;
+      color: #ffffff;
+      border-color: #166534;
+    }
+
+    .lot-livery-badge[data-livery="FRANEK" i] {
+      background: #ffffff;
+      color: #252668;
+      border-color: #252668;
+    }
+
     .section-card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -842,7 +903,7 @@
     }
 
     .lot-merged-badge .lot-mb-divider {
-      width: 3px;
+      width: 2px;
       background: #dc2626;
       flex-shrink: 0;
     }
@@ -935,8 +996,8 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v22";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v22";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v23";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v23";
   const BASKET_ICE_LINE = "📋 Sprawdź obecność papierowej torby z ciastkami (jeśli dotyczy Twojego rejsu), koszyków wiklinowych oraz obowiązkowo wymień pojemniki z lodem.";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,tyl_piec_limit
