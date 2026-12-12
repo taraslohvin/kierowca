@@ -345,6 +345,7 @@
       --text: #0f172a;
       --border: #e2e8f0;
       --radius: 14px;
+      --curve-r: 16px;
     }
 
     #v2-work-scope .plane-header-card-v2-work {
@@ -368,18 +369,18 @@
       gap: 12px;
     }
 
+    /* Вогнутое скругление внутрь блока + красная полоса 2px вдоль изгиба */
     #v2-work-scope .lot-mb-type-wrap {
+      position: relative;
       display: inline-flex;
       align-items: stretch;
       align-self: stretch;
-      border-top-right-radius: var(--radius);
-      border-bottom-right-radius: var(--radius);
-      border-right: 2px solid #dc2626;
-      overflow: hidden;
+      padding-right: 12px;
       flex-shrink: 0;
     }
 
     #v2-work-scope .lot-mb-type {
+      position: relative;
       display: inline-flex;
       align-items: center;
       padding: 0 18px;
@@ -390,9 +391,18 @@
       line-height: 1.1;
       color: #ffffff;
       background: var(--lot-color);
-      border-top-right-radius: var(--radius);
-      border-bottom-right-radius: var(--radius);
       white-space: nowrap;
+      z-index: 1;
+    }
+
+    #v2-work-scope .lot-mb-curve-svg {
+      position: relative;
+      width: 14px;
+      height: 100%;
+      margin-left: -1px;
+      display: block;
+      flex-shrink: 0;
+      z-index: 2;
     }
 
     #v2-work-scope .plane-reg {
@@ -426,13 +436,76 @@
     }
 
     #v2-work-scope .lot-livery-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
       background: #f1f5f9;
       color: #1e293b;
       border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="LOT" i] {
+      background: #252668;
+      color: #ffffff;
+      border-color: #252668;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="PEKAO" i] {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="ITAKA" i] {
+      background: #d8232a;
+      color: #ffffff;
+      border-color: #d8232a;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="KROSNO" i] {
+      background: #836d4e;
+      color: #0f172a;
+      border-color: #836d4e;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="RETRO LOT" i],
+    #v2-work-scope .lot-livery-badge[data-livery="RETRO" i] {
+      background: #94a3b8;
+      color: #0284c7;
+      border-color: #64748b;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
+      background: #212529;
+      color: #ffffff;
+      border-color: #212529;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="MAZURY" i] {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="LUBUSKIE" i] {
+      background: #166534;
+      color: #ffffff;
+      border-color: #166534;
+    }
+
+    #v2-work-scope .lot-livery-badge[data-livery="FRANEK" i] {
+      background: #ffffff;
+      color: #252668;
+      border-color: #252668;
     }
   </style>
 </head>
@@ -526,6 +599,10 @@
           <div class="v2-work-left">
             <span class="lot-mb-type-wrap">
               <span class="lot-mb-type">${escapeHtml(sample.badge)}</span>
+              <svg class="lot-mb-curve-svg" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 L14 0 Q2 50 14 100 L0 100 Z" fill="#1b285c" />
+                <path d="M14 0 Q2 50 14 100" fill="none" stroke="#dc2626" stroke-width="2" vector-effect="non-scaling-stroke" />
+              </svg>
             </span>
             <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
             ${blueBadgesV2Html}
