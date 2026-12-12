@@ -21,8 +21,10 @@
       --border: #cbd5e1;
       --text: #0f172a;
       --text-muted: #475569;
+      /* [ENTER] Фирменные цвета Enter Air */
       --enter-color: #00a4d9;
       --enter-silver: #abb8c3;
+      /* [LOT] Фирменный цвет LOT */
       --lot-color: #252668;
       --przod-bg: #e0f2fe;
       --przod-border: #38bdf8;
@@ -238,12 +240,14 @@
       transform: scale(0.97);
     }
 
+    /* [ENTER] Чип самолёта Enter */
     .chip.chip-enter {
       background: #4abfe8;
       color: #062838;
       border-color: rgba(186, 230, 253, 0.55);
     }
 
+    /* [LOT] Чип самолёта LOT */
     .chip.chip-lot {
       background: #484c9e;
       color: #f8fafc;
@@ -300,10 +304,12 @@
       transform: scale(0.98);
     }
 
+    /* [ENTER] Кнопка выбора Enter */
     .airline-pick-btn.enter {
       background: var(--enter-color);
     }
 
+    /* [LOT] Кнопка выбора LOT */
     .airline-pick-btn.lot {
       background: var(--lot-color);
     }
@@ -315,6 +321,7 @@
       opacity: 0.72;
     }
 
+    /* [LOT] Группировка флота LOT на главной */
     .lot-trasa-group {
       margin-top: 18px;
       text-align: left;
@@ -430,7 +437,7 @@
     }
 
     /* =========================================================
-       КОМПОНЕНТ КАРТОЧКИ БОРТА LOT (PLANE-HEADER-CARD-V3-TINT)
+       [LOT] КАРТОЧКА БОРТА LOT (PLANE-HEADER-CARD-V3-TINT)
        ========================================================= */
     .plane-card {
       --navy: #141e55;
@@ -638,93 +645,102 @@
     }
 
     /* =========================================================
-       КОМПОНЕНТ КАРТОЧКИ БОРТА ENTER (PLANE-HEADER-CARD-V2)
-       Цвета Enter Air: голубой (#00a4d9) и серый (#abb8c3)
+       [ENTER] PLANE-HEADER-CARD-V2 (ENTER)
+       Градиент + двойная левая полоса в стиле хвоста Enter Air:
+       7px #00a4d9 и правее 3px #abb8c3 со скруглением
        ========================================================= */
-    .enter-header-card {
-      --ent-blue: #00a4d9;
-      --ent-silver: #abb8c3;
+    .enter-card-v2 {
+      --enter-stripe-blue: #00a4d9;
+      --enter-stripe-silver: #abb8c3;
+      --enter-card-radius: 14px;
 
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      min-height: 48px;
-      background: linear-gradient(90deg, #ffffff 55%, rgba(0, 164, 217, 0.06) 85%, rgba(171, 184, 195, 0.12) 100%);
-      border-radius: 14px;
+      gap: 10px;
+      min-height: 56px;
+      background: linear-gradient(90deg, #ffffff 42%, rgba(0, 164, 217, 0.08) 78%, rgba(171, 184, 195, 0.15) 100%);
       border: 1px solid #cbd5e1;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border-radius: var(--enter-card-radius);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       overflow: hidden;
-      padding-right: 12px;
+      padding: 12px 14px 12px 24px;
       margin-bottom: 14px;
       user-select: none;
     }
 
-    .enter-header-card__left {
+    /* [ENTER] Первая полоса слева: 7px solid #00a4d9 со скруглением */
+    .enter-card-v2__stripes {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 15px;
+      border-left: 7px solid var(--enter-stripe-blue);
+      border-radius: var(--enter-card-radius) 0 0 var(--enter-card-radius);
+      pointer-events: none;
+    }
+
+    /* [ENTER] Вторая полоса правее первой: 3px solid #abb8c3 в том же стиле */
+    .enter-card-v2__stripe-silver {
+      position: absolute;
+      inset: 0 auto 0 3px;
+      width: 100%;
+      border-left: 3px solid var(--enter-stripe-silver);
+      border-radius: calc(var(--enter-card-radius) - 2px) 0 0 calc(var(--enter-card-radius) - 2px);
+      pointer-events: none;
+    }
+
+    /* [ENTER] Левая группа: регистрация + голубой пилл типа (B738 / MAX8) */
+    .enter-card-v2__left {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      height: 100%;
-      min-height: 46px;
+      flex-wrap: wrap;
+      gap: 10px;
       min-width: 0;
     }
 
-    .enter-header-card__type {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 46px;
-      padding: 0 15px 0 13px;
-      background: var(--ent-blue);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    /* Двойная полоса как на борту и хвосте Enter Air: толстая голубая + узкая серая */
-    .enter-header-card__type::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 13px;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent 0 2px,
-        var(--ent-blue) 2px 9px,
-        var(--ent-silver) 9px 13px
-      );
-      clip-path: polygon(2px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
-    }
-
-    .enter-header-card__reg {
-      margin-left: 10px;
+    .enter-card-v2__reg {
       font-size: 20px;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: 0.4px;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .badge {
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
       font-weight: 800;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+      line-height: 1.1;
       white-space: nowrap;
     }
 
-    .badge-var {
+    .enter-card-v2__code-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #38bdf8;
+      white-space: nowrap;
+    }
+
+    /* [ENTER] Правый бейдж модели самолёта (BOEING 737-800 / BOEING 737-8) */
+    .enter-card-v2__model-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       background: #f1f5f9;
-      color: #334155;
+      color: #1e293b;
       border: 1px solid #cbd5e1;
+      white-space: nowrap;
+      margin-left: auto;
     }
 
     .section-card {
@@ -1088,8 +1104,8 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v25";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v25";
+  const STORAGE_KEY = "jak_laduje_combined_cache_v26";
+  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v26";
   const BASKET_ICE_LINE = "📋 Sprawdź obecność torby papierowej z pieczywem (jeśli dotyczy Twojego rejsu) i koszyków wiklinowych, wymień pojemniki z lodem.";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,PRZÓD limit piecyków,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,TYŁ limit piecyków
@@ -1351,12 +1367,12 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const pz11 = pick("przod_wozki_1_1_limit", "przód limit wózków 1/1", "przod limit wozkow 1/1");
     const pz12 = pick("przod_wozki_1_2_limit", "przód limit wózków 1/2", "przod limit wozkow 1/2");
     const pzPoj = pick("przod_poj_limit", "przód limit pojemników", "przod limit pojemnikow");
-    const pzPiec = pick("przod_piec_limit", "przód limit piecyków", "przód limit piecykow", "przod limit piecykow", "przod limit piecyków", "przod limit piecików", "przod limit piecykow", "przod limit piecow");
+    const pzPiec = pick("przod_piec_limit", "przód limit piecyków", "przód limit piecykow");
 
     const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1", "tyl limit wozkow 1/1");
     const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2", "tyl limit wozkow 1/2");
     const tyPoj = pick("tyl_poj_limit", "tył limit pojemników", "tyl limit pojemnikow");
-    const tyPiec = pick("tyl_piec_limit", "tył limit piecyków", "tył limit piecykow", "tyl limit piecykow", "tyl limit piecyków", "tyl limit piecików", "tyl limit piecykow", "tyl limit piecow");
+    const tyPiec = pick("tyl_piec_limit", "tył limit piecyków", "tył limit piecykow");
 
     return {
       ...raw,
@@ -1866,13 +1882,26 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
         cssClass: "badge-b738"
       };
     }
-    const isMax8 = rawBadge.includes("MAX") || String(plane.samolot || "").toUpperCase().startsWith("SP-EX");
+    const isMax8 = rawBadge.includes("MAX") || rawBadge.includes("B38M") || String(plane.samolot || "").toUpperCase().startsWith("SP-EX");
     return {
       label: isMax8 ? "MAX8" : "B738",
       cssClass: isMax8 ? "badge-max8" : "badge-b738"
     };
   }
 
+  /* [ENTER] Определение модели самолёта Enter по данным CSV/таблицы */
+  function getEnterAircraftModel(plane) {
+    const explicitModel = String(plane.model_samolotu || plane.model || "").trim();
+    if (explicitModel && explicitModel !== "-") {
+      return explicitModel.toUpperCase();
+    }
+    const badge = String(plane.badge || "").trim().toUpperCase();
+    const reg = String(plane.samolot || "").trim().toUpperCase();
+    const isMax8 = badge.includes("MAX") || badge.includes("B38M") || reg.startsWith("SP-EX");
+    return isMax8 ? "BOEING 737-8" : "BOEING 737-800";
+  }
+
+  /* [LOT] Разбор ливреи LOT */
   function resolveLiveryTheme(liveryRaw) {
     const raw = String(liveryRaw || "").trim();
     const norm = raw
@@ -2191,6 +2220,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     }
   };
 
+  /* [LOT] Блок важных примечаний для LOT */
   function renderLotUwagiBlock(plane) {
     const grpKey = String(plane.grupa_zaladunku || "").trim();
     const entry = LOT_UWAGI_BY_ZALADUNEK[grpKey];
@@ -2219,6 +2249,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
+  /* [LOT] Заголовок карточки борта LOT */
   function renderLotHeaderCard(plane) {
     const badge = getBadgeInfo(plane);
     const liveryTheme = resolveLiveryTheme(plane.livery);
@@ -2245,19 +2276,25 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
-  function renderEnterHeaderCard(plane, px, ty) {
+  /* [ENTER] PLANE-HEADER-CARD-V2 (ENTER) — карточка заголовка борта Enter Air */
+  function renderEnterHeaderCard(plane) {
     const badge = getBadgeInfo(plane);
+    const aircraftModel = getEnterAircraftModel(plane);
     return `
-      <div class="enter-header-card">
-        <div class="enter-header-card__left">
-          <span class="enter-header-card__type">${escapeHTML(badge.label)}</span>
-          <span class="enter-header-card__reg">${escapeHTML(plane.samolot)}</span>
+      <section class="enter-card-v2" data-variant="plane-header-card-v2-enter" aria-label="${escapeHTML(plane.samolot)} ${escapeHTML(badge.label)}">
+        <span class="enter-card-v2__stripes" aria-hidden="true">
+          <span class="enter-card-v2__stripe-silver" aria-hidden="true"></span>
+        </span>
+        <div class="enter-card-v2__left">
+          <span class="enter-card-v2__reg">${escapeHTML(plane.samolot)}</span>
+          <span class="enter-card-v2__code-pill">${escapeHTML(badge.label)}</span>
         </div>
-        <span class="badge badge-var">PIECE: P${escapeHTML(px)} / T${escapeHTML(ty)}</span>
-      </div>
+        <span class="enter-card-v2__model-badge">${escapeHTML(aircraftModel)}</span>
+      </section>
     `;
   }
 
+  /* [LOT] Полная карточка борта LOT */
   function renderLotPlaneCard(plane) {
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
     const equipmentRaw = plane.sprzet_zawartosc || "";
@@ -2422,9 +2459,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       return;
     }
 
-    const px = (plane.przod_piec_limit || "-").trim();
-    const ty = (plane.tyl_piec_limit || "-").trim();
-
+    /* [ENTER] Карточка борта Enter Air */
     const p11Class = evaluateQtyStatus(plane.przod_1_1_ilosc, plane.przod_1_1_limit);
     const p12Class = evaluateQtyStatus(plane.przod_1_2_ilosc, plane.przod_1_2_limit);
     const pPojClass = evaluateQtyStatus(plane.przod_poj_ilosc, plane.przod_poj_limit);
@@ -2438,7 +2473,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const main = document.getElementById("appMain");
 
     main.innerHTML = `
-      ${renderEnterHeaderCard(plane, px, ty)}
+      ${renderEnterHeaderCard(plane)}
 
       <div class="section-card">
         <div class="section-banner przod">
