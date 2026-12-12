@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plane Header Card — v1 vs plane-header-card-v2</title>
+  <title>Plane Header Card — v1, v2 base & v2 work</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -27,11 +27,11 @@
     }
 
     .playground {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .toolbar {
@@ -92,9 +92,14 @@
       margin-bottom: 12px;
     }
 
-    .compare-tag.v2 {
+    .compare-tag.v2-base {
       background: #dbeafe;
       color: #1e3a8a;
+    }
+
+    .compare-tag.v2-work {
+      background: #dcfce7;
+      color: #166534;
     }
 
     /* =====================================================================
@@ -262,9 +267,9 @@
     }
 
     /* =====================================================================
-       ВАРИАНТ 2: блок из lot-aircraft-card.html с меткой plane-header-card-v2
+       ВАРИАНТ 2 БАЗОВЫЙ: эталон из lot-aircraft-card.html (не меняем)
        ===================================================================== */
-    #v2-scope {
+    #v2-base-scope {
       --lot-color: #002a6c;
       --card-bg: #ffffff;
       --text: #0f172a;
@@ -272,7 +277,7 @@
       --radius: 14px;
     }
 
-    #v2-scope .plane-header-card-v2 {
+    #v2-base-scope .plane-header-card-v2 {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-left: 5px solid var(--lot-color);
@@ -286,14 +291,14 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    #v2-scope .plane-title-group {
+    #v2-base-scope .plane-title-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
 
-    #v2-scope .plane-reg {
+    #v2-base-scope .plane-reg {
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -301,7 +306,7 @@
       margin: 0;
     }
 
-    #v2-scope .lot-blue-badge {
+    #v2-base-scope .lot-blue-badge {
       background: #e0f2fe;
       color: #075985;
       border: 1px solid #38bdf8;
@@ -314,14 +319,104 @@
       gap: 4px;
     }
 
-    #v2-scope .livery-list {
+    #v2-base-scope .livery-list {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
 
-    #v2-scope .lot-livery-badge {
+    #v2-base-scope .lot-livery-badge {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       ВАРИАНТ 2 РАБОЧИЙ: plane-header-card-v2-work (сюда вносим правки)
+       ===================================================================== */
+    #v2-work-scope {
+      --lot-color: #002a6c;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    #v2-work-scope .plane-header-card-v2-work {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--lot-color);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    #v2-work-scope .plane-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #v2-work-scope .lot-mb-type {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: #ffffff;
+      background: var(--lot-color);
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+      border-top-right-radius: 999px;
+      border-bottom-right-radius: 999px;
+      border-right: 2px solid #dc2626;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #v2-work-scope .plane-reg {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    #v2-work-scope .lot-blue-badge {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #38bdf8;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #v2-work-scope .livery-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #v2-work-scope .lot-livery-badge {
       background: #f1f5f9;
       color: #1e293b;
       border: 1px solid #cbd5e1;
@@ -344,8 +439,13 @@
     </div>
 
     <div class="compare-box">
-      <span class="compare-tag v2">plane-header-card-v2</span>
-      <div id="v2-scope"></div>
+      <span class="compare-tag v2-base">plane-header-card-v2 (базовый)</span>
+      <div id="v2-base-scope"></div>
+    </div>
+
+    <div class="compare-box">
+      <span class="compare-tag v2-work">plane-header-card-v2-work (рабочий)</span>
+      <div id="v2-work-scope"></div>
     </div>
   </div>
 
@@ -400,9 +500,22 @@
         .map((b) => `<span class="lot-blue-badge">${escapeHtml(b)}</span>`)
         .join("");
 
-      document.getElementById("v2-scope").innerHTML = `
+      document.getElementById("v2-base-scope").innerHTML = `
         <section class="plane-header-card-v2" data-variant="plane-header-card-v2">
           <div class="plane-title-group">
+            <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
+            ${blueBadgesV2Html}
+          </div>
+          <div class="livery-list">
+            ${liveryHtml}
+          </div>
+        </section>
+      `;
+
+      document.getElementById("v2-work-scope").innerHTML = `
+        <section class="plane-header-card-v2-work" data-variant="plane-header-card-v2-work">
+          <div class="plane-title-group">
+            <span class="lot-mb-type">${escapeHtml(sample.badge)}</span>
             <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
             ${blueBadgesV2Html}
           </div>
