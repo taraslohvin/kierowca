@@ -489,6 +489,25 @@
       border: 1px solid #e2e8f0;
     }
 
+    .lot-livery-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .lot-livery-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
     .section-card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -506,6 +525,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .section-banner.przod {
@@ -588,6 +608,25 @@
       font-size: 15px;
       font-weight: 800;
       color: var(--primary);
+    }
+
+    .unit-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .unit-after-check-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     .limit-tag {
@@ -729,7 +768,6 @@
       background: #1e293b;
     }
 
-
     .uwagi-box {
       padding: 14px 16px;
       border-top: 1px solid #e2e8f0;
@@ -820,26 +858,18 @@
       font-weight: 900;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      background: var(--lot-color);
-      color: #ffffff;
-      border: 1px solid var(--lot-color);
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #38bdf8;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .lot-header-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      min-width: 0;
-    }
-
     .lot-model-sub {
       font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 700;
-      white-space: nowrap;
+      color: var(--lot-color);
+      font-weight: 800;
+      text-align: right;
     }
 
     footer {
@@ -896,6 +926,7 @@
   const LOT_CSV_FILE = "lot-zaladunki.csv";
   const STORAGE_KEY = "jak_laduje_combined_cache_v21";
   const STORAGE_TIME_KEY = "jak_laduje_combined_time_v21";
+  const BASKET_ICE_LINE = "📋 Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,przod_piec_limit,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,tyl_piec_limit
 SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,SP-LDH; SP-LDI,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,0,0,0,,0,0
@@ -996,7 +1027,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     {"samolot":"SP-ENN","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ENQ","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"3FS/7HS","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"1","przod_poj_limit":"1","przod_poj_zawartosc":"kawa/herbata","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"7","tyl_poj_limit":"9","tyl_poj_zawartosc":"kawa/herbata; sprzęt; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"5","_operator":"ENTER"},
     {"samolot":"SP-ENT","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"0","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENU","badge":"B738","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"5","przod_1_2_limit":"5HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); śmietnik","przod_poj_ilosc":"5","przod_poj_limit":"5","przod_poj_zawartosc":"kawa/herbata; sprzęt; sprzęt; sprzęt; sprzęt","przod_piec_limit":"1","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; duty free; duty free","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"16","tyl_poj_limit":"16","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x3); posiłki (x10); lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
+    {"samolot":"SP-ENU","badge":"B738","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"5","przod_1_2_limit":"5HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); śmietnik","przod_poj_ilosc":"5","przod_poj_limit":"5","przod_poj_zawartosc":"kawa/herbata; sprzęt; sprzęt; sprzęt; sprzęt","przod_piec_limit":"1","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"16","tyl_poj_limit":"16","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x3); posiłki (x10); lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
     {"samolot":"SP-ENV","badge":"B738","przod_1_1_ilosc":"1","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"sky bar/załoga","przod_1_2_ilosc":"7","przod_1_2_limit":"7HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ENW","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"6","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"2FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"3FS/6HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"21","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
     {"samolot":"SP-ENX","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
@@ -1069,7 +1100,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
   }
 
   function parseCSV(text) {
-    const cleanText = String(text || "").replace(/^﻿/, "").trim();
+    const cleanText = String(text || "").replace(/^\uFEFF/, "").trim();
     if (!cleanText) return [];
 
     const firstLine = cleanText.split(/\r?\n/)[0] || "";
@@ -1547,7 +1578,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       main.innerHTML = `
         <div class="empty-state">
           <h2>Wybierz linię lotniczą</h2>
-		  <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji w wyszukiwarkę (np. ENT lub LYA), aby natychmiast sprawdzić plan załadunku i limity wózków.</p>
+          <p>Wybierz <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji w wyszukiwarkę (np. ENT lub LYA), aby natychmiast sprawdzić plan załadunku i limity wózków.</p>
           <div class="airline-selector">
             <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
             <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
@@ -1682,6 +1713,21 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     };
   }
 
+  function parseLiveryTags(liveryRaw) {
+    const val = String(liveryRaw || "").trim();
+    if (!val || val === "-") return ["LOT"];
+    const parts = val.split(/[,;|/]+/).map((s) => s.trim()).filter(Boolean);
+    return parts.length ? parts : [val];
+  }
+
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   const LOT_UWAGI_BY_ZALADUNEK = {
     "E9A_2_PUSTE_POJEMNIKI": {
         "grupa": "Embraer",
@@ -1691,7 +1737,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1707,7 +1752,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1723,7 +1767,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1739,7 +1782,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1755,7 +1797,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1771,7 +1812,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1787,7 +1827,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1803,7 +1842,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1819,7 +1857,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
             "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
@@ -1835,7 +1872,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1854,7 +1890,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1873,7 +1908,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1892,7 +1926,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1910,7 +1943,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1929,7 +1961,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1948,7 +1979,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1967,7 +1997,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
         ],
         "instrukcja_caterera": [
-            "Sprawdź obecność koszyka wiklinowego i wymień pojemnik z lodem.",
             "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
             "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
             "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
@@ -1979,7 +2008,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
         ]
     }
-};
+  };
 
   function renderLotUwagiBlock(plane) {
     const grpKey = String(plane.grupa_zaladunku || "").trim();
@@ -2001,7 +2030,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     return `
       <div class="section-card">
         <div class="section-banner tyl">
-          <span>📋 UWAGI I INSTRUKCJE</span>
+          <span>⚠️ WAŻNA INFORMACJA</span>
         </div>
         ${ogolneHtml}
         ${catererHtml}
@@ -2012,12 +2041,14 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
   function renderLotPlaneCard(plane) {
     const badge = getBadgeInfo(plane);
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
-    const liveryName = plane.livery || "LOT";
+    const liveryTags = parseLiveryTags(plane.livery);
     const equipmentRaw = plane.sprzet_zawartosc || "";
     const equipmentItems = equipmentRaw
       .split(/[;+]/)
       .map((s) => s.trim())
       .filter(Boolean);
+
+    const hasLotEquipmentBlock = Boolean(LOT_UWAGI_BY_ZALADUNEK[String(plane.grupa_zaladunku || "").trim()]);
 
     const equipChecklistHTML = equipmentItems.length
       ? `<div class="checklist">` + equipmentItems.map((item, idx) => {
@@ -2031,6 +2062,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
         }).join("") + `</div>`
       : `<div class="empty-unit">Brak informacji o sprzęcie</div>`;
 
+    const afterCheckNoteHTML = hasLotEquipmentBlock
+      ? `<div class="unit-after-check-note">${BASKET_ICE_LINE}</div>`
+      : "";
+
     const pzWoz = plane.przod_wozki_limit || "-";
     const pzPoj = plane.przod_poj_limit || "-";
     const pzPiec = plane.przod_piec_limit || "-";
@@ -2043,6 +2078,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       ? `<span class="lot-blue-badge">${badgeBlueVal}</span>`
       : "";
 
+    const liveryBadgesHTML = liveryTags
+      .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeAttr(tag)}">${tag}</span>`)
+      .join("");
+
     return `
       <div class="plane-header-card" style="gap:10px;">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
@@ -2053,15 +2092,15 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
           </div>
           ${badgeBlueHTML}
         </div>
-        <div class="lot-header-meta">
-          <span class="badge badge-var">${liveryName}</span>
-          <span class="lot-model-sub">${modelName}</span>
+        <div class="lot-livery-wrap">
+          ${liveryBadgesHTML}
         </div>
       </div>
 
       <div class="section-card">
         <div class="section-banner przod">
-          <span>✈️ SPRZĘT I KONFIGURACJA</span>
+          <span>✈️ ZAWARTOŚĆ SPRZĘTU</span>
+          <span class="lot-model-sub">${modelName}</span>
         </div>
         <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
           <div class="kpi-box">
@@ -2079,15 +2118,17 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
         </div>
         <div class="unit-block">
           <div class="unit-header">
-            <div class="unit-title">Zawartość sprzętu: ${plane.sprzet_zawartosc || "-"}</div>
+            <div class="unit-title">${plane.sprzet_zawartosc || "-"}</div>
           </div>
+          <div class="unit-subtitle">Sprawdź kompletność wyposażenia</div>
           ${equipChecklistHTML}
+          ${afterCheckNoteHTML}
         </div>
       </div>
 
       <div class="section-card">
         <div class="section-banner przod">
-          <span>⬆️ PRZÓD — LIMITY</span>
+          <span>⬆️ PRZÓD KONFIGURACJA</span>
         </div>
         <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
           <div class="kpi-box">
@@ -2107,7 +2148,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
 
       <div class="section-card">
         <div class="section-banner tyl">
-          <span>⬇️ TYŁ — LIMITY</span>
+          <span>⬇️ TYŁ KONFIGURACJA</span>
         </div>
         <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
           <div class="kpi-box">
