@@ -1,759 +1,329 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plane Header Card — v1, v2 base & v2 work</title>
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --primary: #0f172a;
-      --border: #cbd5e1;
-      --lot-color: #252668;
-      --radius: 16px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * {
+    box-sizing: border-box;
+  }
 
-    * {
-      box-sizing: border-box;
-    }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #eef2f6;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 440px;
+    margin: 0 auto;
+    color: #0f172a;
+  }
 
-    body {
-      margin: 0;
-      padding: 20px 16px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--primary);
-    }
+  /* Контейнер стенда (как у тебя на скриншотах) */
+  .showcase-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-    .playground {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+  .showcase-badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 2px;
+  }
 
-    .toolbar {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
+  .badge-v3 { background: #e2e8f0; color: #334155; }
+  .badge-pill { background: #dbeafe; color: #1d4ed8; }
+  .badge-tint { background: #dcfce7; color: #15803d; }
 
-    .toolbar-label {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #475569;
-      margin-right: 4px;
-    }
+  /* =========================================================
+     БАЗОВЫЙ КОМПОНЕНТ КАРТОЧКИ (V3)
+     ========================================================= */
+  .plane-card {
+    --navy: #141e55;
+    --lot-red: #dc143c;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --livery-bg: #f8fafc;
+    --livery-color: #141e55;
+    --livery-border: #cbd5e1;
 
-    .sample-btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 46px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+    padding-right: 10px;
+    user-select: none;
+  }
 
-    .sample-btn.active {
-      background: var(--lot-color);
-      color: #ffffff;
-      border-color: var(--lot-color);
-    }
+  .plane-card__left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    min-width: 0;
+  }
 
-    .compare-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    }
+  .plane-card__type {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 15px 0 13px;
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+    position: relative;
+    flex-shrink: 0;
+  }
 
-    .compare-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #0f172a;
-      margin-bottom: 12px;
-    }
+  .plane-card__type::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 9px;
+    height: 100%;
+    background: var(--lot-red);
+    clip-path: polygon(calc(100% - 2px) 0, 100% 0, 2px 100%, 0 100%);
+  }
 
-    .compare-tag.v2-base {
-      background: #dbeafe;
-      color: #1e3a8a;
-    }
+  .plane-card__reg {
+    margin-left: 8px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
 
-    .compare-tag.v2-work {
-      background: #dcfce7;
-      color: #166534;
-    }
+  .plane-card__cfg {
+    margin-left: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0284c7;
+    background: rgba(240, 249, 255, 0.9);
+    border: 1px solid #bae6fd;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
 
-    /* =====================================================================
-       ВАРИАНТ 1: текущая .plane-header-card (изолирован в #v1-scope)
-       ===================================================================== */
-    #v1-scope {
-      --lot-color: #252668;
-      --radius: 16px;
-    }
+  .plane-card__livery {
+    margin-left: 8px;
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background: var(--livery-bg);
+    color: var(--livery-color);
+    border: 1px solid var(--livery-border);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
-    #v1-scope .plane-header-card {
-      background: #ffffff;
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      border: 1px solid #e2e8f0;
-    }
+  /* =========================================================
+     МОДИФИКАТОР 1: ПИЛЮЛЯ (V3-PILL)
+     ========================================================= */
+  .plane-card--pill {
+    border-radius: 999px;
+    padding-right: 8px;
+  }
 
-    #v1-scope .lot-merged-badge {
-      display: inline-flex;
-      align-items: stretch;
-      gap: 0;
-      padding: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      border: 1.5px solid var(--lot-color);
-      background: var(--lot-color);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-      flex-shrink: 0;
-    }
+  .plane-card--pill .plane-card__type {
+    padding-left: 16px;
+  }
 
-    #v1-scope .lot-merged-badge .lot-mb-type {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #ffffff;
-      background: var(--lot-color);
-      text-transform: uppercase;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
+  /* =========================================================
+     МОДИФИКАТОР 2: ПОДСВЕТКА СПЕЦБОРТОВ (V3-TINT)
+     ========================================================= */
+  .plane-card--tinted.livery-pekao {
+    --card-bg: linear-gradient(90deg, #ffffff 45%, rgba(217, 27, 36, 0.09) 100%);
+    --card-border: rgba(217, 27, 36, 0.28);
+  }
 
-    #v1-scope .lot-merged-badge .lot-mb-divider {
-      width: 2px;
-      background: #dc2626;
-      flex-shrink: 0;
-    }
+  .plane-card--tinted.livery-mazury {
+    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(22, 163, 74, 0.10) 75%, rgba(2, 132, 199, 0.12) 100%);
+    --card-border: rgba(22, 163, 74, 0.30);
+  }
 
-    #v1-scope .lot-merged-badge .lot-mb-reg {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 11px;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #0f172a;
-      background: #ffffff;
-      line-height: 1.05;
-      white-space: nowrap;
-    }
+  .plane-card--tinted.livery-moravia {
+    --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(234, 179, 8, 0.12) 75%, rgba(234, 88, 12, 0.12) 100%);
+    --card-border: rgba(234, 179, 8, 0.35);
+  }
 
-    #v1-scope .lot-blue-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #38bdf8;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+  /* =========================================================
+     ПАЛИТРЫ ЛИВРЕЙ
+     ========================================================= */
+  .livery-lot {
+    --livery-bg: #f8fafc;
+    --livery-color: #141e55;
+    --livery-border: #cbd5e1;
+  }
 
-    #v1-scope .lot-livery-wrap {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-    }
+  .livery-pekao {
+    --livery-bg: #d91b24;
+    --livery-color: #ffffff;
+    --livery-border: transparent;
+  }
 
-    /* =====================================================================
-       ВАРИАНТ 2 БАЗОВЫЙ: эталон из lot-aircraft-card.html (не меняем)
-       ===================================================================== */
-    #v2-base-scope {
-      --lot-color: #002a6c;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --border: #e2e8f0;
-      --radius: 14px;
-    }
+  .livery-mazury {
+    --livery-bg: linear-gradient(135deg, #c2d500 0%, #16a34a 55%, #0284c7 100%);
+    --livery-color: #ffffff;
+    --livery-border: transparent;
+  }
 
-    #v2-base-scope .plane-header-card-v2 {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--lot-color);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    #v2-base-scope .plane-title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    #v2-base-scope .plane-reg {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin: 0;
-    }
-
-    #v2-base-scope .lot-blue-badge {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #38bdf8;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    #v2-base-scope .livery-list {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    #v2-base-scope .lot-livery-badge {
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* =====================================================================
-       ОБЩИЕ СТИЛИ .lot-livery-badge ДЛЯ #v1-scope И #v2-work-scope
-       ===================================================================== */
-    .lot-livery-badge {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      white-space: nowrap;
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-    }
-
-    .lot-livery-badge[data-livery="LOT" i] {
-      background: var(--lot-color);
-      color: #ffffff;
-      border-color: var(--lot-color);
-    }
-
-    .lot-livery-badge[data-livery="PEKAO" i] {
-      background: #d71920;
-      color: #ffffff;
-      border-color: #d71920;
-    }
-
-    .lot-livery-badge[data-livery="ITAKA" i] {
-      background: #e04c47;
-      color: #ffffff;
-      border-color: #e04c47;
-    }
-
-    .lot-livery-badge[data-livery="KROSNO" i] {
-      background: #836d4e;
-      color: #000000;
-      border-color: #836d4e;
-    }
-
-    .lot-livery-badge[data-livery="NIEPODLEGLA" i],
-    .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
-      background: #d5233f;
-      color: #ffffff;
-      border-color: #d5233f;
-    }
-
-    .lot-livery-badge[data-livery="RETRO" i],
-    .lot-livery-badge[data-livery="RETRO LOT" i] {
-      background: #73787d;
-      color: #0066cc;
-      border-color: #5a5f64;
-    }
-
-    .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
-      background: #000000;
-      color: #ffffff;
-      border-color: #000000;
-    }
-
-    .lot-livery-badge[data-livery="MAZURY" i] {
-      background: linear-gradient(135deg, #fadc00 0%, #53af32 52%, #28b3e8 100%);
-      color: #73787d;
-      border-color: #53af32;
-    }
-
-    .lot-livery-badge[data-livery="LUBUSKIE" i] {
-      background: linear-gradient(135deg, #99cc33 0%, #99ccff 52%, #ffee00 100%);
-      color: #0066cc;
-      border-color: #99ccff;
-    }
-
-    .lot-livery-badge[data-livery="FRANEK" i] {
-      background: #ffffff;
-      color: var(--lot-color);
-      border-color: #cbd5e1;
-    }
-
-    .lot-livery-badge[data-livery="N. MORAVIA" i] {
-      background: linear-gradient(135deg, #f0c821 0%, #a2c037 52%, #cb4f2c 100%);
-      color: #244a8d;
-      border-color: #a2c037;
-    }
-
-    /* =====================================================================
-       ВАРИАНТ 2 РАБОЧИЙ: plane-header-card-v2-work
-       ===================================================================== */
-    #v2-work-scope {
-      --lot-color: #1b285c;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --border: #e2e8f0;
-      --radius: 14px;
-    }
-
-    #v2-work-scope .plane-header-card-v2-work {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0;
-      overflow: hidden;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    #v2-work-scope .v2-work-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    #v2-work-scope .lot-mb-type-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: stretch;
-      align-self: stretch;
-      flex-shrink: 0;
-    }
-
-    #v2-work-scope .lot-mb-type {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      padding: 0 18px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      color: #ffffff;
-      background: var(--lot-color);
-      white-space: nowrap;
-      z-index: 1;
-    }
-
-    #v2-work-scope .lot-mb-curve-svg {
-      position: relative;
-      width: 14px;
-      height: 100%;
-      margin-left: -1px;
-      display: block;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    #v2-work-scope .plane-reg {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin: 0;
-      padding: 14px 2px;
-    }
-
-    #v2-work-scope .lot-blue-badge {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #38bdf8;
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    #v2-work-scope .livery-list {
-      --livery-bg: #f1f5f9;
-      --livery-fg: #1e293b;
-      margin-left: auto;
-      display: inline-flex;
-      align-items: stretch;
-      align-self: stretch;
-      flex-shrink: 0;
-    }
-
-    #v2-work-scope .livery-list[data-livery="LOT" i] {
-      --livery-bg: #1b285c;
-      --livery-fg: #ffffff;
-    }
-
-    #v2-work-scope .livery-list[data-livery="PEKAO" i] {
-      --livery-bg: #d71920;
-      --livery-fg: #ffffff;
-    }
-
-    #v2-work-scope .livery-list[data-livery="ITAKA" i] {
-      --livery-bg: #e04c47;
-      --livery-fg: #ffffff;
-    }
-
-    #v2-work-scope .livery-list[data-livery="KROSNO" i] {
-      --livery-bg: #836d4e;
-      --livery-fg: #000000;
-    }
-
-    #v2-work-scope .livery-list[data-livery="NIEPODLEGLA" i],
-    #v2-work-scope .livery-list[data-livery="NIEPODLEGLY" i] {
-      --livery-bg: #d5233f;
-      --livery-fg: #ffffff;
-    }
-
-    #v2-work-scope .livery-list[data-livery="RETRO" i],
-    #v2-work-scope .livery-list[data-livery="RETRO LOT" i] {
-      --livery-bg: #73787d;
-      --livery-fg: #0066cc;
-    }
-
-    #v2-work-scope .livery-list[data-livery="STAR ALLIANCE" i] {
-      --livery-bg: #000000;
-      --livery-fg: #ffffff;
-    }
-
-    #v2-work-scope .livery-list[data-livery="MAZURY" i] {
-      --livery-bg: linear-gradient(135deg, #fadc00 0%, #53af32 52%, #28b3e8 100%);
-      --livery-fg: #73787d;
-    }
-
-    #v2-work-scope .livery-list[data-livery="LUBUSKIE" i] {
-      --livery-bg: linear-gradient(135deg, #99cc33 0%, #99ccff 52%, #ffee00 100%);
-      --livery-fg: #0066cc;
-    }
-
-    #v2-work-scope .livery-list[data-livery="FRANEK" i] {
-      --livery-bg: #ffffff;
-      --livery-fg: #1b285c;
-    }
-
-    #v2-work-scope .livery-list[data-livery="N. MORAVIA" i] {
-      --livery-bg: linear-gradient(135deg, #f0c821 0%, #a2c037 52%, #cb4f2c 100%);
-      --livery-fg: #244a8d;
-    }
-
-    #v2-work-scope .lot-livery-curve-svg {
-      position: relative;
-      width: 14px;
-      height: 100%;
-      margin-right: -1px;
-      display: block;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    #v2-work-scope .lot-livery-inner {
-      position: relative;
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 20px 0 10px;
-      background: var(--livery-bg);
-      color: var(--livery-fg);
-      z-index: 1;
-    }
-
-    #v2-work-scope .livery-list .lot-livery-badge {
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: var(--livery-fg);
-      background: transparent;
-      background-image: none;
-      border: none;
-      padding: 0;
-      border-radius: 0;
-    }
-  </style>
+  .livery-moravia {
+    --livery-bg: linear-gradient(135deg, #eab308 0%, #84cc16 55%, #ea580c 100%);
+    --livery-color: #1e293b;
+    --livery-border: transparent;
+  }
+</style>
 </head>
 <body>
-  <div class="playground">
-    <div class="toolbar" id="sampleToolbar">
-      <span class="toolbar-label">Борт:</span>
+
+  <!-- БЛОК 1: V3 (Компактная карточка) -->
+  <div class="showcase-box">
+    <div class="showcase-badge badge-v3">PLANE-HEADER-CARD-V3 (БАЗОВЫЙ)</div>
+
+    <div class="plane-card livery-lot">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E170</span>
+        <span class="plane-card__reg">SP-LDH</span>
+        <span class="plane-card__cfg">E7A</span>
+      </div>
+      <span class="plane-card__livery">LOT</span>
     </div>
 
-    <div class="compare-box">
-      <span class="compare-tag">plane-header-card</span>
-      <div id="v1-scope"></div>
+    <div class="plane-card livery-pekao">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVG</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">PEKAO</span>
     </div>
 
-    <div class="compare-box">
-      <span class="compare-tag v2-base">plane-header-card-v2 (базовый)</span>
-      <div id="v2-base-scope"></div>
+    <div class="plane-card livery-mazury">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E195</span>
+        <span class="plane-card__reg">SP-LNM</span>
+        <span class="plane-card__cfg">E9A</span>
+      </div>
+      <span class="plane-card__livery">MAZURY</span>
     </div>
 
-    <div class="compare-box">
-      <span class="compare-tag v2-work">plane-header-card-v2-work (рабочий)</span>
-      <div id="v2-work-scope"></div>
+    <div class="plane-card livery-moravia">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E195</span>
+        <span class="plane-card__reg">SP-LNG</span>
+        <span class="plane-card__cfg">E9A</span>
+      </div>
+      <span class="plane-card__livery">N. MORAVIA</span>
     </div>
   </div>
 
-  <script>
-    const SAMPLES = [
-      { samolot: "SP-LDH", badge: "E170", badgeBlue: "E7A", livery: "LOT", blueBadgesV2: ["E7A"] },
-      { samolot: "SP-LVG", badge: "B38M", badgeBlue: "MAX8", livery: "PEKAO", blueBadgesV2: ["MAX8"] },
-      { samolot: "SP-LVL", badge: "B38M", badgeBlue: "MAX8", livery: "ITAKA", blueBadgesV2: ["MAX8"] },
-      { samolot: "SP-LVK", badge: "B38M", badgeBlue: "MAX8", livery: "KROSNO", blueBadgesV2: ["MAX8"] },
-      { samolot: "SP-LVD", badge: "B38M", badgeBlue: "MAX8", livery: "NIEPODLEGLA", blueBadgesV2: ["MAX8"] },
-      { samolot: "SP-LIM", badge: "E175", badgeBlue: "E75", livery: "RETRO", blueBadgesV2: ["E75"] },
-      { samolot: "SP-LVF", badge: "B38M", badgeBlue: "MAX8", livery: "STAR ALLIANCE", blueBadgesV2: ["MAX8"] },
-      { samolot: "SP-LNM", badge: "E195", badgeBlue: "E9A", livery: "MAZURY", blueBadgesV2: ["E9A"] },
-      { samolot: "SP-LIC", badge: "E175", badgeBlue: "E76", livery: "LUBUSKIE", blueBadgesV2: ["E76"] },
-      { samolot: "SP-LRF", badge: "B788", badgeBlue: "B788", livery: "FRANEK", blueBadgesV2: ["B788"] },
-      { samolot: "SP-LNG", badge: "E195", badgeBlue: "E9A", livery: "N. MORAVIA", blueBadgesV2: ["E9A"] },
-      { samolot: "SP-LNI", badge: "E195", badgeBlue: "E9A", livery: "N. MORAVIA", blueBadgesV2: ["E9A"] }
-    ];
+  <!-- БЛОК 2: V3-PILL (Цельная пилюля) -->
+  <div class="showcase-box">
+    <div class="showcase-badge badge-pill">PLANE-HEADER-CARD-V3-PILL (ПИЛЮЛЯ)</div>
 
-    const LIVERY_GRAD_ID = "liveryCurveGrad";
+    <div class="plane-card plane-card--pill livery-lot">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E170</span>
+        <span class="plane-card__reg">SP-LDH</span>
+        <span class="plane-card__cfg">E7A</span>
+      </div>
+      <span class="plane-card__livery">LOT</span>
+    </div>
 
-    const LIVERY_SVG_STOPS = {
-      "LOT": [
-        { offset: "0%", color: "#1b285c" },
-        { offset: "100%", color: "#1b285c" }
-      ],
-      "PEKAO": [
-        { offset: "0%", color: "#d71920" },
-        { offset: "100%", color: "#d71920" }
-      ],
-      "ITAKA": [
-        { offset: "0%", color: "#e04c47" },
-        { offset: "100%", color: "#e04c47" }
-      ],
-      "KROSNO": [
-        { offset: "0%", color: "#836d4e" },
-        { offset: "100%", color: "#836d4e" }
-      ],
-      "NIEPODLEGLA": [
-        { offset: "0%", color: "#d5233f" },
-        { offset: "100%", color: "#d5233f" }
-      ],
-      "NIEPODLEGLY": [
-        { offset: "0%", color: "#d5233f" },
-        { offset: "100%", color: "#d5233f" }
-      ],
-      "RETRO": [
-        { offset: "0%", color: "#73787d" },
-        { offset: "100%", color: "#73787d" }
-      ],
-      "RETRO LOT": [
-        { offset: "0%", color: "#73787d" },
-        { offset: "100%", color: "#73787d" }
-      ],
-      "STAR ALLIANCE": [
-        { offset: "0%", color: "#000000" },
-        { offset: "100%", color: "#000000" }
-      ],
-      "MAZURY": [
-        { offset: "0%", color: "#fadc00" },
-        { offset: "52%", color: "#53af32" },
-        { offset: "100%", color: "#28b3e8" }
-      ],
-      "LUBUSKIE": [
-        { offset: "0%", color: "#99cc33" },
-        { offset: "52%", color: "#99ccff" },
-        { offset: "100%", color: "#ffee00" }
-      ],
-      "FRANEK": [
-        { offset: "0%", color: "#ffffff" },
-        { offset: "100%", color: "#ffffff" }
-      ],
-      "N. MORAVIA": [
-        { offset: "0%", color: "#f0c821" },
-        { offset: "52%", color: "#a2c037" },
-        { offset: "100%", color: "#cb4f2c" }
-      ]
-    };
+    <div class="plane-card plane-card--pill livery-pekao">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVG</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">PEKAO</span>
+    </div>
 
-    function getLiveryStops(tag) {
-      const key = String(tag || "").trim().toUpperCase();
-      return LIVERY_SVG_STOPS[key] || [
-        { offset: "0%", color: "#f1f5f9" },
-        { offset: "100%", color: "#f1f5f9" }
-      ];
-    }
+    <div class="plane-card plane-card--pill livery-mazury">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E195</span>
+        <span class="plane-card__reg">SP-LNM</span>
+        <span class="plane-card__cfg">E9A</span>
+      </div>
+      <span class="plane-card__livery">MAZURY</span>
+    </div>
 
-    function parseLiveryTags(liveryRaw) {
-      const val = String(liveryRaw || "").trim();
-      if (!val || val === "-") return ["LOT"];
-      return val.split(/[,;|/]+/).map((s) => s.trim()).filter(Boolean);
-    }
+    <div class="plane-card plane-card--pill livery-moravia">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E195</span>
+        <span class="plane-card__reg">SP-LNG</span>
+        <span class="plane-card__cfg">E9A</span>
+      </div>
+      <span class="plane-card__livery">N. MORAVIA</span>
+    </div>
+  </div>
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+  <!-- БЛОК 3: V3-TINT (С подсветкой спецбортов) -->
+  <div class="showcase-box">
+    <div class="showcase-badge badge-tint">PLANE-HEADER-CARD-V3-TINT (РАБОЧИЙ)</div>
 
-    function renderComparison(sample) {
-      const tags = parseLiveryTags(sample.livery);
-      const primaryLivery = tags[0] || "LOT";
-      const stopsHtml = getLiveryStops(primaryLivery)
-        .map((s) => `<stop offset="${escapeHtml(s.offset)}" stop-color="${escapeHtml(s.color)}" />`)
-        .join("");
+    <div class="plane-card plane-card--tinted livery-lot">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E170</span>
+        <span class="plane-card__reg">SP-LDH</span>
+        <span class="plane-card__cfg">E7A</span>
+      </div>
+      <span class="plane-card__livery">LOT</span>
+    </div>
 
-      const liveryHtmlV1 = tags
-        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
-        .join("");
+    <div class="plane-card plane-card--tinted livery-pekao">
+      <div class="plane-card__left">
+        <span class="plane-card__type">B38M</span>
+        <span class="plane-card__reg">SP-LVG</span>
+        <span class="plane-card__cfg">MAX8</span>
+      </div>
+      <span class="plane-card__livery">PEKAO</span>
+    </div>
 
-      document.getElementById("v1-scope").innerHTML = `
-        <div class="plane-header-card">
-          <div class="lot-merged-badge" aria-label="${escapeHtml(sample.badge)} ${escapeHtml(sample.samolot)}">
-            <span class="lot-mb-type">${escapeHtml(sample.badge)}</span>
-            <span class="lot-mb-divider" aria-hidden="true"></span>
-            <span class="lot-mb-reg">${escapeHtml(sample.samolot)}</span>
-          </div>
-          <span class="lot-blue-badge">${escapeHtml(sample.badgeBlue)}</span>
-          <div class="lot-livery-wrap">
-            ${liveryHtmlV1}
-          </div>
-        </div>
-      `;
+    <div class="plane-card plane-card--tinted livery-mazury">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E195</span>
+        <span class="plane-card__reg">SP-LNM</span>
+        <span class="plane-card__cfg">E9A</span>
+      </div>
+      <span class="plane-card__livery">MAZURY</span>
+    </div>
 
-      const blueBadgesV2Html = (sample.blueBadgesV2 || [])
-        .map((b) => `<span class="lot-blue-badge">${escapeHtml(b)}</span>`)
-        .join("");
+    <div class="plane-card plane-card--tinted livery-moravia">
+      <div class="plane-card__left">
+        <span class="plane-card__type">E195</span>
+        <span class="plane-card__reg">SP-LNG</span>
+        <span class="plane-card__cfg">E9A</span>
+      </div>
+      <span class="plane-card__livery">N. MORAVIA</span>
+    </div>
+  </div>
 
-      document.getElementById("v2-base-scope").innerHTML = `
-        <section class="plane-header-card-v2" data-variant="plane-header-card-v2">
-          <div class="plane-title-group">
-            <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
-            ${blueBadgesV2Html}
-          </div>
-          <div class="livery-list">
-            ${liveryHtmlV1}
-          </div>
-        </section>
-      `;
-
-      const liveryBadgesWorkHtml = tags
-        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
-        .join("");
-
-      document.getElementById("v2-work-scope").innerHTML = `
-        <section class="plane-header-card-v2-work" data-variant="plane-header-card-v2-work">
-          <div class="v2-work-left">
-            <span class="lot-mb-type-wrap">
-              <span class="lot-mb-type">${escapeHtml(sample.badge)}</span>
-              <svg class="lot-mb-curve-svg" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 0 L14 0 Q2 50 14 100 L0 100 Z" fill="#1b285c" />
-                <path d="M14 0 Q2 50 14 100" fill="none" stroke="#dc2626" stroke-width="2" vector-effect="non-scaling-stroke" />
-              </svg>
-            </span>
-            <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
-            ${blueBadgesV2Html}
-          </div>
-          <div class="livery-list" data-livery="${escapeHtml(primaryLivery)}">
-            <svg class="lot-livery-curve-svg" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="${LIVERY_GRAD_ID}" x1="0%" y1="0%" x2="100%" y2="100%">
-                  ${stopsHtml}
-                </linearGradient>
-              </defs>
-              <path d="M14 0 L0 0 Q12 50 0 100 L14 100 Z" fill="url(#${LIVERY_GRAD_ID})" />
-              <path d="M0 0 Q12 50 0 100" fill="none" stroke="#dc2626" stroke-width="2" vector-effect="non-scaling-stroke" />
-            </svg>
-            <span class="lot-livery-inner">
-              ${liveryBadgesWorkHtml}
-            </span>
-          </div>
-        </section>
-      `;
-
-      document.querySelectorAll(".sample-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.reg === sample.samolot);
-      });
-    }
-
-    const toolbar = document.getElementById("sampleToolbar");
-    SAMPLES.forEach((sample) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "sample-btn";
-      btn.dataset.reg = sample.samolot;
-      btn.textContent = sample.samolot;
-      btn.onclick = () => renderComparison(sample);
-      toolbar.appendChild(btn);
-    });
-
-    renderComparison(SAMPLES[0]);
-  </script>
 </body>
 </html>
