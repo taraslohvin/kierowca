@@ -765,6 +765,83 @@
       color: #1e293b;
     }
 
+    .lot-merged-badge {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1.5px solid var(--lot-color);
+      background: var(--lot-color);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    .lot-merged-badge .lot-mb-type {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: var(--lot-color);
+      text-transform: uppercase;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .lot-merged-badge .lot-mb-divider {
+      width: 3px;
+      background: #dc2626;
+      flex-shrink: 0;
+    }
+
+    .lot-merged-badge .lot-mb-reg {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: #ffffff;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .lot-blue-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: var(--lot-color);
+      color: #ffffff;
+      border: 1px solid var(--lot-color);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lot-header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .lot-model-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     footer {
       text-align: center;
       padding: 12px 16px 20px;
@@ -1961,14 +2038,25 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const tyPoj = plane.tyl_poj_limit || "-";
     const tyPiec = plane.tyl_piec_limit || "-";
 
+    const badgeBlueVal = String(plane.badge_blue || "").trim();
+    const badgeBlueHTML = (badgeBlueVal && badgeBlueVal !== "-")
+      ? `<span class="lot-blue-badge">${badgeBlueVal}</span>`
+      : "";
+
     return `
-      <div class="plane-header-card">
-        <div class="plane-identity">
-          <span class="badge ${badge.cssClass}">${badge.label}</span>
-          <h1 class="plane-title">${plane.samolot}</h1>
-          <span style="font-size:14px;color:#475569;font-weight:700;white-space:nowrap;">${modelName}</span>
+      <div class="plane-header-card" style="gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
+          <div class="lot-merged-badge" aria-label="${badge.label} ${plane.samolot}">
+            <span class="lot-mb-type">${badge.label}</span>
+            <span class="lot-mb-divider" aria-hidden="true"></span>
+            <span class="lot-mb-reg">${plane.samolot}</span>
+          </div>
+          ${badgeBlueHTML}
         </div>
-        <span class="badge badge-var">${liveryName}</span>
+        <div class="lot-header-meta">
+          <span class="badge badge-var">${liveryName}</span>
+          <span class="lot-model-sub">${modelName}</span>
+        </div>
       </div>
 
       <div class="section-card">
