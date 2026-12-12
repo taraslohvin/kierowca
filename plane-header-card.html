@@ -193,79 +193,6 @@
       gap: 6px;
     }
 
-    #v1-scope .lot-livery-badge {
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      white-space: nowrap;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="LOT" i] {
-      background: #252668;
-      color: #ffffff;
-      border-color: #252668;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="PEKAO" i] {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #dc2626;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="ITAKA" i] {
-      background: #d8232a;
-      color: #ffffff;
-      border-color: #d8232a;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="KROSNO" i] {
-      background: #836d4e;
-      color: #0f172a;
-      border-color: #836d4e;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #dc2626;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="RETRO LOT" i],
-    #v1-scope .lot-livery-badge[data-livery="RETRO" i] {
-      background: #94a3b8;
-      color: #0284c7;
-      border-color: #64748b;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
-      background: #212529;
-      color: #ffffff;
-      border-color: #212529;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="MAZURY" i] {
-      background: #15803d;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="LUBUSKIE" i] {
-      background: #166534;
-      color: #ffffff;
-      border-color: #166534;
-    }
-
-    #v1-scope .lot-livery-badge[data-livery="FRANEK" i] {
-      background: #ffffff;
-      color: #252668;
-      border-color: #252668;
-    }
-
     /* =====================================================================
        ВАРИАНТ 2 БАЗОВЫЙ: эталон из lot-aircraft-card.html (не меняем)
        ===================================================================== */
@@ -337,6 +264,124 @@
     }
 
     /* =====================================================================
+       ОБЩИЕ СТИЛИ .lot-livery-badge ДЛЯ #v1-scope И #v2-work-scope
+       ===================================================================== */
+    .lot-livery-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      white-space: nowrap;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .lot-livery-badge[data-livery="LOT" i] {
+      background: var(--lot-color);
+      color: #ffffff;
+      border: 1px solid var(--lot-color);
+      border-right: 2px solid #dc2626;
+    }
+
+    .lot-livery-badge[data-livery="PEKAO" i] {
+      background: #d71920;
+      color: #ffffff;
+      border-color: #d71920;
+    }
+
+    .lot-livery-badge[data-livery="ITAKA" i] {
+      background: #e04c47;
+      color: #ffffff;
+      border-color: #e04c47;
+    }
+
+    .lot-livery-badge[data-livery="KROSNO" i] {
+      background: #836d4e;
+      color: #000000;
+      border: 1px solid #836d4e;
+      border-right: 2px solid #000000;
+    }
+
+    .lot-livery-badge[data-livery="NIEPODLEGLA" i],
+    .lot-livery-badge[data-livery="NIEPODLEGLY" i] {
+      background: #d5233f;
+      color: #ffffff;
+      border-color: #d5233f;
+    }
+
+    .lot-livery-badge[data-livery="RETRO" i],
+    .lot-livery-badge[data-livery="RETRO LOT" i] {
+      background: #94a3b8;
+      color: #0284c7;
+      border-color: #64748b;
+    }
+
+    .lot-livery-badge[data-livery="STAR ALLIANCE" i] {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .lot-livery-badge[data-livery="MAZURY" i] {
+      background: #ffffff;
+      color: rgb(115, 120, 125);
+      border: 1px solid #cbd5e1;
+      border-right: 2px solid transparent;
+      background-image:
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(180deg, rgb(250, 220, 0) 0%, rgb(83, 175, 50) 50%, rgb(40, 179, 232) 100%);
+      background-origin: padding-box, border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    .lot-livery-badge[data-livery="LUBUSKIE" i] {
+      background: #ffffff;
+      color: #0066cc;
+      border: 1px solid #cbd5e1;
+      border-right: 2px solid transparent;
+      background-image:
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(180deg, #99cc33 0%, #99ccff 50%, #ffee00 100%);
+      background-origin: padding-box, border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    .lot-livery-badge[data-livery="FRANEK" i] {
+      background: #ffffff;
+      color: var(--lot-color);
+      border: 1px solid #cbd5e1;
+      border-right: 2px solid #dc2626;
+    }
+
+    .lot-livery-badge[data-livery="N. MORAVIA" i] {
+      background: linear-gradient(90deg, #f0c821 0%, #f0c821 50%, #a2c037 50%, #a2c037 100%);
+      color: #244a8d;
+      border: 1px solid #b8b848;
+      border-right: 2px solid #cb4f2c;
+    }
+
+    .lot-livery-badge[data-livery="N. MORAVIA" i][data-reg="SP-LNG" i] {
+      background: #f0c821;
+      color: #244a8d;
+      border-color: #d4ae14;
+      border-right: 2px solid #cb4f2c;
+    }
+
+    .lot-livery-badge[data-livery="N. MORAVIA" i][data-reg="SP-LNI" i] {
+      background: #a2c037;
+      color: #244a8d;
+      border-color: #89a528;
+      border-right: 2px solid #cb4f2c;
+    }
+
+    /* =====================================================================
        ВАРИАНТ 2 РАБОЧИЙ: plane-header-card-v2-work
        ===================================================================== */
     #v2-work-scope {
@@ -368,7 +413,6 @@
       gap: 12px;
     }
 
-    /* Левый блок: скругление внутрь справа + красная полоса 2px */
     #v2-work-scope .lot-mb-type-wrap {
       position: relative;
       display: inline-flex;
@@ -425,10 +469,11 @@
       gap: 4px;
     }
 
-    /* Правый блок ливрей на всю высоту строки + зеркальное скругление слева + красная полоса 2px */
     #v2-work-scope .livery-list {
       --livery-bg: #f1f5f9;
       --livery-fg: #1e293b;
+      --livery-border-right: #dc2626;
+      --livery-right-grad: none;
       margin-left: auto;
       display: inline-flex;
       align-items: stretch;
@@ -437,54 +482,85 @@
     }
 
     #v2-work-scope .livery-list[data-livery="LOT" i] {
-      --livery-bg: #252668;
+      --livery-bg: #1b285c;
       --livery-fg: #ffffff;
+      --livery-border-right: #dc2626;
     }
 
     #v2-work-scope .livery-list[data-livery="PEKAO" i] {
-      --livery-bg: #dc2626;
+      --livery-bg: #d71920;
       --livery-fg: #ffffff;
+      --livery-border-right: #d71920;
     }
 
     #v2-work-scope .livery-list[data-livery="ITAKA" i] {
-      --livery-bg: #d8232a;
+      --livery-bg: #e04c47;
       --livery-fg: #ffffff;
+      --livery-border-right: #e04c47;
     }
 
     #v2-work-scope .livery-list[data-livery="KROSNO" i] {
       --livery-bg: #836d4e;
-      --livery-fg: #0f172a;
+      --livery-fg: #000000;
+      --livery-border-right: #000000;
     }
 
+    #v2-work-scope .livery-list[data-livery="NIEPODLEGLA" i],
     #v2-work-scope .livery-list[data-livery="NIEPODLEGLY" i] {
-      --livery-bg: #dc2626;
+      --livery-bg: #d5233f;
       --livery-fg: #ffffff;
+      --livery-border-right: #d5233f;
     }
 
-    #v2-work-scope .livery-list[data-livery="RETRO LOT" i],
-    #v2-work-scope .livery-list[data-livery="RETRO" i] {
+    #v2-work-scope .livery-list[data-livery="RETRO" i],
+    #v2-work-scope .livery-list[data-livery="RETRO LOT" i] {
       --livery-bg: #94a3b8;
       --livery-fg: #0284c7;
+      --livery-border-right: #64748b;
     }
 
     #v2-work-scope .livery-list[data-livery="STAR ALLIANCE" i] {
-      --livery-bg: #212529;
+      --livery-bg: #000000;
       --livery-fg: #ffffff;
+      --livery-border-right: #000000;
     }
 
     #v2-work-scope .livery-list[data-livery="MAZURY" i] {
-      --livery-bg: #15803d;
-      --livery-fg: #ffffff;
+      --livery-bg: #ffffff;
+      --livery-fg: rgb(115, 120, 125);
+      --livery-border-right: transparent;
+      --livery-right-grad: linear-gradient(180deg, rgb(250, 220, 0) 0%, rgb(83, 175, 50) 50%, rgb(40, 179, 232) 100%);
     }
 
     #v2-work-scope .livery-list[data-livery="LUBUSKIE" i] {
-      --livery-bg: #166534;
-      --livery-fg: #ffffff;
+      --livery-bg: #ffffff;
+      --livery-fg: #0066cc;
+      --livery-border-right: transparent;
+      --livery-right-grad: linear-gradient(180deg, #99cc33 0%, #99ccff 50%, #ffee00 100%);
     }
 
     #v2-work-scope .livery-list[data-livery="FRANEK" i] {
       --livery-bg: #ffffff;
-      --livery-fg: #252668;
+      --livery-fg: #1b285c;
+      --livery-border-right: #dc2626;
+    }
+
+    #v2-work-scope .livery-list[data-livery="N. MORAVIA" i] {
+      --livery-bg: linear-gradient(90deg, #f0c821 0%, #f0c821 50%, #a2c037 50%, #a2c037 100%);
+      --livery-fg: #244a8d;
+      --livery-border-right: #cb4f2c;
+    }
+
+    #v2-work-scope .livery-list[data-livery="N. MORAVIA" i][data-reg="SP-LNG" i] {
+      --livery-bg: #f0c821;
+      --livery-fg: #244a8d;
+      --livery-border-right: #cb4f2c;
+    }
+
+    #v2-work-scope .livery-list[data-livery="N. MORAVIA" i][data-reg="SP-LNI" i] {
+      --livery-bg: #a2c037;
+      --livery-fg: #244a8d;
+      --livery-border-right: #cb4f2c;
     }
 
     #v2-work-scope .lot-livery-curve-svg {
@@ -497,11 +573,8 @@
       z-index: 2;
     }
 
-    #v2-work-scope .lot-livery-curve-fill {
-      fill: var(--livery-bg);
-    }
-
     #v2-work-scope .lot-livery-inner {
+      position: relative;
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
@@ -510,22 +583,31 @@
       padding: 0 20px 0 10px;
       background: var(--livery-bg);
       color: var(--livery-fg);
+      border-right: 2px solid var(--livery-border-right);
       z-index: 1;
     }
 
-    #v2-work-scope .lot-livery-badge {
-      display: inline-flex;
-      align-items: center;
+    #v2-work-scope .lot-livery-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -2px;
+      bottom: 0;
+      width: 2px;
+      background: var(--livery-right-grad);
+      pointer-events: none;
+    }
+
+    #v2-work-scope .livery-list .lot-livery-badge {
       font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      white-space: nowrap;
       color: var(--livery-fg);
       background: transparent;
+      background-image: none;
       border: none;
       padding: 0;
+      border-radius: 0;
     }
   </style>
 </head>
@@ -553,16 +635,44 @@
 
   <script>
     const SAMPLES = [
+      { samolot: "SP-LDH", badge: "E170", badgeBlue: "E7A", livery: "LOT", blueBadgesV2: ["E7A", "Embraer 170"] },
       { samolot: "SP-LVG", badge: "B38M", badgeBlue: "MAX8", livery: "PEKAO", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
       { samolot: "SP-LVL", badge: "B38M", badgeBlue: "MAX8", livery: "ITAKA", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
       { samolot: "SP-LVK", badge: "B38M", badgeBlue: "MAX8", livery: "KROSNO", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
-      { samolot: "SP-LVD", badge: "B38M", badgeBlue: "MAX8", livery: "NIEPODLEGLY", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
-      { samolot: "SP-LIM", badge: "E175", badgeBlue: "E75", livery: "Retro LOT", blueBadgesV2: ["E75", "Embraer 175"] },
-      { samolot: "SP-LVF", badge: "B38M", badgeBlue: "MAX8", livery: "STAR Alliance", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
-      { samolot: "SP-LNM", badge: "E195", badgeBlue: "E9A", livery: "Mazury", blueBadgesV2: ["E9A", "Embraer 195 LR"] },
-      { samolot: "SP-LIC", badge: "E175", badgeBlue: "E76", livery: "Lubuskie", blueBadgesV2: ["E76", "Embraer 175"] },
-      { samolot: "SP-LRF", badge: "B788", badgeBlue: "B788", livery: "Franek", blueBadgesV2: ["B788", "Boeing 787-8"] }
+      { samolot: "SP-LVD", badge: "B38M", badgeBlue: "MAX8", livery: "NIEPODLEGLA", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LIM", badge: "E175", badgeBlue: "E75", livery: "RETRO", blueBadgesV2: ["E75", "Embraer 175"] },
+      { samolot: "SP-LVF", badge: "B38M", badgeBlue: "MAX8", livery: "STAR ALLIANCE", blueBadgesV2: ["MAX8", "Boeing 737 MAX 8"] },
+      { samolot: "SP-LNM", badge: "E195", badgeBlue: "E9A", livery: "MAZURY", blueBadgesV2: ["E9A", "Embraer 195 LR"] },
+      { samolot: "SP-LIC", badge: "E175", badgeBlue: "E76", livery: "LUBUSKIE", blueBadgesV2: ["E76", "Embraer 175"] },
+      { samolot: "SP-LRF", badge: "B788", badgeBlue: "B788", livery: "FRANEK", blueBadgesV2: ["B788", "Boeing 787-8"] },
+      { samolot: "SP-LNG", badge: "E195", badgeBlue: "E9A", livery: "N. MORAVIA", blueBadgesV2: ["E9A", "Embraer 195 LR"] },
+      { samolot: "SP-LNI", badge: "E195", badgeBlue: "E9A", livery: "N. MORAVIA", blueBadgesV2: ["E9A", "Embraer 195 LR"] }
     ];
+
+    const LIVERY_SOLID_MAP = {
+      "LOT": "#1b285c",
+      "PEKAO": "#d71920",
+      "ITAKA": "#e04c47",
+      "KROSNO": "#836d4e",
+      "NIEPODLEGLA": "#d5233f",
+      "NIEPODLEGLY": "#d5233f",
+      "RETRO": "#94a3b8",
+      "RETRO LOT": "#94a3b8",
+      "STAR ALLIANCE": "#000000",
+      "MAZURY": "#ffffff",
+      "LUBUSKIE": "#ffffff",
+      "FRANEK": "#ffffff"
+    };
+
+    function getLiveryFillColor(tag, reg) {
+      const key = String(tag || "").trim().toUpperCase();
+      if (key === "N. MORAVIA") {
+        if (String(reg || "").toUpperCase() === "SP-LNG") return "#f0c821";
+        if (String(reg || "").toUpperCase() === "SP-LNI") return "#a2c037";
+        return "#f0c821";
+      }
+      return LIVERY_SOLID_MAP[key] || "#f1f5f9";
+    }
 
     function parseLiveryTags(liveryRaw) {
       const val = String(liveryRaw || "").trim();
@@ -581,9 +691,10 @@
     function renderComparison(sample) {
       const tags = parseLiveryTags(sample.livery);
       const primaryLivery = tags[0] || "LOT";
+      const curveFill = getLiveryFillColor(primaryLivery, sample.samolot);
 
       const liveryHtmlV1 = tags
-        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
+        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}" data-reg="${escapeHtml(sample.samolot)}">${escapeHtml(tag)}</span>`)
         .join("");
 
       document.getElementById("v1-scope").innerHTML = `
@@ -617,7 +728,7 @@
       `;
 
       const liveryBadgesWorkHtml = tags
-        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
+        .map((tag) => `<span class="lot-livery-badge" data-livery="${escapeHtml(tag)}" data-reg="${escapeHtml(sample.samolot)}">${escapeHtml(tag)}</span>`)
         .join("");
 
       document.getElementById("v2-work-scope").innerHTML = `
@@ -633,9 +744,9 @@
             <h2 class="plane-reg">${escapeHtml(sample.samolot)}</h2>
             ${blueBadgesV2Html}
           </div>
-          <div class="livery-list" data-livery="${escapeHtml(primaryLivery)}">
+          <div class="livery-list" data-livery="${escapeHtml(primaryLivery)}" data-reg="${escapeHtml(sample.samolot)}">
             <svg class="lot-livery-curve-svg" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M14 0 L0 0 Q12 50 0 100 L14 100 Z" class="lot-livery-curve-fill" />
+              <path d="M14 0 L0 0 Q12 50 0 100 L14 100 Z" fill="${escapeHtml(curveFill)}" />
               <path d="M0 0 Q12 50 0 100" fill="none" stroke="#dc2626" stroke-width="2" vector-effect="non-scaling-stroke" />
             </svg>
             <span class="lot-livery-inner">
