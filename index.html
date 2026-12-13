@@ -735,7 +735,7 @@
       font-size: clamp(13px, 3.8vw, 16px);
       font-weight: 900;
       letter-spacing: 0.4px;
-      line-height: 1.2;
+      line-height: 1.25;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -744,8 +744,10 @@
 
     .section-banner > span:first-child,
     .section-banner > div:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       min-width: 0;
-      white-space: nowrap;
     }
 
     .section-banner.przod {
@@ -1038,9 +1040,34 @@
       font-size: clamp(11.5px, 3.2vw, 13px);
       color: var(--lot-color);
       font-weight: 800;
+      line-height: 1.25;
       text-align: right;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+	
+	@media (max-width: 440px) {
+      .section-banner {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 4px;
+      }
+
+      .section-banner > span:first-child,
+      .section-banner > div:first-child {
+        justify-content: center;
+        max-width: 100%;
+      }
+
+      .lot-model-sub {
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        flex-shrink: 1;
+      }
     }
 
     footer {
