@@ -350,7 +350,7 @@
     }
 
     .kierunki-divider {
-      border-top: 1px dashed #e2e8f0;
+      border-top: 2px dashed #e2e8f0;
       margin: 24px 0 18px;
     }
 
@@ -2182,6 +2182,19 @@ if (!activeOperatorFilter) {
     const enterInactiveClass = activeOperatorFilter === "ENTER" ? "" : " is-inactive";
     const lotInactiveClass = activeOperatorFilter === "LOT" ? "" : " is-inactive";
 
+	const bottomButtons = activeOperatorFilter === "LOT"
+      ? `
+        <div class="actions-stack" style="margin-top:18px;margin-bottom:0;">
+          <button type="button" class="home-btn" onclick="openKierunkiMode()">🧭 Zobacz listę kierunków</button>
+          <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+        </div>
+      `
+      : `
+        <div class="actions-stack" style="margin-top:18px;margin-bottom:0;">
+          <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+        </div>
+      `;
+
     main.innerHTML = `
       <div class="empty-state" style="padding-top:16px;">
         <h2>${activeLabel}</h2>
@@ -2191,6 +2204,7 @@ if (!activeOperatorFilter) {
           <button type="button" class="airline-pick-btn lot${lotInactiveClass}" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
         </div>
         <div id="planesContainer"></div>
+        ${bottomButtons}
       </div>
     `;
 
