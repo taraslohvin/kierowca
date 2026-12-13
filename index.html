@@ -522,6 +522,7 @@
     }
 
     .plane-card__livery {
+      --livery-border: #cbd5e1;
       margin-left: 8px;
       padding: 4px 10px;
       font-size: 10.5px;
@@ -581,7 +582,8 @@
     .livery-lot {
       --livery-bg: #f8fafc;
       --livery-color: #141e55;
-      --livery-border: #cbd5e1;
+      --livery-border: #141e55;
+      border-radius: 999px;
     }
 
     .livery-pekao {
@@ -652,7 +654,7 @@
     .enter-card-v2 {
       --enter-stripe-blue: #00a4d9;
       --enter-stripe-silver: #abb8c3;
-      --enter-card-radius: 14px;
+      --enter-card-radius: 999px;
 
       position: relative;
       display: flex;
@@ -663,6 +665,7 @@
       min-height: 56px;
       background: linear-gradient(90deg, #ffffff 42%, rgba(0, 164, 217, 0.08) 78%, rgba(171, 184, 195, 0.15) 100%);
       border: 1px solid #cbd5e1;
+      border-left: 11px solid var(--enter-stripe-blue);
       border-radius: var(--enter-card-radius);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       overflow: hidden;
@@ -729,7 +732,7 @@
       text-transform: uppercase;
       background: #f1f5f9;
       color: #1e293b;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #00a4d9;
       white-space: nowrap;
       margin-left: auto;
     }
@@ -821,11 +824,15 @@
 
     .unit-block {
       padding: 14px 16px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px dashed #e2e8f0;
     }
 
     .unit-block:last-child {
       border-bottom: none;
+    }
+
+    .unit-block:has(+ .extra-tyl-box) {
+      border-bottom: 1px dashed #e2e8f0;
     }
 
     .unit-header {
@@ -854,7 +861,7 @@
       padding: 10px 12px;
       border-radius: 10px;
       background: #fffbeb;
-      border: 1px solid #fcd34d;
+      border: 1px dashed #e2e8f0;
       color: #78350f;
       font-size: 13px;
       font-weight: 700;
@@ -915,7 +922,7 @@
 
     .extra-tyl-box {
       padding: 14px 16px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px dotted #e2e8f0;
       background: #fffbeb;
     }
 
@@ -1002,7 +1009,7 @@
 
     .uwagi-box {
       padding: 14px 16px;
-      border-top: 1px solid #e2e8f0;
+      border-top: none;
       background: #f8fafc;
     }
 
