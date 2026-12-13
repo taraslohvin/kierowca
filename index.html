@@ -153,6 +153,14 @@
       border-right: 1px solid #e2e8f0;
       user-select: none;
     }
+	
+	.search-box.no-prefix .prefix {
+      display: none;
+    }
+
+    .search-box.no-prefix #planeInput {
+      padding-left: 16px;
+    }
 
     #planeInput {
       flex: 1;
@@ -174,7 +182,7 @@
     }
 
     .search-subhint {
-      margin-top: 6px;
+      margin-top: 10px;
       font-size: 12px;
       font-weight: 600;
       color: #94a3b8;
@@ -342,7 +350,7 @@
     }
 
     .kierunki-divider {
-      border-top: 1px dashed #cbd5e1;
+      border-top: 1px dashed #e2e8f0;
       margin: 24px 0 18px;
     }
 
@@ -374,8 +382,8 @@
       font-size: 13px;
       font-weight: 900;
       color: var(--text-muted);
-      text-align: left;
-      margin: 10px 0 6px;
+      text-align: right;
+      margin: 10px 0 10px;
       letter-spacing: 0.5px;
     }
 
@@ -1479,9 +1487,15 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
     hintEl.classList.toggle("visible", Boolean(visible && text));
   }
 
-  function updateSearchPlaceholder() {
+	function updateSearchPlaceholder() {
     const inputEl = document.getElementById("planeInput");
+    const searchBox = document.querySelector(".search-box");
     if (!inputEl) return;
+
+    if (searchBox) {
+      searchBox.classList.toggle("no-prefix", Boolean(activeKierunekMode));
+    }
+
     if (activeKierunekMode) {
       inputEl.placeholder = "KIERUNEK (NP. BER)";
       setSearchHint("", false);
@@ -1798,8 +1812,11 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
     }
   }
 
-  function normalizeQuery(raw) {
+function normalizeQuery(raw) {
     let q = String(raw || "").toUpperCase().replace(/[^A-Z0-9+\-\s]/g, "");
+    if (activeKierunekMode) {
+      return q;
+    }
     if (q.startsWith("SP") && q.length > 3 && !q.startsWith("SP-")) {
       q = q.slice(2);
     }
@@ -2106,7 +2123,7 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
     const eCount = planesDB.filter((p) => p._operator === "ENTER").length;
     const lCount = planesDB.filter((p) => p._operator === "LOT").length;
 
-    if (!activeOperatorFilter) {
+if (!activeOperatorFilter) {
       main.innerHTML = `
         <div class="empty-state">
           <h2>Wybierz linię lotniczą</h2>
@@ -2118,6 +2135,7 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
 
           <div class="kierunki-divider"></div>
           <h3 class="kierunki-home-title">Sprawdź zawartość magazynów</h3>
+          <p>Upewnij się, że pobierasz wszystkie wózki z rampy.</p>
           <button type="button" class="kierunki-open-btn" onclick="openKierunkiMode()">Kierunki / Magazyny (${kierunkiDB.length})</button>
         </div>
       `;
@@ -2243,7 +2261,7 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
     return `
       <div class="section-card" data-kierunek-card="1">
         <div class="section-banner przod">
-          <span>🧭 KIERUNEK: ${escapeHTML(k.kierunek)}</span>
+          <span>✈️ KIERUNEK: ${escapeHTML(k.kierunek)}</span>
           <span class="lot-model-sub">Grupa ${escapeHTML(k.grupa || "-")}${pod}</span>
         </div>
         <div class="unit-block">
