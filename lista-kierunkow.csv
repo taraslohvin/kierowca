@@ -1,0 +1,109 @@
+Grupa,Podgrupa,Kierunek / Trasa,Obrusy,Sky Bar,Duty free
+A,,Kraj,Nie,Nie,Nie
+B,,BER,Nie,Nie,Nie
+B,,BLL,Nie,Nie,Nie
+B,,BUD,Nie,Nie,Nie
+B,,CPH,Nie,Nie,Nie
+B,,KSC,Nie,Nie,Nie
+B,,OMR,Nie,Nie,Nie
+B,,OSR,Nie,Nie,Nie
+B,,PRG,Nie,Nie,Nie
+B,,RIX,Nie,Nie,Nie
+B,,TLL,Nie,Nie,Nie
+B,,VIE,Nie,Nie,Nie
+B,,VNO,Nie,Nie,Nie
+C,C1,CLJ,Tak,Nie,Nie
+C,C1,DUS,Tak,Nie,Nie
+C,C1,FRA,Tak,Nie,Nie
+C,C1,GOT,Tak,Nie,Nie
+C,C1,HAM,Tak,Nie,Nie
+C,C1,LJU,Tak,Nie,Nie
+C,C1,LUX,Tak,Nie,Nie
+C,C1,MUC,Tak,Nie,Nie
+C,C1,OTP,Tak,Nie,Nie
+C,C1,SOF,Tak,Nie,Nie
+C,C1,STR,Tak,Nie,Nie
+C,C1,ZAG,Tak,Nie,Nie
+C,C2,AMS,Tak,Tak,Tak
+C,C2,ARN,Tak,Tak,Tak
+C,C2,ATH,Tak,Tak,Tak
+C,C2,BEG,Tak,Tak,Tak
+C,C2,BLQ,Tak,Tak,Tak
+C,C2,DBV,Tak,Tak,Tak
+C,C2,FCO,Tak,Tak,Tak
+C,C2,GDN - BGO,Tak,Tak,Tak
+C,C2,GDN - OSL,Tak,Tak,Tak
+C,C2,GVA,Tak,Tak,Tak
+C,C2,HER,Tak,Tak,Tak
+C,C2,INN,Tak,Tak,Tak
+C,C2,KRK - FCO,Tak,Tak,Tak
+C,C2,MXP,Tak,Tak,Tak
+C,C2,OSL,Tak,Tak,Tak
+C,C2,RDO - FCO,Tak,Tak,Tak
+C,C2,RDO - PVK,Tak,Tak,Tak
+C,C2,RMO,Tak,Tak,Tak
+C,C2,RVN,Tak,Tak,Tak
+C,C2,SJJ,Tak,Tak,Nie
+C,C2,SKG,Tak,Tak,Tak
+C,C2,SKP,Tak,Tak,Nie
+C,C2,SPU,Tak,Tak,Tak
+C,C2,SVG,Tak,Tak,Tak
+C,C2,TGD,Tak,Tak,Nie
+C,C2,TIA,Tak,Tak,Tak
+C,C2,VCE,Tak,Tak,Tak
+C,C2,ZRH,Tak,Tak,Tak
+D,,AGP,Tak,Tak,Tak
+D,,BCN,Tak,Tak,Tak
+D,,BRU,Tak,Tak,Tak
+D,,CDG,Tak,Tak,Tak
+D,,EVN,Tak,Tak,Tak
+D,,GDN - BRU,Tak,Tak,Tak
+D,,GDN - IST,Tak,Tak,Tak
+D,,IST,Tak,Tak,Tak
+D,,KEF,Tak,Tak,Tak
+D,,KRK - BCN,Tak,Tak,Tak
+D,,KRK - IST,Tak,Tak,Tak
+D,,KRK - MAD,Tak,Tak,Tak
+D,,KRK - ORY,Tak,Tak,Tak
+D,,KRK - TLV,Tak,Tak,Tak
+D,,LCA,Tak,Tak,Tak
+D,,LHR,Tak,Tak,Tak
+D,,LIS,Tak,Tak,Tak
+D,,LYS,Tak,Tak,Tak
+D,,MAD,Tak,Tak,Tak
+D,,MLA,Tak,Tak,Tak
+D,,NCE,Tak,Tak,Tak
+D,,OPO,Tak,Tak,Tak
+D,,PMI,Tak,Tak,Tak
+D,,RDO - BCN,Tak,Tak,Tak
+D,,SXB,Tak,Tak,Tak
+D,,TBS,Tak,Tak,Tak
+D,,TLV,Tak,Tak,Tak
+E,,BEY,Tak,Tak,Tak
+E,,CAI,Tak,Tak,Tak
+E,,GYD,Tak,Tak,Tak
+E,,RAK,Tak,Tak,Tak
+E,,TFS,Tak,Tak,Tak
+F,,ALA,Tak,Tak,Tak
+F,,DXB,Tak,Tak,Tak
+F,,NQZ,Tak,Tak,Tak
+F,,RUH,Tak,Tak,Tak
+F,,TAS,Tak,Tak,Tak
+G,,BKK,Tak,Tak,Tak
+G,,DEL,Tak,Tak,Tak
+G,,EWR,Tak,Tak,Tak
+G,,ICN,Tak,Tak,Tak
+G,,JFK,Tak,Tak,Tak
+G,,KRK - EWR,Tak,Tak,Tak
+G,,KRK - ORD,Tak,Tak,Tak
+G,,LAX,Tak,Tak,Tak
+G,,MIA,Tak,Tak,Tak
+G,,NRT,Tak,Tak,Tak
+G,,ORD,Tak,Tak,Tak
+G,,PEK,Tak,Tak,Tak
+G,,RZE - EWR,Tak,Tak,Tak
+G,,SFO,Tak,Tak,Tak
+G,,WRO - ICN,Tak,Tak,Tak
+G,,YYZ,Tak,Tak,Tak
+H,,Charter LH,Tak,Tak,Tak
+I,,Charter SH,Tak,Tak,Tak
