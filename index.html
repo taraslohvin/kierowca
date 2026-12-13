@@ -1817,6 +1817,24 @@ planesDB = getEmbeddedFallbackDB();
     ]);
     initUI();
   }
+  
+  function renderFooterLines(lines) {
+  const footerEl = document.getElementById("footerInfo");
+  if (!footerEl) return;
+
+  const safeEscape = typeof escapeHTML === "function"
+    ? escapeHTML
+    : (val) => String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+  footerEl.innerHTML = (Array.isArray(lines) ? lines : [])
+    .filter(Boolean)
+    .map((line) => `<div>${safeEscape(line)}</div>`)
+    .join("");
+	}
 
   function loadFromCache() {
     try {
