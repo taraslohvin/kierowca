@@ -44,7 +44,7 @@
       --radius: 16px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -173,6 +173,19 @@
       letter-spacing: 1px;
     }
 
+    .search-subhint {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      padding-left: 4px;
+      display: none;
+    }
+
+    .search-subhint.visible {
+      display: block;
+    }
+
     .clear-btn {
       background: transparent;
       border: none;
@@ -254,6 +267,13 @@
       border-color: rgba(199, 210, 254, 0.35);
     }
 
+    /* [LOT KIERUNKI] Чип направления */
+    .chip.chip-kierunek {
+      background: #53af32;
+      color: #ffffff;
+      border-color: rgba(220, 252, 231, 0.6);
+    }
+
     main {
       flex: 1;
       padding: 16px;
@@ -319,6 +339,49 @@
       color: #f8fafc;
       box-shadow: none;
       opacity: 0.72;
+    }
+
+    .kierunki-divider {
+      border-top: 1px dashed #cbd5e1;
+      margin: 24px 0 18px;
+    }
+
+    .kierunki-home-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .kierunki-open-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      background: #53af32;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      touch-action: manipulation;
+    }
+
+    .kierunki-open-btn:active {
+      transform: scale(0.98);
+    }
+
+    .kierunek-letter-heading {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-muted);
+      text-align: left;
+      margin: 10px 0 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .kierunek-group-divider {
+      border-bottom: 1px solid #e2e8f0;
+      margin: 12px 0;
     }
 
     /* [LOT] Группировка флота LOT на главной */
@@ -410,8 +473,8 @@
       background: #cbd5e1;
       margin: 12px 0;
     }
-	
-	.enter-group-divider {
+
+    .enter-group-divider {
       border-bottom: 1px solid #e2e8f0;
       margin: 12px 0;
     }
@@ -651,7 +714,6 @@
 
     /* =========================================================
        [ENTER] PLANE-HEADER-CARD-V2 PILL (ENTER)
-       Пилюля border-radius: 999px + фирменный левый бордер #00a4d9
        ========================================================= */
     .enter-card-v2 {
       --enter-stripe-blue: #00a4d9;
@@ -674,7 +736,6 @@
       user-select: none;
     }
 
-    /* [ENTER] Левая группа: регистрация + голубой пилл типа (B738 / MAX8) */
     .enter-card-v2__left {
       position: relative;
       z-index: 1;
@@ -707,7 +768,6 @@
       white-space: nowrap;
     }
 
-    /* [ENTER] Правый бейдж модели самолёта (BOEING 737-800 / BOEING 737-8) */
     .enter-card-v2__model-badge {
       position: relative;
       z-index: 1;
@@ -735,7 +795,7 @@
       border: 1px solid #e2e8f0;
     }
 
-	.section-banner {
+    .section-banner {
       padding: 12px 14px;
       font-size: clamp(13px, 3.8vw, 16px);
       font-weight: 900;
@@ -1041,7 +1101,7 @@
       color: #1e293b;
     }
 
-	.lot-model-sub {
+    .lot-model-sub {
       font-size: clamp(11.5px, 3.2vw, 13px);
       color: var(--lot-color);
       font-weight: 800;
@@ -1050,8 +1110,8 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-	
-	@media (max-width: 440px) {
+
+    @media (max-width: 440px) {
       .section-banner {
         flex-direction: column;
         align-items: center;
@@ -1097,7 +1157,7 @@
     <input
       id="planeInput"
       type="text"
-      maxlength="6"
+      maxlength="24"
       placeholder="ENT / LOT"
       autofocus
       autocomplete="off"
@@ -1108,6 +1168,7 @@
     <button id="clearBtn" class="clear-btn" type="button" aria-label="Wyczyść">×</button>
     <button id="searchBtn" class="search-btn" type="button">SZUKAJ</button>
   </div>
+  <div id="searchSubhint" class="search-subhint">+kierunek</div>
   <div id="quickChips" class="chips-wrap"></div>
 </header>
 
@@ -1127,8 +1188,10 @@
 <script>
   const ENTER_CSV_FILE = "enter-zaladunki.csv";
   const LOT_CSV_FILE = "lot-zaladunki.csv";
+  const KIERUNKI_CSV_FILE = "lista-kierunkow.csv";
   const STORAGE_KEY = "jak_laduje_combined_cache_v26";
   const STORAGE_TIME_KEY = "jak_laduje_combined_time_v26";
+  const KIERUNKI_CACHE_KEY = "jak_laduje_kierunki_cache_v26";
   const BASKET_ICE_LINE = "📋 Sprawdź obecność torby papierowej z pieczywem (jeśli dotyczy Twojego rejsu) i koszyków wiklinowych, wymień pojemniki z lodem.";
 
   const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,PRZÓD limit piecyków,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,TYŁ limit piecyków
@@ -1223,6 +1286,116 @@ SP-LRG,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA
 SP-LRH,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
 SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-LRF,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,`;
 
+  const EMBEDDED_KIERUNKI_CSV = `Grupa;Podgrupa;Kierunek / Trasa;Obrusy;Sky Bar;Duty free;Nowość (new);Uwagi
+A;;KRAJ;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;BER;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;BLL;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;BUD;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;CPH;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;KSC;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;OMR;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;OSR;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;PRG;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;RIX;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;TLL;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;VIE;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+B;;VNO;Nie;Nie;Nie;Nie;Bez obrusów i SKY BAR
+C;C1;CLJ;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;DUS;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;FRA;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;GOT;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;HAM;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;LJU;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;LUX;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;MUC;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;OTP;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;SOF;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;STR;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C1;ZAG;Tak;Nie;Nie;Nie;C1: bez SB, bez DF
+C;C2;AMS;Tak;Tak;Tak;Nie;
+C;C2;ARN;Tak;Tak;Tak;Nie;
+C;C2;ATH;Tak;Tak;Tak;Nie;
+C;C2;BEG;Tak;Tak;Tak;Nie;
+C;C2;BLQ;Tak;Tak;Tak;Nie;
+C;C2;DBV;Tak;Tak;Tak;Nie;
+C;C2;FCO;Tak;Tak;Tak;Nie;
+C;C2;GDN - BGO;Tak;Tak;Tak;Nie;
+C;C2;GDN - OSL;Tak;Tak;Tak;Nie;
+C;C2;GVA;Tak;Tak;Tak;Nie;
+C;C2;HER;Tak;Tak;Tak;Tak;Nowość (new)
+C;C2;INN;Tak;Tak;Tak;Nie;
+C;C2;KRK - FCO;Tak;Tak;Tak;Nie;
+C;C2;MXP;Tak;Tak;Tak;Nie;
+C;C2;OSL;Tak;Tak;Tak;Nie;
+C;C2;RDO - FCO;Tak;Tak;Tak;Nie;
+C;C2;RDO - PVK;Tak;Tak;Tak;Nie;
+C;C2;RMO;Tak;Tak;Tak;Nie;
+C;C2;RVN;Tak;Tak;Tak;Nie;
+C;C2;SJJ;Tak;Tak;Nie;Nie;Od 16.03 nie przygotowywać DF
+C;C2;SKG;Tak;Tak;Tak;Nie;
+C;C2;SKP;Tak;Tak;Nie;Nie;Od 16.03 nie przygotowywać DF
+C;C2;SPU;Tak;Tak;Tak;Nie;
+C;C2;SVG;Tak;Tak;Tak;Nie;
+C;C2;TGD;Tak;Tak;Nie;Nie;Od 16.03 nie przygotowywać DF
+C;C2;TIA;Tak;Tak;Tak;Nie;
+C;C2;VCE;Tak;Tak;Tak;Nie;
+C;C2;ZRH;Tak;Tak;Tak;Nie;
+D;;LCA;Tak;Tak;Tak;Nie;
+D;;LHR;Tak;Tak;Tak;Nie;
+D;;LIS;Tak;Tak;Tak;Nie;
+D;;LYS;Tak;Tak;Tak;Nie;
+D;;MAD;Tak;Tak;Tak;Nie;
+D;;MLA;Tak;Tak;Tak;Nie;
+D;;NCE;Tak;Tak;Tak;Nie;
+D;;AGP;Tak;Tak;Tak;Nie;
+D;;ALC;Tak;Tak;Tak;Nie;
+D;;BCN;Tak;Tak;Tak;Nie;
+D;;BIO;Tak;Tak;Tak;Nie;
+D;;BOJ;Tak;Tak;Tak;Nie;
+D;;BRU;Tak;Tak;Tak;Nie;
+D;;CFU;Tak;Tak;Tak;Nie;
+D;;CTA;Tak;Tak;Tak;Nie;
+D;;FAO;Tak;Tak;Tak;Nie;
+D;;FNC;Tak;Tak;Tak;Nie;
+D;;GDN - BCN;Tak;Tak;Tak;Nie;
+D;;GDN - BRU;Tak;Tak;Tak;Nie;
+D;;GDN - IST;Tak;Tak;Tak;Nie;
+D;;IST;Tak;Tak;Tak;Nie;
+D;;KEF;Tak;Tak;Tak;Nie;
+D;;KRK - BCN;Tak;Tak;Tak;Nie;
+D;;KRK - IST;Tak;Tak;Tak;Nie;
+D;;KRK - MAD;Tak;Tak;Tak;Nie;
+D;;OPO;Tak;Tak;Tak;Tak;Nowość (new)
+D;;PMI;Tak;Tak;Tak;Tak;Nowość (new)
+E;;BEY;Tak;Tak;Tak;Nie;
+E;;CAI;Tak;Tak;Tak;Nie;
+E;;GYD;Tak;Tak;Tak;Nie;
+E;;RAK;Tak;Tak;Tak;Nie;
+E;;TFS;Tak;Tak;Tak;Nie;
+F;;ALA;Tak;Tak;Tak;Tak;Nowość (new)
+F;;DXB;Tak;Tak;Tak;Nie;
+F;;NQZ;Tak;Tak;Tak;Nie;
+F;;RUH;Tak;Tak;Tak;Nie;
+F;;TAS;Tak;Tak;Tak;Nie;
+G;;BKK;Tak;Tak;Tak;Tak;Nowość (new)
+G;;DEL;Tak;Tak;Tak;Nie;
+G;;EWR;Tak;Tak;Tak;Nie;
+G;;ICN;Tak;Tak;Tak;Nie;
+G;;JFK;Tak;Tak;Tak;Nie;
+G;;KRK - EWR;Tak;Tak;Tak;Nie;
+G;;KRK - ORD;Tak;Tak;Tak;Nie;
+G;;LAX;Tak;Tak;Tak;Nie;
+G;;MIA;Tak;Tak;Tak;Nie;
+G;;NRT;Tak;Tak;Tak;Nie;
+G;;ORD;Tak;Tak;Tak;Nie;
+G;;PEK;Tak;Tak;Tak;Nie;
+G;;RZE - EWR;Tak;Tak;Tak;Nie;
+G;;SFO;Tak;Tak;Tak;Tak;Nowość (new)
+G;;WRO - ICN;Tak;Tak;Tak;Nie;
+G;;YYZ;Tak;Tak;Tak;Nie;
+H;;Charter LH;Tak;Tak;Tak;Nie;
+I;;Charter SH;Tak;Tak;Tak;Nie;`;
+
   const EMBEDDED_ENTER_DB = [
     {"samolot":"SP-ENG","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
     {"samolot":"SP-ENL","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"3FS/7HS","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
@@ -1263,6 +1436,35 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     {"samolot":"SP-EXM","badge":"MAX8","przod_1_1_ilosc":"-","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"-","przod_1_2_ilosc":"-","przod_1_2_limit":"1","przod_1_2_zawartosc":"-","przod_poj_ilosc":"-","przod_poj_limit":"2","przod_poj_zawartosc":"-","przod_piec_limit":"2","tyl_1_1_ilosc":"-","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"-","tyl_1_2_ilosc":"-","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"-","tyl_poj_ilosc":"-","tyl_poj_limit":"12","tyl_poj_zawartosc":"-","tyl_piec_limit":"4","_operator":"ENTER"}
   ];
 
+  let planesDB = [];
+  let kierunkiDB = [];
+  let selectedPlane = null;
+  let activeOperatorFilter = null;
+  let activeKierunekMode = false;
+  let selectedKierunek = null;
+  let attachedKierunek = null;
+  let lastBrandTouchTime = 0;
+
+  function normalizeKierunekRows(rows) {
+    return (rows || [])
+      .map((r) => {
+        const trasa = String(r["kierunek / trasa"] || r.kierunek || "").trim();
+        if (!trasa) return null;
+        return {
+          grupa: String(r.grupa || "").trim(),
+          podgrupa: String(r.podgrupa || "").trim(),
+          kierunek: trasa,
+          obrusy: String(r.obrusy || "").trim(),
+          skyBar: String(r["sky bar"] || r.skybar || "").trim(),
+          dutyFree: String(r["duty free"] || r.dutyfree || "").trim(),
+          nowosc: String(r["nowość (new)"] || r.nowosc || "").trim(),
+          uwagi: String(r.uwagi || "").trim()
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.kierunek.localeCompare(b.kierunek, "pl", { sensitivity: "base" }));
+  }
+
   function getEmbeddedFallbackDB() {
     return [
       ...normalizeDataset(EMBEDDED_ENTER_DB, "ENTER"),
@@ -1270,10 +1472,27 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     ];
   }
 
-  let planesDB = [];
-  let selectedPlane = null;
-  let activeOperatorFilter = null;
-  let lastBrandTouchTime = 0;
+  function setSearchHint(text = "", visible = false) {
+    const hintEl = document.getElementById("searchSubhint");
+    if (!hintEl) return;
+    hintEl.textContent = text;
+    hintEl.classList.toggle("visible", Boolean(visible && text));
+  }
+
+  function updateSearchPlaceholder() {
+    const inputEl = document.getElementById("planeInput");
+    if (!inputEl) return;
+    if (activeKierunekMode) {
+      inputEl.placeholder = "KIERUNEK (NP. BER)";
+      setSearchHint("", false);
+    } else if (selectedPlane && selectedPlane._operator === "LOT") {
+      inputEl.placeholder = "+kierunek";
+      setSearchHint("+kierunek (np. +BER)", true);
+    } else {
+      inputEl.placeholder = "ENT / LOT";
+      setSearchHint("", false);
+    }
+  }
 
   function setDbStatus(isOk) {
     const statusEl = document.getElementById("syncStatus");
@@ -1454,6 +1673,25 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     return parsed;
   }
 
+  async function loadKierunkiDataset() {
+    try {
+      const parsed = await tryFetchCSV(KIERUNKI_CSV_FILE);
+      kierunkiDB = normalizeKierunekRows(parsed);
+      try { localStorage.setItem(KIERUNKI_CACHE_KEY, JSON.stringify(kierunkiDB)); } catch (_) {}
+      return;
+    } catch (_) {}
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(KIERUNKI_CACHE_KEY) || "null");
+      if (Array.isArray(cached) && cached.length > 0) {
+        kierunkiDB = normalizeKierunekRows(cached);
+        return;
+      }
+    } catch (_) {}
+
+    kierunkiDB = normalizeKierunekRows(parseCSV(EMBEDDED_KIERUNKI_CSV));
+  }
+
   async function loadDatabase() {
     const footerEl = document.getElementById("footerInfo");
 
@@ -1500,6 +1738,8 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       }
 
       planesDB = [...enterData, ...lotData];
+      await loadKierunkiDataset();
+
       const nowStr = new Date().toLocaleString("pl-PL", {
         day: "2-digit",
         month: "2-digit",
@@ -1525,6 +1765,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const cachedPlanes = loadFromCache();
     if (cachedPlanes && cachedPlanes.length > 0) {
       planesDB = cachedPlanes;
+      await loadKierunkiDataset();
       setDbStatus(false);
       let cachedTime = "nieznana";
       try {
@@ -1538,6 +1779,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     }
 
     planesDB = getEmbeddedFallbackDB();
+    await loadKierunkiDataset();
     setDbStatus(false);
     const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
     const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
@@ -1557,11 +1799,22 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
   }
 
   function normalizeQuery(raw) {
-    let q = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (q.startsWith("SP") && q.length > 3) {
+    let q = String(raw || "").toUpperCase().replace(/[^A-Z0-9+\-\s]/g, "");
+    if (q.startsWith("SP") && q.length > 3 && !q.startsWith("SP-")) {
       q = q.slice(2);
     }
     return q;
+  }
+
+  function findKierunek(query) {
+    const q = String(query || "").trim().toUpperCase().replace(/\s+/g, " ");
+    if (!q) return null;
+    return (
+      kierunkiDB.find((k) => k.kierunek.toUpperCase() === q) ||
+      kierunkiDB.find((k) => k.kierunek.toUpperCase().startsWith(q)) ||
+      kierunkiDB.find((k) => k.kierunek.toUpperCase().includes(q)) ||
+      null
+    );
   }
 
   function getFilteredPlanes() {
@@ -1570,24 +1823,100 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
   }
 
   function setOperatorFilter(op) {
+    activeKierunekMode = false;
+    selectedKierunek = null;
+    attachedKierunek = null;
     activeOperatorFilter = op;
     selectedPlane = null;
+    updateSearchPlaceholder();
     const inputVal = (document.getElementById("planeInput")?.value || "").trim();
     renderChips(inputVal);
     renderHomeGrid();
     focusSearchInput(40);
   }
 
+  function openKierunkiMode() {
+    activeKierunekMode = true;
+    activeOperatorFilter = null;
+    selectedPlane = null;
+    selectedKierunek = null;
+    attachedKierunek = null;
+
+    const inputEl = document.getElementById("planeInput");
+    const clearBtn = document.getElementById("clearBtn");
+    if (inputEl) inputEl.value = "";
+    if (clearBtn) clearBtn.classList.remove("visible");
+
+    updateSearchPlaceholder();
+    renderChips("");
+    renderKierunkiList();
+    window.scrollTo(0, 0);
+  }
+
+  function goToLotSection() {
+    setOperatorFilter("LOT");
+  }
+
   function renderChips(filterSuffix = "") {
     const chipsContainer = document.getElementById("quickChips");
     chipsContainer.innerHTML = "";
+
+    const rawVal = String(filterSuffix || "");
+
+    // Режим поиска направлений при открытой карточке борта LOT с "+"
+    if (!activeKierunekMode && selectedPlane && selectedPlane._operator === "LOT" && rawVal.includes("+")) {
+      const afterPlus = rawVal.split("+").slice(1).join("+").trim().toUpperCase();
+      const matches = afterPlus
+        ? kierunkiDB.filter((k) => k.kierunek.toUpperCase().includes(afterPlus) || k.grupa.toUpperCase() === afterPlus)
+        : kierunkiDB;
+
+      if (!matches.length) {
+        chipsContainer.classList.remove("visible");
+        return;
+      }
+
+      chipsContainer.classList.add("visible");
+      matches.forEach((k) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip chip-kierunek";
+        btn.textContent = k.kierunek;
+        btn.onclick = () => attachKierunekToPlane(selectedPlane, k);
+        chipsContainer.appendChild(btn);
+      });
+      return;
+    }
+
+    // Режим раздела "Kierunki / Magazyny"
+    if (activeKierunekMode) {
+      const q = rawVal.trim().toUpperCase();
+      const matches = q
+        ? kierunkiDB.filter((k) => k.kierunek.toUpperCase().includes(q) || k.grupa.toUpperCase() === q)
+        : kierunkiDB;
+
+      if (!matches.length) {
+        chipsContainer.classList.remove("visible");
+        return;
+      }
+
+      chipsContainer.classList.add("visible");
+      matches.forEach((k) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip chip-kierunek";
+        btn.textContent = k.kierunek;
+        btn.onclick = () => selectKierunek(k.kierunek);
+        chipsContainer.appendChild(btn);
+      });
+      return;
+    }
 
     if (!activeOperatorFilter || selectedPlane) {
       chipsContainer.classList.remove("visible");
       return;
     }
 
-    const query = (filterSuffix || "").trim().toUpperCase();
+    const query = rawVal.trim().toUpperCase();
     const pool = getFilteredPlanes();
     const matches = query
       ? pool.filter((p) => {
@@ -1618,6 +1947,9 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const clearBtn = document.getElementById("clearBtn");
     selectedPlane = null;
     activeOperatorFilter = null;
+    activeKierunekMode = false;
+    selectedKierunek = null;
+    attachedKierunek = null;
 
     if (inputEl) {
       inputEl.value = "";
@@ -1629,6 +1961,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       clearBtn.classList.remove("visible");
     }
 
+    updateSearchPlaceholder();
     renderChips("");
     renderHomeGrid();
 
@@ -1782,6 +2115,10 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
             <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
           </div>
+
+          <div class="kierunki-divider"></div>
+          <h3 class="kierunki-home-title">Sprawdź zawartość magazynów</h3>
+          <button type="button" class="kierunki-open-btn" onclick="openKierunkiMode()">Kierunki / Magazyny (${kierunkiDB.length})</button>
         </div>
       `;
       return;
@@ -1804,7 +2141,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       </div>
     `;
 
-	const planesContainer = document.getElementById("planesContainer");
+    const planesContainer = document.getElementById("planesContainer");
     if (activeOperatorFilter === "LOT") {
       planesContainer.appendChild(renderLotGroupedSections(list));
     } else {
@@ -1852,6 +2189,92 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
 
       planesContainer.appendChild(wrap);
     }
+  }
+
+  function renderKierunkiList() {
+    const main = document.getElementById("appMain");
+    const byLetter = new Map();
+    kierunkiDB.forEach((k) => {
+      const letter = k.kierunek[0].toUpperCase();
+      if (!byLetter.has(letter)) byLetter.set(letter, []);
+      byLetter.get(letter).push(k);
+    });
+
+    const letters = Array.from(byLetter.keys()).sort((a, b) => a.localeCompare(b, "pl"));
+    const groupsHtml = letters.map((ltr, idx) => {
+      const btns = byLetter.get(ltr).map((k) => {
+        const safeName = escapeHTML(k.kierunek).replace(/'/g, "\\'");
+        return `<button type="button" class="grid-plane-btn" onclick="selectKierunek('${safeName}')">${escapeHTML(k.kierunek)}</button>`;
+      }).join("");
+      const divider = idx < letters.length - 1 ? `<div class="kierunek-group-divider"></div>` : "";
+      return `<div class="kierunek-letter-heading">${ltr}</div><div class="grid-planes" style="margin-top:0;">${btns}</div>${divider}`;
+    }).join("");
+
+    main.innerHTML = `
+      <div class="empty-state" style="padding-top:16px;">
+        <h2>Kierunki / Magazyny (${kierunkiDB.length})</h2>
+        <p>Wybierz kierunek z listy lub wpisz nazwę trasy w wyszukiwarkę.</p>
+        <div style="text-align:left;">${groupsHtml}</div>
+        <div class="actions-stack" style="margin-top:18px;">
+          <button type="button" class="home-btn" onclick="goToLotSection()">✈️ Przejdź do sekcji LOT</button>
+          <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderKierunekSectionCard(k, keyPrefix = "kr") {
+    if (!k) return "";
+    const pod = k.podgrupa ? ` / ${escapeHTML(k.podgrupa)}` : "";
+    const rows = [
+      `Obrusy: ${k.obrusy || "-"}`,
+      `Sky Bar: ${k.skyBar || "-"}`,
+      `Duty free: ${k.dutyFree || "-"}`
+    ].map((txt, idx) => {
+      const id = `${keyPrefix}_${idx}`;
+      return `
+        <label class="check-item" for="${id}">
+          <input type="checkbox" id="${id}" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
+          <span>${escapeHTML(txt)}</span>
+        </label>
+      `;
+    }).join("");
+
+    return `
+      <div class="section-card" data-kierunek-card="1">
+        <div class="section-banner przod">
+          <span>🧭 KIERUNEK: ${escapeHTML(k.kierunek)}</span>
+          <span class="lot-model-sub">Grupa ${escapeHTML(k.grupa || "-")}${pod}</span>
+        </div>
+        <div class="unit-block">
+          <div class="checklist">${rows}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function selectKierunek(name) {
+    const k = findKierunek(name);
+    if (!k) return;
+    activeKierunekMode = true;
+    selectedKierunek = k;
+    updateSearchPlaceholder();
+    renderChips(k.kierunek);
+
+    const inputEl = document.getElementById("planeInput");
+    const clearBtn = document.getElementById("clearBtn");
+    if (inputEl) inputEl.value = k.kierunek;
+    if (clearBtn) clearBtn.classList.add("visible");
+
+    document.getElementById("appMain").innerHTML = `
+      ${renderKierunekSectionCard(k, "kr_single")}
+      <div class="actions-stack">
+        <button type="button" class="reset-checks-btn" onclick="openKierunkiMode()">⬅️ Pełna lista kierunków</button>
+        <button type="button" class="home-btn" onclick="goToLotSection()">✈️ Przejdź do sekcji LOT</button>
+        <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+      </div>
+    `;
+    window.scrollTo(0, 0);
   }
 
   function evaluateQtyStatus(qtyRaw, limitRaw) {
@@ -1943,7 +2366,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     };
   }
 
-  /* [ENTER] Определение модели самолёта Enter по данным CSV/таблицы */
   function getEnterAircraftModel(plane) {
     const explicitModel = String(plane.model_samolotu || plane.model || "").trim();
     if (explicitModel && explicitModel !== "-") {
@@ -1955,7 +2377,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     return isMax8 ? "BOEING 737-8" : "BOEING 737-800";
   }
 
-  /* [LOT] Разбор ливреи LOT */
   function resolveLiveryTheme(liveryRaw) {
     const raw = String(liveryRaw || "").trim();
     const norm = raw
@@ -2274,7 +2695,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     }
   };
 
-  /* [LOT] Блок важных примечаний для LOT */
   function renderLotUwagiBlock(plane) {
     const grpKey = String(plane.grupa_zaladunku || "").trim();
     const entry = LOT_UWAGI_BY_ZALADUNEK[grpKey];
@@ -2303,7 +2723,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
-  /* [LOT] Заголовок карточки борта LOT */
   function renderLotHeaderCard(plane) {
     const badge = getBadgeInfo(plane);
     const liveryTheme = resolveLiveryTheme(plane.livery);
@@ -2330,7 +2749,6 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
-  /* [ENTER] PLANE-HEADER-CARD-V2 PILL (ENTER) — карточка заголовка борта Enter Air */
   function renderEnterHeaderCard(plane) {
     const badge = getBadgeInfo(plane);
     const aircraftModel = getEnterAircraftModel(plane);
@@ -2345,8 +2763,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
-  /* [LOT] Полная карточка борта LOT */
-  function renderLotPlaneCard(plane) {
+  function renderLotPlaneCard(plane, kierunekObj = null) {
     const modelName = plane.model_samolotu || "LOT Polish Airlines";
     const equipmentRaw = plane.sprzet_zawartosc || "";
     const equipmentItems = equipmentRaw
@@ -2371,6 +2788,8 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const afterCheckNoteHTML = hasLotEquipmentBlock
       ? `<div class="unit-after-check-note">${BASKET_ICE_LINE}</div>`
       : "";
+
+    const kierunekCardHTML = kierunekObj ? renderKierunekSectionCard(kierunekObj, "lot_kr") : "";
 
     const pzWoz11 = plane.przod_wozki_1_1_limit || "-";
     const pzWoz12 = plane.przod_wozki_1_2_limit || "-";
@@ -2412,6 +2831,8 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
           ${hasLotEquipmentBlock ? `<div class="unit-block">${afterCheckNoteHTML}</div>` : ""}
         </div>
       </div>
+
+      ${kierunekCardHTML}
 
       <div class="section-card">
         <div class="section-banner przod">
@@ -2470,7 +2891,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       ${renderLotUwagiBlock(plane)}
 
       <div class="actions-stack">
-        <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
+        <button type="button" class="reset-checks-btn" onclick="resetCurrentLotPlane()">
           🔄 Odznacz wszystkie pozycje
         </button>
         <button type="button" class="home-btn" onclick="goHome(false)">
@@ -2480,18 +2901,56 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     `;
   }
 
+  function resetCurrentLotPlane() {
+    if (!selectedPlane) return;
+    const suffix = selectedPlane.samolot.replace(/^SP-/i, "");
+    const targetCode = attachedKierunek ? `${suffix}+${attachedKierunek.kierunek}` : suffix;
+    selectPlane(targetCode);
+  }
+
+  function attachKierunekToPlane(plane, kierunekObj) {
+    if (!plane || plane._operator !== "LOT" || !kierunekObj) return;
+    selectedPlane = plane;
+    activeOperatorFilter = "LOT";
+    activeKierunekMode = false;
+    attachedKierunek = kierunekObj;
+
+    const suffix = plane.samolot.replace(/^SP-/i, "");
+    const inputEl = document.getElementById("planeInput");
+    const clearBtn = document.getElementById("clearBtn");
+    if (inputEl) inputEl.value = `${suffix}+${kierunekObj.kierunek}`;
+    if (clearBtn) clearBtn.classList.add("visible");
+
+    updateSearchPlaceholder();
+    document.getElementById("quickChips")?.classList.remove("visible");
+    document.getElementById("appMain").innerHTML = renderLotPlaneCard(plane, kierunekObj);
+    window.scrollTo(0, 0);
+  }
+
   function selectPlane(code) {
-    const fullCode = code.startsWith("SP-") ? code : `SP-${code}`;
-    const plane = planesDB.find((p) => (p.samolot || "").toUpperCase() === fullCode.toUpperCase());
+    const rawCode = String(code || "").trim().toUpperCase();
+    const hasPlus = rawCode.includes("+");
+    const planePart = hasPlus ? rawCode.split("+")[0].trim() : rawCode;
+    const kierunekPart = hasPlus ? rawCode.split("+").slice(1).join("+").trim() : "";
+
+    const normalizedPlaneSuffix = planePart.replace(/^SP-?/i, "").replace(/[^A-Z0-9]/g, "");
+    const fullCode = `SP-${normalizedPlaneSuffix}`;
+    const plane = planesDB.find((p) => (p.samolot || "").toUpperCase() === fullCode);
 
     const inputEl = document.getElementById("planeInput");
     const clearBtn = document.getElementById("clearBtn");
-    inputEl.value = fullCode.replace(/^SP-/i, "");
-    clearBtn.classList.add("visible");
+    if (inputEl) {
+      inputEl.value = hasPlus ? `${normalizedPlaneSuffix}+${kierunekPart}` : normalizedPlaneSuffix;
+    }
+    if (clearBtn) {
+      clearBtn.classList.toggle("visible", Boolean(inputEl && inputEl.value));
+    }
 
     if (!plane) {
       selectedPlane = null;
-      renderChips(inputEl.value);
+      attachedKierunek = null;
+      updateSearchPlaceholder();
+      renderChips(inputEl ? inputEl.value : "");
       document.getElementById("appMain").innerHTML = `
         <div class="empty-state">
           <h2>Nie znaleziono: ${fullCode}</h2>
@@ -2504,10 +2963,23 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
 
     selectedPlane = plane;
     activeOperatorFilter = plane._operator;
-    renderChips(inputEl.value);
+    activeKierunekMode = false;
+    selectedKierunek = null;
+    attachedKierunek = null;
+
+    if (plane._operator === "LOT" && kierunekPart) {
+      const matchedK = findKierunek(kierunekPart);
+      if (matchedK) {
+        attachKierunekToPlane(plane, matchedK);
+        return;
+      }
+    }
+
+    updateSearchPlaceholder();
+    renderChips(inputEl ? inputEl.value : "");
 
     if (plane._operator === "LOT") {
-      document.getElementById("appMain").innerHTML = renderLotPlaneCard(plane);
+      document.getElementById("appMain").innerHTML = renderLotPlaneCard(plane, null);
       window.scrollTo(0, 0);
       return;
     }
@@ -2622,6 +3094,35 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     }
   }
 
+  function handleSearchSubmit(rawVal) {
+    const cleaned = normalizeQuery(rawVal);
+    if (!cleaned) {
+      focusSearchInput();
+      return;
+    }
+
+    if (activeKierunekMode) {
+      const k = findKierunek(cleaned);
+      if (k) selectKierunek(k.kierunek);
+      return;
+    }
+
+    if (cleaned.includes("+")) {
+      const [leftPart, rightPart] = cleaned.split("+");
+      const planeSuffix = leftPart.replace(/^SP-?/i, "").replace(/[^A-Z0-9]/g, "");
+      const plane = planesDB.find((p) => (p.samolot || "").toUpperCase() === `SP-${planeSuffix}`) || selectedPlane;
+      if (plane && plane._operator === "LOT") {
+        const k = findKierunek(rightPart);
+        if (k) {
+          attachKierunekToPlane(plane, k);
+          return;
+        }
+      }
+    }
+
+    selectPlane(`SP-${cleaned.replace(/^SP-?/i, "").replace(/[^A-Z0-9]/g, "")}`);
+  }
+
   function initUI() {
     const inputEl = document.getElementById("planeInput");
     const clearBtn = document.getElementById("clearBtn");
@@ -2629,8 +3130,9 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     syncSearchBtnSlotWidth();
 
     bindBrandButton();
+    updateSearchPlaceholder();
     renderChips(inputEl ? inputEl.value : "");
-    if (!selectedPlane) {
+    if (!selectedPlane && !activeKierunekMode) {
       renderHomeGrid();
     }
 
@@ -2638,15 +3140,37 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     inputEl.dataset.bound = "1";
 
     inputEl.addEventListener("input", () => {
-      const suffix = normalizeQuery(inputEl.value);
-      inputEl.value = suffix;
-      selectedPlane = null;
-      clearBtn.classList.toggle("visible", suffix.length > 0);
-      renderChips(suffix);
+      const val = normalizeQuery(inputEl.value);
+      inputEl.value = val;
+      clearBtn.classList.toggle("visible", val.length > 0);
 
-      if (suffix.length === 3) {
+      if (activeKierunekMode) {
+        selectedKierunek = null;
+        renderChips(val);
+        return;
+      }
+
+      if (val.includes("+")) {
+        const leftSuffix = val.split("+")[0].replace(/^SP-?/i, "").replace(/[^A-Z0-9]/g, "");
+        if (leftSuffix.length === 3) {
+          const foundPlane = planesDB.find((p) => (p.samolot || "").toUpperCase() === `SP-${leftSuffix}`);
+          if (foundPlane && foundPlane._operator === "LOT") {
+            selectedPlane = foundPlane;
+            activeOperatorFilter = "LOT";
+          }
+        }
+        renderChips(val);
+        return;
+      }
+
+      selectedPlane = null;
+      attachedKierunek = null;
+      updateSearchPlaceholder();
+      renderChips(val);
+
+      if (val.length === 3) {
         const pool = getFilteredPlanes();
-        const exact = pool.find((p) => p.samolot === `SP-${suffix}`) || planesDB.find((p) => p.samolot === `SP-${suffix}`);
+        const exact = pool.find((p) => p.samolot === `SP-${val}`) || planesDB.find((p) => p.samolot === `SP-${val}`);
         if (exact) {
           selectPlane(exact.samolot);
           inputEl.blur();
@@ -2657,22 +3181,29 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     inputEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        const suffix = normalizeQuery(inputEl.value);
-        if (suffix) selectPlane(`SP-${suffix}`);
+        handleSearchSubmit(inputEl.value);
         inputEl.blur();
       }
     });
 
     searchBtn.addEventListener("click", () => {
-      const suffix = normalizeQuery(inputEl.value);
-      if (suffix) {
-        selectPlane(`SP-${suffix}`);
-      } else {
-        focusSearchInput();
-      }
+      handleSearchSubmit(inputEl.value);
+      inputEl.blur();
     });
 
     clearBtn.addEventListener("click", () => {
+      if (activeKierunekMode) {
+        inputEl.value = "";
+        clearBtn.classList.remove("visible");
+        renderChips("");
+        renderKierunkiList();
+        focusSearchInput(40);
+        return;
+      }
+      if (selectedPlane && selectedPlane._operator === "LOT" && attachedKierunek) {
+        selectPlane(selectedPlane.samolot);
+        return;
+      }
       goHome(true);
     });
   }
