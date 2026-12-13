@@ -1069,6 +1069,11 @@
         flex-shrink: 1;
       }
     }
+	
+	.enter-group-divider {
+      border-bottom: 1px solid #e2e8f0;
+      margin: 12px 0;
+    }
 
     footer {
       text-align: center;
@@ -1799,24 +1804,54 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
       </div>
     `;
 
-    const planesContainer = document.getElementById("planesContainer");
+	const planesContainer = document.getElementById("planesContainer");
     if (activeOperatorFilter === "LOT") {
       planesContainer.appendChild(renderLotGroupedSections(list));
     } else {
-      const grid = document.createElement("div");
-      grid.id = "allPlanesGrid";
-      grid.className = "grid-planes";
+      const wrap = document.createElement("div");
+      wrap.id = "allPlanesGrid";
+
+      const groups = [];
+      const groupMap = new Map();
+
       list.forEach((p) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "grid-plane-btn";
-        btn.textContent = p.samolot;
-        btn.onclick = () => selectPlane(p.samolot);
-        grid.appendChild(btn);
+        const reg = String(p.samolot || "").trim().toUpperCase();
+        const prefix = reg.replace(/^SP-/, "").slice(0, 2) || "OTHER";
+        if (!groupMap.has(prefix)) {
+          const arr = [];
+          groupMap.set(prefix, arr);
+          groups.push({ prefix, items: arr });
+        }
+        groupMap.get(prefix).push(p);
       });
-      planesContainer.appendChild(grid);
+
+      groups.forEach((group, idx) => {
+        const grid = document.createElement("div");
+        grid.className = "grid-planes";
+        if (idx === 0) {
+          grid.style.marginTop = "14px";
+        }
+
+        group.items.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "grid-plane-btn";
+          btn.textContent = p.samolot;
+          btn.onclick = () => selectPlane(p.samolot);
+          grid.appendChild(btn);
+        });
+
+        wrap.appendChild(grid);
+
+        if (idx < groups.length - 1) {
+          const divider = document.createElement("div");
+          divider.className = "enter-group-divider";
+          wrap.appendChild(divider);
+        }
+      });
+
+      planesContainer.appendChild(wrap);
     }
-  }
 
   function evaluateQtyStatus(qtyRaw, limitRaw) {
     const qtyStr = String(qtyRaw || "").trim();
