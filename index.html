@@ -410,6 +410,11 @@
       background: #cbd5e1;
       margin: 12px 0;
     }
+	
+	.enter-group-divider {
+      border-bottom: 1px solid #e2e8f0;
+      margin: 12px 0;
+    }
 
     .grid-planes {
       display: grid;
@@ -1068,11 +1073,6 @@
         max-width: 100%;
         flex-shrink: 1;
       }
-    }
-	
-	.enter-group-divider {
-      border-bottom: 1px solid #e2e8f0;
-      margin: 12px 0;
     }
 
     footer {
@@ -1852,6 +1852,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
 
       planesContainer.appendChild(wrap);
     }
+  }
 
   function evaluateQtyStatus(qtyRaw, limitRaw) {
     const qtyStr = String(qtyRaw || "").trim();
