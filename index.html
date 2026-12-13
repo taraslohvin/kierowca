@@ -730,15 +730,22 @@
       border: 1px solid #e2e8f0;
     }
 
-    .section-banner {
-      padding: 12px 16px;
-      font-size: 16px;
+	.section-banner {
+      padding: 12px 14px;
+      font-size: clamp(13px, 3.8vw, 16px);
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .section-banner > span:first-child,
+    .section-banner > div:first-child {
+      min-width: 0;
+      white-space: nowrap;
     }
 
     .section-banner.przod {
@@ -1027,11 +1034,13 @@
       color: #1e293b;
     }
 
-    .lot-model-sub {
-      font-size: 12px;
+	.lot-model-sub {
+      font-size: clamp(11.5px, 3.2vw, 13px);
       color: var(--lot-color);
       font-weight: 800;
       text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     footer {
