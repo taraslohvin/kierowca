@@ -2,2620 +2,321 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="JAK ŁADUJE" />
-  <title>JAK ŁADUJE ✈️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOT Cabin Galley Check — SP-ENN (B738)</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --lot-navy: #141e55;
+      --lot-blue: #00a4d9;
+      --lot-blue-tint: #e6f6fc;
+      --lot-ink: #0f172a;
+      --muted: #64748b;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --primary: #0f172a;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      /* [ENTER] Фирменные цвета Enter Air */
-      --enter-color: #00a4d9;
-      --enter-silver: #abb8c3;
-      /* [LOT] Фирменный цвет LOT */
-      --lot-color: #252668;
-      --przod-bg: #e0f2fe;
-      --przod-border: #38bdf8;
-      --przod-text: #0369a1;
-      --tyl-bg: #fef3c7;
-      --tyl-border: #f59e0b;
-      --tyl-text: #b45309;
-      --uwagi-bg: #fef9c3;
-      --uwagi-border: #eab308;
-      --uwagi-text: #854d0e;
-      --danger-bg: #fee2e2;
-      --danger-border: #ef4444;
-      --danger-text: #b91c1c;
-      --ok-bg: #dcfce7;
-      --ok-border: #86efac;
-      --ok-text: #15803d;
-      --radius: 16px;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+      --ok: #15803d;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 16px 16px 20px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .header-top {
-      --search-btn-width: 92px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .status-slot {
-      width: var(--search-btn-width);
-      flex: 0 0 var(--search-btn-width);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .brand-btn {
-      background: transparent;
-      border: none;
-      color: #c2a67f;
-      padding: 4px 2px 4px 16px;
-      margin: 0;
-      font-family: inherit;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      line-height: 1.1;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .brand-btn:active {
-      opacity: 0.75;
-    }
-
-    .status-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
-
-    .status-pill.live {
-      background: rgba(34, 197, 94, 0.22);
-      color: #86efac;
-    }
-
-    .status-pill.offline {
-      background: rgba(239, 68, 68, 0.25);
-      color: #fca5a5;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: stretch;
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-      height: 54px;
-    }
-
-    .prefix {
-      display: flex;
-      align-items: center;
-      padding: 0 12px 0 16px;
-      font-size: 22px;
-      font-weight: 800;
-      color: #64748b;
-      background: #f8fafc;
-      border-right: 1px solid #e2e8f0;
-      user-select: none;
-    }
-
-    #planeInput {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 0 12px;
-      color: var(--primary);
-      min-width: 0;
-    }
-
-    #planeInput::placeholder {
-      color: #cbd5e1;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-
-    .clear-btn {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      font-size: 22px;
-      padding: 0 14px;
-      cursor: pointer;
-      display: none;
-      touch-action: manipulation;
-    }
-
-    .clear-btn.visible {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-btn {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      font-size: 16px;
-      font-weight: 800;
-      padding: 0 18px;
-      cursor: pointer;
-      letter-spacing: 0.4px;
-      touch-action: manipulation;
-    }
-
-    .search-btn:active {
-      background: #0369a1;
-    }
-
-    .chips-wrap {
-      display: none;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 12px;
-      scrollbar-width: none;
-    }
-
-    .chips-wrap.visible {
-      display: flex;
-    }
-
-    .chips-wrap::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      flex: 0 0 auto;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, filter 0.12s ease;
-    }
-
-    .chip:active {
-      transform: scale(0.97);
-    }
-
-    /* [ENTER] Чип самолёта Enter */
-    .chip.chip-enter {
-      background: #4abfe8;
-      color: #062838;
-      border-color: rgba(186, 230, 253, 0.55);
-    }
-
-    /* [LOT] Чип самолёта LOT */
-    .chip.chip-lot {
-      background: #484c9e;
-      color: #f8fafc;
-      border-color: rgba(199, 210, 254, 0.35);
-    }
-
-    main {
-      flex: 1;
-      padding: 16px;
-      max-width: 600px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-    }
-
-    .empty-state h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      color: var(--primary);
-    }
-
-    .empty-state p {
-      margin: 0 0 20px;
-      font-size: 14px;
+      color: var(--lot-ink);
       line-height: 1.45;
     }
 
-    .airline-selector {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
     }
 
-    .airline-pick-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 16px 12px;
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
-      touch-action: manipulation;
-      transition: transform 0.1s ease;
-    }
-
-    .airline-pick-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* [ENTER] Кнопка выбора Enter */
-    .airline-pick-btn.enter {
-      background: var(--enter-color);
-    }
-
-    /* [LOT] Кнопка выбора LOT */
-    .airline-pick-btn.lot {
-      background: var(--lot-color);
-    }
-
-    .airline-pick-btn.is-inactive {
-      background: #94a3b8;
-      color: #f8fafc;
-      box-shadow: none;
-      opacity: 0.72;
-    }
-
-    /* [LOT] Группировка флота LOT на главной */
-    .lot-trasa-group {
-      margin-top: 18px;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-    }
-
-    .lot-trasa-title {
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--lot-color);
-      text-align: center;
-      padding: 8px 12px 10px;
-      margin-bottom: 12px;
-      background: #f1f5f9;
-      border: 1px solid #dbe4ee;
-      border-bottom: 2px solid var(--lot-color);
-      border-radius: 10px;
-    }
-
-    .lot-model-block {
-      margin-top: 14px;
-      background: var(--surface-alt);
-      border: 1px solid #d7e1ec;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .lot-model-block:first-of-type {
-      margin-top: 0;
-    }
-
-    .lot-model-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      background: #e8f1f8;
-      border-bottom: 1.5px solid #93c5fd;
-      padding: 8px 12px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lot-model-name {
-      grid-column: 2;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .lot-model-count {
-      grid-column: 3;
-      justify-self: end;
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--lot-color);
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 2px 8px;
-      white-space: nowrap;
-    }
-
-    .lot-model-body {
-      padding: 10px;
-      background: var(--surface);
-    }
-
-    .lot-model-block .grid-planes {
-      margin-top: 0;
-    }
-
-    .lot-vy-section {
+    /* 1 & 2. Enter card v2: pill shape, #00a4d9 left accent, #00a4d9 model badge border */
+    .enter-card-v2 {
       display: flex;
-      flex-direction: column;
-    }
-
-    .lot-vy-divider {
-      height: 1.5px;
-      background: #cbd5e1;
-      margin: 12px 0;
-    }
-
-    .grid-planes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .grid-plane-btn {
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px 12px 18px;
+      margin-bottom: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 6px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary);
-      cursor: pointer;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      touch-action: manipulation;
-    }
-
-    .grid-plane-btn:active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    /* =========================================================
-       [LOT] КАРТОЧКА БОРТА LOT (PLANE-HEADER-CARD-V3-TINT)
-       ========================================================= */
-    .plane-card {
-      --navy: #141e55;
-      --lot-red: #dc143c;
-      --card-bg: #ffffff;
-      --card-border: #e2e8f0;
-      --livery-bg: #f8fafc;
-      --livery-color: #141e55;
-      --livery-border: #cbd5e1;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 48px;
-      background: var(--card-bg);
-      border-radius: 14px;
-      border: 1px solid var(--card-border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      overflow: hidden;
-      padding-right: 10px;
-      margin-bottom: 14px;
-      user-select: none;
-    }
-
-    .plane-card__left {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      height: 100%;
-      min-height: 46px;
-      min-width: 0;
-    }
-
-    .plane-card__type {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 46px;
-      padding: 0 14px 0 12px;
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .plane-card__type::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 9px;
-      height: 100%;
-      background: var(--lot-red);
-      clip-path: polygon(calc(100% - 2px) 0, 100% 0, 2px 100%, 0 100%);
-    }
-
-    .plane-card__reg {
-      margin-left: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .plane-card__cfg {
-      margin-left: 6px;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #0284c7;
-      background: rgba(240, 249, 255, 0.9);
-      border: 1px solid #bae6fd;
+      border-left: 11px solid var(--lot-blue);
       border-radius: 999px;
-      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .plane-card__livery {
-      margin-left: 8px;
-      padding: 4px 10px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border-radius: 999px;
-      background: var(--livery-bg);
-      color: var(--livery-color);
-      border: 1px solid var(--livery-border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .plane-card--tinted.livery-pekao,
-    .plane-card--tinted.livery-itaka,
-    .plane-card--tinted.livery-niepodlegla {
-      --card-bg: linear-gradient(90deg, #ffffff 45%, rgba(217, 27, 36, 0.09) 100%);
-      --card-border: rgba(217, 27, 36, 0.28);
-    }
-
-    .plane-card--tinted.livery-krosno {
-      --card-bg: linear-gradient(90deg, #ffffff 45%, rgba(131, 109, 78, 0.11) 100%);
-      --card-border: rgba(131, 109, 78, 0.32);
-    }
-
-    .plane-card--tinted.livery-retro {
-      --card-bg: linear-gradient(90deg, #ffffff 42%, rgba(115, 120, 125, 0.09) 76%, rgba(2, 132, 199, 0.11) 100%);
-      --card-border: rgba(2, 132, 199, 0.28);
-    }
-
-    .plane-card--tinted.livery-star {
-      --card-bg: linear-gradient(90deg, #ffffff 48%, rgba(15, 23, 42, 0.08) 100%);
-      --card-border: rgba(15, 23, 42, 0.26);
-    }
-
-    .plane-card--tinted.livery-mazury {
-      --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(22, 163, 74, 0.10) 75%, rgba(40, 179, 232, 0.12) 100%);
-      --card-border: rgba(40, 179, 232, 0.34);
-    }
-
-    .plane-card--tinted.livery-lubuskie {
-      --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(153, 204, 51, 0.12) 72%, rgba(0, 102, 204, 0.11) 100%);
-      --card-border: rgba(153, 204, 51, 0.36);
-    }
-
-    .plane-card--tinted.livery-franek {
-      --card-bg: linear-gradient(90deg, #ffffff 50%, rgba(20, 30, 85, 0.07) 100%);
-      --card-border: rgba(20, 30, 85, 0.25);
-    }
-
-    .plane-card--tinted.livery-moravia {
-      --card-bg: linear-gradient(90deg, #ffffff 40%, rgba(240, 200, 33, 0.12) 75%, rgba(203, 79, 44, 0.12) 100%);
-      --card-border: rgba(203, 79, 44, 0.35);
-    }
-
-    .livery-lot {
-      --livery-bg: #f8fafc;
-      --livery-color: #141e55;
-      --livery-border: #cbd5e1;
-    }
-
-    .livery-pekao {
-      --livery-bg: #d71920;
-      --livery-color: #ffffff;
-      --livery-border: transparent;
-    }
-
-    .livery-itaka {
-      --livery-bg: #e04c47;
-      --livery-color: #ffffff;
-      --livery-border: transparent;
-    }
-
-    .livery-krosno {
-      --livery-bg: #836d4e;
-      --livery-color: #000000;
-      --livery-border: rgba(0, 0, 0, 0.25);
-    }
-
-    .livery-niepodlegla {
-      --livery-bg: #d5233f;
-      --livery-color: #ffffff;
-      --livery-border: transparent;
-    }
-
-    .livery-retro {
-      --livery-bg: #73787d;
-      --livery-color: #38bdf8;
-      --livery-border: rgba(2, 132, 199, 0.35);
-    }
-
-    .livery-star {
-      --livery-bg: #000000;
-      --livery-color: #ffffff;
-      --livery-border: transparent;
-    }
-
-    .livery-mazury {
-      --livery-bg: linear-gradient(135deg, #fadc00 0%, #53af32 52%, #28b3e8 100%);
-      --livery-color: #ffffff;
-      --livery-border: #28b3e8;
-    }
-
-    .livery-lubuskie {
-      --livery-bg: linear-gradient(135deg, #99cc33 15%, #99ccff 52%, #ffee00 100%);
-      --livery-color: #0066cc;
-      --livery-border: #99cc33;
-    }
-
-    .livery-franek {
-      --livery-bg: #ffffff;
-      --livery-color: #141e55;
-      --livery-border: #141e55;
-    }
-
-    .livery-moravia {
-      --livery-bg: linear-gradient(135deg, #f0c821 25%, #a2c037 55%);
-      --livery-color: #244a8d;
-      --livery-border: #cb4f2c;
-    }
-
-    /* =========================================================
-       [ENTER] PLANE-HEADER-CARD-V2 (ENTER)
-       Градиент + двойная левая полоса вплотную (7px #00a4d9 и 3px #abb8c3)
-       со скруглением под радиус карточки
-       ========================================================= */
-    .enter-card-v2 {
-      --enter-stripe-blue: #00a4d9;
-      --enter-stripe-silver: #abb8c3;
-      --enter-card-radius: 14px;
-
-      position: relative;
+    .enter-card-v2__main {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      min-height: 56px;
-      background: linear-gradient(90deg, #ffffff 42%, rgba(0, 164, 217, 0.08) 78%, rgba(171, 184, 195, 0.15) 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: var(--enter-card-radius);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-      overflow: hidden;
-      padding: 12px 14px 12px 22px;
-      margin-bottom: 14px;
-      user-select: none;
-    }
-
-    /* [ENTER] Голубая (7px) и сразу вплотную серая (3px) полосы со скруглением */
-    .enter-card-v2__stripes {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 10px;
-      background: var(--enter-stripe-silver);
-      border-left: 7px solid var(--enter-stripe-blue);
-      border-radius: var(--enter-card-radius) 0 0 var(--enter-card-radius);
-      pointer-events: none;
-    }
-
-    /* [ENTER] Левая группа: регистрация + голубой пилл типа (B738 / MAX8) */
-    .enter-card-v2__left {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
 
     .enter-card-v2__reg {
-      font-size: 20px;
+      font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-      color: #0f172a;
-      line-height: 1.1;
-      white-space: nowrap;
+      color: var(--lot-ink);
     }
 
-    .enter-card-v2__code-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #38bdf8;
-      white-space: nowrap;
-    }
-
-    /* [ENTER] Правый бейдж модели самолёта (BOEING 737-800 / BOEING 737-8) */
     .enter-card-v2__model-badge {
-      position: relative;
-      z-index: 1;
       display: inline-flex;
       align-items: center;
       padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
+      font-size: 0.875rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
+      color: #003a52;
+      background: var(--lot-blue-tint);
+      border: 1px solid var(--lot-blue);
+      border-radius: 999px;
       white-space: nowrap;
-      margin-left: auto;
+    }
+
+    /* 5 & 6. Plane header card & LOT livery pill + #141e55 border */
+    .plane-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .plane-card__title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .plane-card__livery {
+      --livery-border: var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--livery-border);
+    }
+
+    .plane-card__livery--lot,
+    .plane-card__livery.livery-lot {
+      --livery-border: var(--lot-navy);
+      background: rgba(20, 30, 85, 0.08);
+      color: var(--lot-navy);
+      border-color: var(--livery-border);
+      border-radius: 999px;
     }
 
     .section-card {
       background: var(--surface);
-      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
     }
 
     .section-banner {
-      padding: 12px 16px;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-    }
-
-    .section-banner.przod {
-      background: var(--przod-bg);
-      color: var(--przod-text);
-      border-bottom: 2px solid var(--przod-border);
+      justify-content: space-between;
+      padding: 12px 18px;
+      font-weight: 700;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-banner.tyl {
-      background: var(--tyl-bg);
-      color: var(--tyl-text);
-      border-bottom: 2px solid var(--tyl-border);
+      background: #eff6ff;
+      color: var(--lot-navy);
     }
 
-    .section-banner.uwagi-info {
-      background: var(--uwagi-bg);
-      color: var(--uwagi-text);
-      border-bottom: 2px solid var(--uwagi-border);
-    }
-
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid #e2e8f0;
-      background: var(--surface-alt);
-    }
-
-    .kpi-box {
-      padding: 12px 6px;
-      text-align: center;
-      border-right: 1px dashed #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .kpi-box:last-child {
-      border-right: none;
-    }
-
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .kpi-val {
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .qty-ok {
-      color: var(--ok-text);
-    }
-
-    .qty-over {
-      color: var(--danger-text);
-    }
-
-    .qty-neutral {
-      color: var(--primary);
-    }
-
+    /* 3. Dashed divider on .unit-block except the last one */
     .unit-block {
-      padding: 14px 16px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 18px;
+      border-bottom: 1px dashed var(--border);
     }
 
     .unit-block:last-child {
       border-bottom: none;
     }
 
+    /* 4. Tear-off effect between unit-block and extra-tyl-box */
+    .unit-block:has(+ .extra-tyl-box) {
+      border-bottom: 1px dashed var(--border);
+    }
+
     .unit-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 10px;
     }
 
     .unit-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .unit-subtitle {
-      font-size: 13px;
+      margin: 0;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 10px;
     }
 
-    .unit-after-check-note {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #78350f;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.4;
+    .unit-title strong {
+      color: var(--ok);
     }
 
-    .limit-tag {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+    .limit-badge {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    .limit-tag.warning {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-    }
-
-    .checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .check-item {
+    .check-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--surface-alt);
-      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
     }
 
-    .check-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: #16a34a;
-      flex-shrink: 0;
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--lot-blue);
+      cursor: pointer;
     }
 
-    .check-item.checked {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-      text-decoration: line-through;
-      opacity: 0.85;
+    /* 8. Dashed border around unit-after-check-note */
+    .unit-after-check-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
     }
 
     .extra-tyl-box {
-      padding: 14px 16px;
-      border-top: 1px solid #e2e8f0;
-      background: #fffbeb;
+      padding: 14px 18px;
+      border-top: 1px dotted var(--border);
+      background: #fafcff;
     }
 
-    .extra-tyl-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--tyl-text);
-      margin-bottom: 10px;
-    }
-
-    .check-item.alert-item {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #991b1b;
+    .extra-tyl-box__title {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
       font-weight: 700;
+      color: var(--lot-navy);
     }
 
-    .check-item.alert-item.checked {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .alert-icon {
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .empty-unit {
-      font-size: 13px;
-      color: #64748b;
-      font-style: italic;
-    }
-
-    .none-unit {
-      font-size: 13px;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .reset-checks-btn {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .reset-checks-btn:active {
-      background: #e2e8f0;
-    }
-
-    .home-btn {
-      width: 100%;
-      background: var(--primary);
-      border: 1px solid var(--primary);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .home-btn:active {
-      background: #1e293b;
-    }
-
+    /* 7. Remove top border on uwagi-box */
     .uwagi-box {
-      padding: 14px 16px;
-      border-top: 1px solid #e2e8f0;
-      background: #f8fafc;
+      padding: 14px 18px;
+      border-top: none;
     }
 
-    .uwagi-box.caterer-box {
-      background: #eff6ff;
-      border-top: 1px dashed #e2e8f0;
-    }
-
-    .uwagi-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-
-    .uwagi-box.caterer-box .uwagi-title {
-      color: #1e3a8a;
-    }
-
-    .uwagi-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      line-height: 1.4;
+    .uwagi-box label {
+      display: block;
+      font-size: 0.875rem;
       font-weight: 600;
-      color: #1e293b;
+      margin-bottom: 6px;
     }
 
-    .lot-model-sub {
-      font-size: 12px;
-      color: var(--lot-color);
-      font-weight: 800;
-      text-align: right;
-    }
-
-    footer {
-      text-align: center;
-      padding: 12px 16px 20px;
-      font-size: 12px;
-      color: #64748b;
+    .uwagi-box textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      resize: vertical;
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-top">
-    <button type="button" id="brandBtn" class="brand-btn" aria-label="Strona główna">JAK ŁADUJE ✈️</button>
-    <div class="status-slot">
-      <div id="syncStatus" class="status-pill">Ładowanie...</div>
-    </div>
-  </div>
-  <div class="search-box">
-    <div class="prefix">SP-</div>
-    <input
-      id="planeInput"
-      type="text"
-      maxlength="6"
-      placeholder="ENT / LOT"
-      autofocus
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="characters"
-      spellcheck="false"
-    />
-    <button id="clearBtn" class="clear-btn" type="button" aria-label="Wyczyść">×</button>
-    <button id="searchBtn" class="search-btn" type="button">SZUKAJ</button>
-  </div>
-  <div id="quickChips" class="chips-wrap"></div>
-</header>
-
-<main id="appMain">
-  <div class="empty-state">
-    <h2>Wybierz linię lotniczą</h2>
-    <p>Kliknij <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji po <b>SP-</b> (np. ENT lub LYA), aby sprawdzić plan załadunku i limity wózków.</p>
-    <div class="airline-selector">
-      <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter</button>
-      <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT</button>
-    </div>
-  </div>
-</main>
-
-<footer id="footerInfo">Ładowanie danych...</footer>
-
-<script>
-  const ENTER_CSV_FILE = "enter-zaladunki.csv";
-  const LOT_CSV_FILE = "lot-zaladunki.csv";
-  const STORAGE_KEY = "jak_laduje_combined_cache_v26";
-  const STORAGE_TIME_KEY = "jak_laduje_combined_time_v26";
-  const BASKET_ICE_LINE = "📋 Sprawdź obecność torby papierowej z pieczywem (jeśli dotyczy Twojego rejsu) i koszyków wiklinowych, wymień pojemniki z lodem.";
-
-  const EMBEDDED_LOT_CSV = `samolot,rodzaj_tras,grupa,badge,badge_blue,typ_samolotu,model_samolotu,livery,znaki_rejestracyjne,grupa_zaladunku,sprzet_zawartosc,wozek_1_2,pojemnik,torba,przod_wozki_1_1_limit,przod_wozki_1_2_limit,przod_poj_limit,PRZÓD limit piecyków,tyl_wozki_1_1_limit,tyl_wozki_1_2_limit,tyl_poj_limit,TYŁ limit piecyków
-SP-LDH,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,SP-LDH; SP-LDI,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,0,0,0,,0,0
-SP-LDI,Krótkodystansowe,Embraer,E170,E7A,E7A,Embraer 170,LOT,SP-LDH; SP-LDI,E7A_2PT,2 pojemniki + 1 torba,0,2,1,2HS only,2HS only,0,0,0,,0,0
-SP-LII,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,SP-LII; SP-LIL; SP-LIN; SP-LIK,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
-SP-LIL,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,SP-LII; SP-LIL; SP-LIN; SP-LIK,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
-SP-LIN,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,SP-LII; SP-LIL; SP-LIN; SP-LIK,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
-SP-LIK,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,LOT,SP-LII; SP-LIL; SP-LIN; SP-LIK,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
-SP-LIM,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,RETRO,SP-LIM,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
-SP-LIO,Krótkodystansowe,Embraer,E175,E75,E75,Embraer 175,STAR Alliance,SP-LIO,E75_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,5HS only,5HS only,0,0,0,,0,0
-SP-LID,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,SP-LID; SP-LIP; SP-LIQ; SP-LIR,E76_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,3HS only,3HS only,0,0,0,,0,0
-SP-LIP,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,SP-LID; SP-LIP; SP-LIQ; SP-LIR,E76_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,3HS only,3HS only,0,0,0,,0,0
-SP-LIQ,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,SP-LID; SP-LIP; SP-LIQ; SP-LIR,E76_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,3HS only,3HS only,0,0,0,,0,0
-SP-LIR,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,LOT,SP-LID; SP-LIP; SP-LIQ; SP-LIR,E76_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,3HS only,3HS only,0,0,0,,0,0
-SP-LIC,Krótkodystansowe,Embraer,E175,E76,E76,Embraer 175,Lubuskie,SP-LIC,E76_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,3HS only,3HS only,0,0,0,,0,0
-SP-LMA,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,SP-LMA; SP-LMB; SP-LMC; SP-LMD; SP-LMG; SP-LMH,E90_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,8HS only,8HS only,0,0,0,,0,0
-SP-LMB,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,SP-LMA; SP-LMB; SP-LMC; SP-LMD; SP-LMG; SP-LMH,E90_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,8HS only,8HS only,0,0,0,,0,0
-SP-LMC,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,SP-LMA; SP-LMB; SP-LMC; SP-LMD; SP-LMG; SP-LMH,E90_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,8HS only,8HS only,0,0,0,,0,0
-SP-LMD,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,SP-LMA; SP-LMB; SP-LMC; SP-LMD; SP-LMG; SP-LMH,E90_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,8HS only,8HS only,0,0,0,,0,0
-SP-LMG,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,SP-LMA; SP-LMB; SP-LMC; SP-LMD; SP-LMG; SP-LMH,E90_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,8HS only,8HS only,0,0,0,,0,0
-SP-LMH,Krótkodystansowe,Embraer,E190,E90,E90,Embraer 190,LOT,SP-LMA; SP-LMB; SP-LMC; SP-LMD; SP-LMG; SP-LMH,E90_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,8HS only,8HS only,0,0,0,,0,0
-SP-LME,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,SP-LME,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNN,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,SP-LNN; SP-LNK; SP-LNL; SP-LMF,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNK,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,SP-LNN; SP-LNK; SP-LNL; SP-LMF,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNL,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,SP-LNN; SP-LNK; SP-LNL; SP-LMF,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LMF,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,SP-LNN; SP-LNK; SP-LNL; SP-LMF,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNI,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,N. Moravia,SP-LNI,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNM,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,Mazury,SP-LNM,E9A_1P2T,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNH,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,LOT,SP-LNH,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNG,Krótkodystansowe,Embraer,E195,E9A,E9A,Embraer 195 LR,N. Moravia,SP-LNG,E9A_2_PUSTE_POJEMNIKI,1 pojemnik + 2 torby,0,1,2,2HS only,2HS only,0,0,0,,0,0
-SP-LNA,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,SP-LNA; SP-LNB; SP-LNC; SP-LND; SP-LNE,E95_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,12HS only,12HS only,0,0,0,,0,0
-SP-LNB,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,SP-LNA; SP-LNB; SP-LNC; SP-LND; SP-LNE,E95_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,12HS only,12HS only,0,0,0,,0,0
-SP-LNC,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,SP-LNA; SP-LNB; SP-LNC; SP-LND; SP-LNE,E95_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,12HS only,12HS only,0,0,0,,0,0
-SP-LND,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,SP-LNA; SP-LNB; SP-LNC; SP-LND; SP-LNE,E95_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,12HS only,12HS only,0,0,0,,0,0
-SP-LNE,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,LOT,SP-LNA; SP-LNB; SP-LNC; SP-LND; SP-LNE,E95_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,12HS only,12HS only,0,0,0,,0,0
-SP-LNF,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 LR,Mazury,SP-LNF,E95_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,12HS only,12HS only,0,0,0,,0,0
-SP-LNQ,Krótkodystansowe,Embraer,E195,E95,E95,Embraer 195 AR,LOT,SP-LNQ,E95_1P2T,1 pojemnik + 2 torby,0,1,2,12HS only,12HS only,0,0,0,,0,0
-SP-LEA,Krótkodystansowe,Embraer,E195-E2,E295,E295,Embraer E195 E2,LOT,SP-LEA; SP-LEB; SP-LEC,E295_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,2HS only,2HS only,0,0,0,,0,0
-SP-LEB,Krótkodystansowe,Embraer,E195-E2,E295,E295,Embraer E195 E2,LOT,SP-LEA; SP-LEB; SP-LEC,E295_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,2HS only,2HS only,0,0,0,,0,0
-SP-LEC,Krótkodystansowe,Embraer,E195-E2,E295,E295,Embraer E195 E2,LOT,SP-LEA; SP-LEB; SP-LEC,E295_1WP,1 wózek 1/2 + 1 pojemnik,1,1,0,2HS only,2HS only,0,0,0,,0,0
-SP-LVA,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVA; SP-LVC,Boeing_V1,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,0,0,,0,0
-SP-LVC,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVA; SP-LVC,Boeing_V1,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,0,0,,0,0
-SP-LVB,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVB; SP-LVS; SP-LVT; SP-LVQ; SP-LVR,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVS,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVB; SP-LVS; SP-LVT; SP-LVQ; SP-LVR,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVT,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVB; SP-LVS; SP-LVT; SP-LVQ; SP-LVR,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVQ,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVB; SP-LVS; SP-LVT; SP-LVQ; SP-LVR,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVR,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVB; SP-LVS; SP-LVT; SP-LVQ; SP-LVR,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVF,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,STAR Alliance,SP-LVF,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVD,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,NIEPODLEGLA,SP-LVD,Boeing_V2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,2,0,,0,0
-SP-LVI,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVI; SP-LVO; SP-LVM; SP-LVP; SP-LVN,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVO,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVI; SP-LVO; SP-LVM; SP-LVP; SP-LVN,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVM,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVI; SP-LVO; SP-LVM; SP-LVP; SP-LVN,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVP,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVI; SP-LVO; SP-LVM; SP-LVP; SP-LVN,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVN,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVI; SP-LVO; SP-LVM; SP-LVP; SP-LVN,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVL,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,ITAKA,SP-LVL,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVK,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,KROSNO,SP-LVK,Boeing_V3,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVH,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LVH,Boeing_V4,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LVG,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,PEKAO,SP-LVG,Boeing_V4,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,0,,0,0
-SP-LYA,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYB,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYC,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYD,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYE,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYF,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYG,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYH,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYI,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYK,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYL,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYM,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LYJ,Średnio- i krótkodystansowe,Boeing,B38M,MAX8,B38M,Boeing 737 MAX 8,LOT,SP-LYA; SP-LYB; SP-LYC; SP-LYD; SP-LYE; SP-LYF; SP-LYG; SP-LYH; SP-LYI; SP-LYK; SP-LYL; SP-LYM; SP-LYJ,Boeing_Y,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,6,1,5FS/10HS,,13,5
-SP-LWA,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,SP-LWA; SP-LWC; SP-LWD,Boeing_W1,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,3,0,,0,0
-SP-LWC,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,SP-LWA; SP-LWC; SP-LWD,Boeing_W1,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,3,0,,0,0
-SP-LWD,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,SP-LWA; SP-LWC; SP-LWD,Boeing_W1,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,3,0,,0,0
-SP-LWB,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,SP-LWB,Boeing_W2,1 wózek 1/2 + 2 pojemniki,1,2,0,4FS/9HS,4FS/9HS,0,0,0,,0,0
-SP-LWF,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,SP-LWF; SP-LWG,Boeing_W3,1 wózek 1/2 + 2 pojemniki,1,2,0,3FS/8HS,3FS/8HS,2,2,0,,0,0
-SP-LWG,Średnio- i krótkodystansowe,Boeing,B738,737NG,737NG,Boeing 737-800 NG,LOT,SP-LWF; SP-LWG,Boeing_W3,1 wózek 1/2 + 2 pojemniki,1,2,0,3FS/8HS,3FS/8HS,2,2,0,,0,0
-SP-LSA,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSB,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSD,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSE,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSF,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSG,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,LOT,SP-LSA; SP-LSB; SP-LSD; SP-LSE; SP-LSF; SP-LSG,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LSC,Dalekodystansowe,Boeing,B789,B789,B789,Boeing 787-9 Dreamliner,NIEPODLEGLA,SP-LSC,LH_S,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRA,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRB,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRC,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRD,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRE,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRG,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRH,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,LOT,SP-LRA; SP-LRB; SP-LRC; SP-LRD; SP-LRE; SP-LRG; SP-LRH,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,
-SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-LRF,LH_R,Zgodnie z wykazem LOT dla rejsów LH ATL.,,,,,,,,,,,`;
-
-  const EMBEDDED_ENTER_DB = [
-    {"samolot":"SP-ENG","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENL","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"3FS/7HS","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENM","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENN","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENQ","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"3FS/7HS","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"1","przod_poj_limit":"1","przod_poj_zawartosc":"kawa/herbata","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"7","tyl_poj_limit":"9","tyl_poj_zawartosc":"kawa/herbata; sprzęt; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"5","_operator":"ENTER"},
-    {"samolot":"SP-ENT","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"0","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENU","badge":"B738","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"5","przod_1_2_limit":"5HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); śmietnik","przod_poj_ilosc":"5","przod_poj_limit":"5","przod_poj_zawartosc":"kawa/herbata; sprzęt; sprzęt; sprzęt; sprzęt","przod_piec_limit":"1","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"16","tyl_poj_limit":"16","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x3); posiłki (x10); lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
-    {"samolot":"SP-ENV","badge":"B738","przod_1_1_ilosc":"1","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"sky bar/załoga","przod_1_2_ilosc":"7","przod_1_2_limit":"7HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ENW","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"6","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"2FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"3FS/6HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"21","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
-    {"samolot":"SP-ENX","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"1FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESA","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESB","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESC","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"0","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESD","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS only","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"0","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESE","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESF","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzedaż pokładowa; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESG","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESH","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESI","badge":"B738","przod_1_1_ilosc":"4","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"1","przod_1_2_limit":"1","przod_1_2_zawartosc":"śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"3","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESK","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESL","badge":"B738","przod_1_1_ilosc":"-","przod_1_1_limit":"1FS only","przod_1_1_zawartosc":"-","przod_1_2_ilosc":"-","przod_1_2_limit":"3FS/6HS","przod_1_2_zawartosc":"-","przod_poj_ilosc":"-","przod_poj_limit":"3","przod_poj_zawartosc":"-","przod_piec_limit":"2","tyl_1_1_ilosc":"-","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"-","tyl_1_2_ilosc":"-","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"-","tyl_poj_ilosc":"-","tyl_poj_limit":"13","tyl_poj_zawartosc":"-","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESM","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2 HS only","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESN","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2 HS only","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"9","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"5","_operator":"ENTER"},
-    {"samolot":"SP-ESO","badge":"B738","przod_1_1_ilosc":"3","przod_1_1_limit":"3FS/6HS","przod_1_1_zawartosc":"sky bar/zapas; sky bar/załoga; sprzęt","przod_1_2_ilosc":"2","przod_1_2_limit":"2 HS only","przod_1_2_zawartosc":"sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria)","przod_poj_ilosc":"0","przod_poj_limit":"0","przod_poj_zawartosc":"-","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"3FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"2FS/4HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"8","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; kawa/herbata; sprzęt; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-ESP","badge":"B738","przod_1_1_ilosc":"-","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"-","przod_1_2_ilosc":"-","przod_1_2_limit":"1HS only","przod_1_2_zawartosc":"-","przod_poj_ilosc":"-","przod_poj_limit":"10","przod_poj_zawartosc":"-","przod_piec_limit":"1","tyl_1_1_ilosc":"-","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"-","tyl_1_2_ilosc":"-","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"-","tyl_poj_ilosc":"-","tyl_poj_limit":"17","tyl_poj_zawartosc":"-","tyl_piec_limit":"3","_operator":"ENTER"},
-    {"samolot":"SP-EXA","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"1","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-EXB","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"1","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-EXC","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"1","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"4","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"1","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"3","_operator":"ENTER"},
-    {"samolot":"SP-EXD","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"9 HS only","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-EXE","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"1","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"0","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"0","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"10","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-EXF","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"1","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"0","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS only","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"0","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"10","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-EXG","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"1FS/2HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"6","przod_1_2_limit":"4","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); duty free; duty free","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"4 FS only","tyl_1_1_zawartosc":"sky bar/załoga; sky bar/zapas; sprzedaż pokładowa; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"1FS/2HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"12","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x7); posiłki; posiłki; lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
-    {"samolot":"SP-EXH","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"6","przod_1_2_limit":"6 HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); duty free; duty free","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"1","tyl_1_1_ilosc":"5","tyl_1_1_limit":"4 FS only","tyl_1_1_zawartosc":"sky bar/załoga; sky bar/zapas; sprzedaż pokładowa; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"1FS/2HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"12","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x7); posiłki; posiłki; lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
-    {"samolot":"SP-EXI","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"6","przod_1_2_limit":"6 HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); duty free; duty free","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"4 FS only","tyl_1_1_zawartosc":"sky bar/załoga; sky bar/zapas; sprzedaż pokładowa; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"1FS/2HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"12","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x7); posiłki; posiłki; lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
-    {"samolot":"SP-EXK","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"0","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"6","przod_1_2_limit":"6 HS only","przod_1_2_zawartosc":"sky bar; zapas; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); duty free; duty free","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"4FS only","tyl_1_1_zawartosc":"sky bar/załoga; sky bar/zapas; sprzedaż pokładowa; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"1FS/2HS","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"12","tyl_poj_limit":"13","tyl_poj_zawartosc":"kawa/herbata; sprzęt (x7); posiłki; posiłki; lód; duty free","tyl_piec_limit":"2","_operator":"ENTER"},
-    {"samolot":"SP-EXL","badge":"MAX8","przod_1_1_ilosc":"0","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"brak","przod_1_2_ilosc":"9","przod_1_2_limit":"1","przod_1_2_zawartosc":"sky bar; sky bar; zapas; załoga; sprzedaż pokładowa (perfumy); sprzedaż pokładowa (biżuteria); sprzęt; sprzęt; śmietnik","przod_poj_ilosc":"2","przod_poj_limit":"2","przod_poj_zawartosc":"kawa/herbata; sprzęt","przod_piec_limit":"2","tyl_1_1_ilosc":"5","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"sky bar/zapas; sprzedaż pokładowa; duty free; duty free; posiłki","tyl_1_2_ilosc":"0","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"brak","tyl_poj_ilosc":"6","tyl_poj_limit":"12","tyl_poj_zawartosc":"kawa/herbata; sprzęt; posiłki; posiłki; lód; duty free","tyl_piec_limit":"4","_operator":"ENTER"},
-    {"samolot":"SP-EXM","badge":"MAX8","przod_1_1_ilosc":"-","przod_1_1_limit":"4FS/8HS","przod_1_1_zawartosc":"-","przod_1_2_ilosc":"-","przod_1_2_limit":"1","przod_1_2_zawartosc":"-","przod_poj_ilosc":"-","przod_poj_limit":"2","przod_poj_zawartosc":"-","przod_piec_limit":"2","tyl_1_1_ilosc":"-","tyl_1_1_limit":"5FS/10HS","tyl_1_1_zawartosc":"-","tyl_1_2_ilosc":"-","tyl_1_2_limit":"-","tyl_1_2_zawartosc":"-","tyl_poj_ilosc":"-","tyl_poj_limit":"12","tyl_poj_zawartosc":"-","tyl_piec_limit":"4","_operator":"ENTER"}
-  ];
-
-  function getEmbeddedFallbackDB() {
-    return [
-      ...normalizeDataset(EMBEDDED_ENTER_DB, "ENTER"),
-      ...normalizeDataset(parseCSV(EMBEDDED_LOT_CSV), "LOT")
-    ];
-  }
-
-  let planesDB = [];
-  let selectedPlane = null;
-  let activeOperatorFilter = null;
-  let lastBrandTouchTime = 0;
-
-  function setDbStatus(isOk) {
-    const statusEl = document.getElementById("syncStatus");
-    if (!statusEl) return;
-    if (isOk) {
-      statusEl.textContent = "Baza aktualna";
-      statusEl.className = "status-pill live";
-    } else {
-      statusEl.textContent = "Błąd bazy";
-      statusEl.className = "status-pill offline";
-    }
-    syncSearchBtnSlotWidth();
-  }
-
-  function focusSearchInput(delay = 0) {
-    const inputEl = document.getElementById("planeInput");
-    if (!inputEl) return;
-    setTimeout(() => {
-      requestAnimationFrame(() => {
-        try {
-          inputEl.focus({ preventScroll: true });
-        } catch (_) {
-          inputEl.focus();
-        }
-      });
-    }, delay);
-  }
-
-  function parseCSV(text) {
-    const cleanText = String(text || "").replace(/^\uFEFF/, "").trim();
-    if (!cleanText) return [];
-
-    const firstLine = cleanText.split(/\r?\n/)[0] || "";
-    const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
-
-    const rows = [];
-    let curVal = "";
-    let inQuotes = false;
-    let curRow = [];
-
-    for (let i = 0; i < cleanText.length; i++) {
-      const ch = cleanText[i];
-      const next = cleanText[i + 1];
-
-      if (inQuotes) {
-        if (ch === '"' && next === '"') {
-          curVal += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = false;
-        } else {
-          curVal += ch;
-        }
-      } else if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === delimiter) {
-        curRow.push(curVal.trim());
-        curVal = "";
-      } else if (ch === "\r" && next === "\n") {
-        curRow.push(curVal.trim());
-        rows.push(curRow);
-        curRow = [];
-        curVal = "";
-        i++;
-      } else if (ch === "\n" || ch === "\r") {
-        curRow.push(curVal.trim());
-        rows.push(curRow);
-        curRow = [];
-        curVal = "";
-      } else {
-        curVal += ch;
-      }
-    }
-
-    if (curVal.length > 0 || curRow.length > 0) {
-      curRow.push(curVal.trim());
-      rows.push(curRow);
-    }
-
-    if (rows.length < 2) return [];
-    const headers = rows[0].map((h) => h.trim().toLowerCase());
-    return rows
-      .slice(1)
-      .filter((r) => r.length > 1 && r[0])
-      .map((r) => {
-        const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = r[idx] !== undefined ? r[idx] : "-";
-        });
-        return obj;
-      });
-  }
-
-  function detectOperator(row) {
-    if (row._operator) return String(row._operator).toUpperCase();
-    const reg = String(row.samolot || "").toUpperCase();
-    if (reg.startsWith("SP-EX") || reg.startsWith("SP-EN") || reg.startsWith("SP-ES")) return "ENTER";
-    if (reg.startsWith("SP-L")) return "LOT";
-    if (row.grupa_zaladunku || row.sprzet_zawartosc || row.model_samolotu) return "LOT";
-    return "ENTER";
-  }
-
-  function mapLotRowFields(raw) {
-    const pick = (...keys) => {
-      for (const k of keys) {
-        if (raw[k] !== undefined && String(raw[k]).trim() !== "") return String(raw[k]).trim();
-      }
-      return "";
-    };
-    const woz12 = pick("wozek_1_2", "wózek 1/2 (szt.)");
-    const poj = pick("pojemnik", "pojemnik (szt.)");
-    const torba = pick("torba", "torba (szt.)");
-
-    const pz11 = pick("przod_wozki_1_1_limit", "przód limit wózków 1/1", "przod limit wozkow 1/1");
-    const pz12 = pick("przod_wozki_1_2_limit", "przód limit wózków 1/2", "przod limit wozkow 1/2");
-    const pzPoj = pick("przod_poj_limit", "przód limit pojemników", "przod limit pojemnikow");
-    const pzPiec = pick("przod_piec_limit", "przód limit piecyków", "przod limit piecykow");
-
-    const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1", "tyl limit wozkow 1/1");
-    const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2", "tyl limit wozkow 1/2");
-    const tyPoj = pick("tyl_poj_limit", "tył limit pojemników", "tyl limit pojemnikow");
-    const tyPiec = pick("tyl_piec_limit", "tył limit piecyków", "tył limit piecykow");
-
-    return {
-      ...raw,
-      wozek_1_2: woz12 || "-",
-      pojemnik: poj || "-",
-      torba: torba || "-",
-      przod_wozki_1_1_limit: pz11 || "-",
-      przod_wozki_1_2_limit: pz12 || "-",
-      przod_poj_limit: pzPoj || "-",
-      przod_piec_limit: pzPiec || "-",
-      tyl_wozki_1_1_limit: ty11 || "-",
-      tyl_wozki_1_2_limit: ty12 || "-",
-      tyl_poj_limit: tyPoj || "-",
-      tyl_piec_limit: tyPiec || "-"
-    };
-  }
-
-  function normalizeDataset(rows, forcedOperator = null) {
-    const out = [];
-    (rows || []).forEach((r) => {
-      if (!r) return;
-      const op = forcedOperator || detectOperator(r);
-      const base = op === "LOT" ? mapLotRowFields(r) : { ...r };
-      const singleReg = String(base.samolot || "").trim();
-      const multiRegs = String(base.znaki_rejestracyjne || "").trim();
-
-      if (singleReg) {
-        out.push({
-          ...base,
-          samolot: singleReg.toUpperCase(),
-          _operator: op
-        });
-      } else if (multiRegs) {
-        multiRegs
-          .split(";")
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .forEach((reg) => {
-            out.push({
-              ...base,
-              samolot: reg.toUpperCase(),
-              _operator: op
-            });
-          });
-      }
-    });
-    return out;
-  }
-
-  async function tryFetchCSV(fileName) {
-    const res = await fetch(`${fileName}?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`${fileName} HTTP ${res.status}`);
-    const txt = await res.text();
-    const parsed = parseCSV(txt);
-    if (!parsed.length) throw new Error(`${fileName} pusty`);
-    return parsed;
-  }
-
-  async function loadDatabase() {
-    const footerEl = document.getElementById("footerInfo");
-
-    let enterData = [];
-    let lotData = [];
-    let liveEnter = false;
-    let liveLot = false;
-
-    try {
-      enterData = normalizeDataset(await tryFetchCSV(ENTER_CSV_FILE), "ENTER");
-      liveEnter = true;
-    } catch (_) {}
-
-    try {
-      lotData = normalizeDataset(await tryFetchCSV(LOT_CSV_FILE), "LOT");
-      liveLot = true;
-    } catch (_) {}
-
-    if (liveEnter || liveLot) {
-      let enterFallbackSource = "Offline";
-      let lotFallbackSource = "Offline";
-
-      if (!liveEnter) {
-        const cached = loadFromCache();
-        const cachedEnter = cached ? cached.filter((x) => x._operator === "ENTER") : [];
-        if (cachedEnter.length > 0) {
-          enterData = cachedEnter;
-          enterFallbackSource = "Cache";
-        } else {
-          enterData = normalizeDataset(EMBEDDED_ENTER_DB, "ENTER");
-          enterFallbackSource = "Offline";
-        }
-      }
-      if (!liveLot) {
-        const cached = loadFromCache();
-        const cachedLot = cached ? cached.filter((x) => x._operator === "LOT") : [];
-        if (cachedLot.length > 0) {
-          lotData = cachedLot;
-          lotFallbackSource = "Cache";
-        } else {
-          lotData = normalizeDataset(parseCSV(EMBEDDED_LOT_CSV), "LOT");
-          lotFallbackSource = "Offline";
-        }
-      }
-
-      planesDB = [...enterData, ...lotData];
-      const nowStr = new Date().toLocaleString("pl-PL", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(planesDB));
-        localStorage.setItem(STORAGE_TIME_KEY, nowStr);
-      } catch (_) {}
-
-      let sourceLabel = "Tryb: ONLINE";
-      if (liveEnter && !liveLot) sourceLabel = `Tryb: ONLINE ENTER + ${lotFallbackSource} LOT`;
-      if (!liveEnter && liveLot) sourceLabel = `Tryb: ONLINE LOT + ${enterFallbackSource} ENTER`;
-
-      setDbStatus(liveLot || liveEnter);
-      footerEl.textContent = `Zaktualizowano: ${nowStr} • ${sourceLabel} • Samolotów: ${planesDB.length} (ENTER: ${enterData.length}, LOT: ${lotData.length})`;
-      initUI();
-      return;
-    }
-
-    const cachedPlanes = loadFromCache();
-    if (cachedPlanes && cachedPlanes.length > 0) {
-      planesDB = cachedPlanes;
-      setDbStatus(false);
-      let cachedTime = "nieznana";
-      try {
-        cachedTime = localStorage.getItem(STORAGE_TIME_KEY) || "nieznana";
-      } catch (_) {}
-      const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
-      const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
-      footerEl.textContent = `Ostatnia synchronizacja: ${cachedTime} • Tryb: Cache only • Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
-      initUI();
-      return;
-    }
-
-    planesDB = getEmbeddedFallbackDB();
-    setDbStatus(false);
-    const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
-    const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
-    footerEl.textContent = `Tryb: Offline • Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
-    initUI();
-  }
-
-  function loadFromCache() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) && parsed.length > 0 ? normalizeDataset(parsed) : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function normalizeQuery(raw) {
-    let q = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (q.startsWith("SP") && q.length > 3) {
-      q = q.slice(2);
-    }
-    return q;
-  }
-
-  function getFilteredPlanes() {
-    if (!activeOperatorFilter) return [];
-    return planesDB.filter((p) => p._operator === activeOperatorFilter);
-  }
-
-  function setOperatorFilter(op) {
-    activeOperatorFilter = op;
-    selectedPlane = null;
-    const inputVal = (document.getElementById("planeInput")?.value || "").trim();
-    renderChips(inputVal);
-    renderHomeGrid();
-    focusSearchInput(40);
-  }
-
-  function renderChips(filterSuffix = "") {
-    const chipsContainer = document.getElementById("quickChips");
-    chipsContainer.innerHTML = "";
-
-    if (!activeOperatorFilter || selectedPlane) {
-      chipsContainer.classList.remove("visible");
-      return;
-    }
-
-    const query = (filterSuffix || "").trim().toUpperCase();
-    const pool = getFilteredPlanes();
-    const matches = query
-      ? pool.filter((p) => {
-          const suffix = (p.samolot || "").replace(/^SP-/i, "").toUpperCase();
-          return suffix.startsWith(query) || (p.samolot || "").toUpperCase().includes(query);
-        })
-      : pool;
-
-    if (matches.length === 0) {
-      chipsContainer.classList.remove("visible");
-      return;
-    }
-
-    chipsContainer.classList.add("visible");
-    matches.forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const opClass = p._operator === "LOT" ? "chip-lot" : "chip-enter";
-      btn.className = `chip ${opClass}`;
-      btn.textContent = p.samolot;
-      btn.onclick = () => selectPlane(p.samolot);
-      chipsContainer.appendChild(btn);
-    });
-  }
-
-  function goHome(shouldFocus = false) {
-    const inputEl = document.getElementById("planeInput");
-    const clearBtn = document.getElementById("clearBtn");
-    selectedPlane = null;
-    activeOperatorFilter = null;
-
-    if (inputEl) {
-      inputEl.value = "";
-      try {
-        inputEl.blur();
-      } catch (_) {}
-    }
-    if (clearBtn) {
-      clearBtn.classList.remove("visible");
-    }
-
-    renderChips("");
-    renderHomeGrid();
-
-    window.scrollTo(0, 0);
-    if (shouldFocus) {
-      focusSearchInput(80);
-    }
-  }
-
-  function bindBrandButton() {
-    const brandBtn = document.getElementById("brandBtn");
-    if (!brandBtn || brandBtn.dataset.bound === "1") return;
-    brandBtn.dataset.bound = "1";
-
-    brandBtn.addEventListener("touchend", (e) => {
-      lastBrandTouchTime = Date.now();
-      e.preventDefault();
-      goHome(false);
-    }, { passive: false });
-
-    brandBtn.addEventListener("click", (e) => {
-      if (Date.now() - lastBrandTouchTime < 450) {
-        e.preventDefault();
-        return;
-      }
-      goHome(false);
-    });
-  }
-
-  function isMax8Model(modelName, planesArr) {
-    const m = String(modelName || "").toUpperCase();
-    if (m.includes("MAX 8") || m.includes("MAX8") || m.includes("B38M")) return true;
-    return (planesArr || []).some((p) =>
-      String(p.badge || "").toUpperCase().includes("MAX8") ||
-      String(p.typ_samolotu || "").toUpperCase().includes("B38M")
-    );
-  }
-
-  function getMax8Subgroup(plane) {
-    const grp = String(plane.grupa_zaladunku || "").toUpperCase();
-    const reg = String(plane.samolot || "").toUpperCase();
-    if (grp.includes("_Y") || reg.startsWith("SP-LY")) return "Y";
-    return "V";
-  }
-
-  function buildPlaneGrid(planesArr) {
-    const grid = document.createElement("div");
-    grid.className = "grid-planes";
-    planesArr.forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "grid-plane-btn";
-      btn.textContent = p.samolot;
-      btn.onclick = () => selectPlane(p.samolot);
-      grid.appendChild(btn);
-    });
-    return grid;
-  }
-
-  function renderLotGroupedSections(list) {
-    const trasaMap = new Map();
-    list.forEach((p) => {
-      const trasa = (p.rodzaj_tras && String(p.rodzaj_tras).trim() && String(p.rodzaj_tras).trim() !== "-")
-        ? String(p.rodzaj_tras).trim()
-        : "Pozostałe trasy";
-      const model = (p.model_samolotu && String(p.model_samolotu).trim() && String(p.model_samolotu).trim() !== "-")
-        ? String(p.model_samolotu).trim()
-        : (p.typ_samolotu && String(p.typ_samolotu).trim() && String(p.typ_samolotu).trim() !== "-")
-          ? String(p.typ_samolotu).trim()
-          : "Inny model";
-
-      if (!trasaMap.has(trasa)) trasaMap.set(trasa, new Map());
-      const modelMap = trasaMap.get(trasa);
-      if (!modelMap.has(model)) modelMap.set(model, []);
-      modelMap.get(model).push(p);
-    });
-
-    const container = document.createElement("div");
-    container.id = "lotGroupedPlanes";
-
-    trasaMap.forEach((modelMap, trasaName) => {
-      const trasaCnt = Array.from(modelMap.values()).reduce((acc, arr) => acc + arr.length, 0);
-      const trasaCard = document.createElement("div");
-      trasaCard.className = "lot-trasa-group";
-
-      const trasaHeader = document.createElement("div");
-      trasaHeader.className = "lot-trasa-title";
-      trasaHeader.textContent = `${trasaName} (${trasaCnt})`;
-      trasaCard.appendChild(trasaHeader);
-
-      modelMap.forEach((planesArr, modelName) => {
-        const modelBlock = document.createElement("div");
-        modelBlock.className = "lot-model-block";
-
-        const modelLabel = document.createElement("div");
-        modelLabel.className = "lot-model-label";
-        modelLabel.innerHTML = `<span class="lot-model-name">${modelName}</span><span class="lot-model-count">${planesArr.length}</span>`;
-        modelBlock.appendChild(modelLabel);
-
-        const modelBody = document.createElement("div");
-        modelBody.className = "lot-model-body";
-
-        if (isMax8Model(modelName, planesArr)) {
-          const vPlanes = planesArr.filter((p) => getMax8Subgroup(p) === "V");
-          const yPlanes = planesArr.filter((p) => getMax8Subgroup(p) === "Y");
-
-          if (vPlanes.length > 0) {
-            const vSec = document.createElement("div");
-            vSec.className = "lot-vy-section";
-            vSec.appendChild(buildPlaneGrid(vPlanes));
-            modelBody.appendChild(vSec);
-          }
-
-          if (vPlanes.length > 0 && yPlanes.length > 0) {
-            const divider = document.createElement("div");
-            divider.className = "lot-vy-divider";
-            modelBody.appendChild(divider);
-          }
-
-          if (yPlanes.length > 0) {
-            const ySec = document.createElement("div");
-            ySec.className = "lot-vy-section";
-            ySec.appendChild(buildPlaneGrid(yPlanes));
-            modelBody.appendChild(ySec);
-          }
-        } else {
-          modelBody.appendChild(buildPlaneGrid(planesArr));
-        }
-
-        modelBlock.appendChild(modelBody);
-        trasaCard.appendChild(modelBlock);
-      });
-
-      container.appendChild(trasaCard);
-    });
-
-    return container;
-  }
-
-  function renderHomeGrid() {
-    const main = document.getElementById("appMain");
-    const eCount = planesDB.filter((p) => p._operator === "ENTER").length;
-    const lCount = planesDB.filter((p) => p._operator === "LOT").length;
-
-    if (!activeOperatorFilter) {
-      main.innerHTML = `
-        <div class="empty-state">
-          <h2>Wybierz linię lotniczą</h2>
-          <p>Kliknij <b>Enter</b> lub <b>LOT</b>, aby wyświetlić samoloty lub wpisz 3 ostatnie litery rejestracji w wyszukiwarkę (np. ENT lub LYA), aby natychmiast sprawdzić plan załadunku i limity wózków.</p>
-          <div class="airline-selector">
-            <button type="button" class="airline-pick-btn enter" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
-            <button type="button" class="airline-pick-btn lot" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    const list = getFilteredPlanes();
-    const activeLabel = activeOperatorFilter === "LOT" ? `LOT (${lCount})` : `Enter (${eCount})`;
-    const enterInactiveClass = activeOperatorFilter === "ENTER" ? "" : " is-inactive";
-    const lotInactiveClass = activeOperatorFilter === "LOT" ? "" : " is-inactive";
-
-    main.innerHTML = `
-      <div class="empty-state" style="padding-top:16px;">
-        <h2>${activeLabel}</h2>
-        <p>Wpisz 3 ostatnie litery rejestracji w wyszukiwarkę, lub wybierz samolot z paska na górze albo poniżej.</p>
-        <div class="airline-selector" style="margin-bottom:14px;">
-          <button type="button" class="airline-pick-btn enter${enterInactiveClass}" onclick="setOperatorFilter('ENTER')">Enter (${eCount})</button>
-          <button type="button" class="airline-pick-btn lot${lotInactiveClass}" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
-        </div>
-        <div id="planesContainer"></div>
+  <main id="appMain" class="app-shell">
+    <!-- Enter card v2 -->
+    <section class="enter-card-v2" aria-label="Wybrany samolot">
+      <div class="enter-card-v2__main">
+        <span class="enter-card-v2__reg">SP-ENN</span>
+        <span class="enter-card-v2__model-badge">B738</span>
       </div>
-    `;
+    </section>
 
-    const planesContainer = document.getElementById("planesContainer");
-    if (activeOperatorFilter === "LOT") {
-      planesContainer.appendChild(renderLotGroupedSections(list));
-    } else {
-      const grid = document.createElement("div");
-      grid.id = "allPlanesGrid";
-      grid.className = "grid-planes";
-      list.forEach((p) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "grid-plane-btn";
-        btn.textContent = p.samolot;
-        btn.onclick = () => selectPlane(p.samolot);
-        grid.appendChild(btn);
-      });
-      planesContainer.appendChild(grid);
-    }
-  }
+    <!-- Plane header card -->
+    <header class="plane-card">
+      <h1 class="plane-card__title">SP-ENN — Boeing 737-800</h1>
+      <span class="plane-card__livery livery-lot">LOT Polish Airlines</span>
+    </header>
 
-  function evaluateQtyStatus(qtyRaw, limitRaw) {
-    const qtyStr = String(qtyRaw || "").trim();
-    const limitStr = String(limitRaw || "").trim();
+    <!-- Section: TYŁ (AFT GALLEY) -->
+    <section class="section-card">
+      <div class="section-banner tyl">
+        <span>⬇️ TYŁ (AFT GALLEY)</span>
+      </div>
 
-    const qtyNum = parseFloat(qtyStr.replace(",", "."));
-    if (Number.isNaN(qtyNum)) {
-      return "qty-neutral";
-    }
-
-    if (!limitStr || limitStr === "-") {
-      return qtyNum > 0 ? "qty-over" : "qty-ok";
-    }
-
-    const leadMatch = limitStr.match(/^(\d+(?:[.,]\d+)?)/);
-    if (leadMatch) {
-      const limitNum = parseFloat(leadMatch[1].replace(",", "."));
-      if (!Number.isNaN(limitNum)) {
-        return qtyNum > limitNum ? "qty-over" : "qty-ok";
-      }
-    }
-
-    return "qty-ok";
-  }
-
-  function buildUnitHTML(title, qty, limitCfg, itemsRaw, sectionKey, isBufetLimit = false) {
-    const qtyStatusClass = evaluateQtyStatus(qty, limitCfg);
-    const cleanLimit = (limitCfg && limitCfg !== "-") ? limitCfg.trim() : "";
-    const isWarning = cleanLimit.toLowerCase().includes("only") || qtyStatusClass === "qty-over";
-
-    let badgeText = "";
-    if (isBufetLimit) {
-      badgeText = cleanLimit ? `Limit bufetu: ${cleanLimit}` : "Limit bufetu: brak";
-    } else {
-      badgeText = cleanLimit || "brak limitu";
-    }
-
-    const cleanQty = (qty !== undefined && qty !== null && String(qty).trim() !== "") ? String(qty).trim() : "-";
-    const qtyDisplay = cleanQty === "-" ? "-" : `${cleanQty} szt.`;
-
-    const rawTrimmed = (itemsRaw && itemsRaw !== "-") ? String(itemsRaw).trim() : "";
-    const isExplicitBrak = rawTrimmed.toLowerCase() === "brak";
-    const isZeroQty = parseFloat(cleanQty.replace(",", ".")) === 0;
-
-    let itemsHTML = "";
-    if (cleanQty === "-" && !rawTrimmed) {
-      itemsHTML = `<div class="empty-unit">Brak informacji o załadunku</div>`;
-    } else if (isExplicitBrak || (isZeroQty && !rawTrimmed)) {
-      itemsHTML = `<div class="none-unit">brak (0 szt.)</div>`;
-    } else if (!rawTrimmed) {
-      itemsHTML = `<div class="empty-unit">Brak informacji o załadunku</div>`;
-    } else {
-      const itemsList = rawTrimmed.split(";").map((s) => s.trim()).filter(Boolean);
-      itemsHTML = `<div class="checklist">` + itemsList.map((item, idx) => {
-        const id = `${sectionKey}_${idx}`;
-        return `
-          <label class="check-item" for="${id}">
-            <input type="checkbox" id="${id}" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
-            <span>${item}</span>
-          </label>
-        `;
-      }).join("") + `</div>`;
-    }
-
-    return `
       <div class="unit-block">
         <div class="unit-header">
-          <div class="unit-title">${title} — <span class="${qtyStatusClass}">${qtyDisplay}</span></div>
-          <div class="limit-tag ${isWarning ? "warning" : ""}">${isWarning ? "⚠️ " : ""}${badgeText}</div>
+          <h2 class="unit-title">Wózek 1/2 — <strong>1 szt.</strong></h2>
+          <span class="limit-badge">Limit bufetu: 1</span>
         </div>
-        ${itemsHTML}
-      </div>
-    `;
-  }
-
-  function getBadgeInfo(plane) {
-    const rawBadge = String(plane.badge || "").trim().toUpperCase();
-    if (plane._operator === "LOT") {
-      return {
-        label: rawBadge || plane.typ_samolotu || "LOT",
-        cssClass: "badge-b738"
-      };
-    }
-    const isMax8 = rawBadge.includes("MAX") || rawBadge.includes("B38M") || String(plane.samolot || "").toUpperCase().startsWith("SP-EX");
-    return {
-      label: isMax8 ? "MAX8" : "B738",
-      cssClass: isMax8 ? "badge-max8" : "badge-b738"
-    };
-  }
-
-  /* [ENTER] Определение модели самолёта Enter по данным CSV/таблицы */
-  function getEnterAircraftModel(plane) {
-    const explicitModel = String(plane.model_samolotu || plane.model || "").trim();
-    if (explicitModel && explicitModel !== "-") {
-      return explicitModel.toUpperCase();
-    }
-    const badge = String(plane.badge || "").trim().toUpperCase();
-    const reg = String(plane.samolot || "").trim().toUpperCase();
-    const isMax8 = badge.includes("MAX") || badge.includes("B38M") || reg.startsWith("SP-EX");
-    return isMax8 ? "BOEING 737-8" : "BOEING 737-800";
-  }
-
-  /* [LOT] Разбор ливреи LOT */
-  function resolveLiveryTheme(liveryRaw) {
-    const raw = String(liveryRaw || "").trim();
-    const norm = raw
-      .toUpperCase()
-      .replace(/Ł/g, "L")
-      .replace(/\s+/g, " ");
-
-    if (!norm || norm === "-" || norm === "LOT") {
-      return {
-        cssClass: "livery-lot",
-        label: raw && raw !== "-" ? raw.toUpperCase() : "LOT",
-        tinted: false
-      };
-    }
-    if (norm.includes("PEKAO")) return { cssClass: "livery-pekao", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("ITAKA")) return { cssClass: "livery-itaka", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("KROSNO")) return { cssClass: "livery-krosno", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("NIEPODLEG")) return { cssClass: "livery-niepodlegla", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("RETRO")) return { cssClass: "livery-retro", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("STAR")) return { cssClass: "livery-star", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("MAZURY")) return { cssClass: "livery-mazury", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("LUBUSKIE")) return { cssClass: "livery-lubuskie", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("FRANEK")) return { cssClass: "livery-franek", label: raw.toUpperCase(), tinted: true };
-    if (norm.includes("MORAVIA")) return { cssClass: "livery-moravia", label: raw.toUpperCase(), tinted: true };
-
-    return { cssClass: "livery-lot", label: raw.toUpperCase(), tinted: false };
-  }
-
-  function escapeHTML(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
-
-  const LOT_UWAGI_BY_ZALADUNEK = {
-    "E9A_2_PUSTE_POJEMNIKI": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "!!! Pamiętaj o 2 PUSTE POJEMNIKI",
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E7A_2PT": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E75_1WP": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E76_1WP": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E90_1WP": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E9A_1P2T": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E95_1WP": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E95_1P2T": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "E295_1WP": {
-        "grupa": "Embraer",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózek PUSTY 1/2 musi być odpowiednio oznaczony.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_V1": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_V2": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_V3": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_V4": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 208.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_Y": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_W1": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_W2": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    },
-    "Boeing_W3": {
-        "grupa": "Boeing",
-        "uwagi_ogolne": [
-            "Zawsze weryfikuj kompletność według wykazu u brygadzisty.",
-            "Przestrzeganie schematu załadunków oraz numeracji wózków jest obowiązkowe."
-        ],
-        "instrukcja_caterera": [
-            "W podwójne stanowisko wózków 1/1 ustawiamy 2 wózki 1/1 albo żadne.",
-            "Wózki 1/2 w przednim bufecie muszą być ustawione parami.",
-            "Przy nieparzystej liczbie przygotowanych wózków kierowca pobiera dodatkowy wózek pusty.",
-            "Wózki PUSTY oraz ŚMIECI 1/2 muszą być odpowiednio oznaczone.",
-            "W tylnej kuchni nie ustawia się wózków 1/2 (wyjątek SP-LVG i SP-LVH).",
-            "Wózki SkyBar 1/1 ładujemy z tyłu w stanowisko 423.",
-            "Każdy nieopisany wózek należy zabrać lub wymienić na oznaczony jako PUSTY. Wózek PUSTY może być używany do zbierania odpadów przez załogę.",
-            "Po zakończeniu lotu usuwamy WSZYSTKIE wózki z pokładu samolotu.",
-            "Kolejność wycofywania nadmiaru - 1. Pusty; 2. Duty Free; 3. Sky Bar."
-        ]
-    }
-  };
-
-  /* [LOT] Блок важных примечаний для LOT */
-  function renderLotUwagiBlock(plane) {
-    const grpKey = String(plane.grupa_zaladunku || "").trim();
-    const entry = LOT_UWAGI_BY_ZALADUNEK[grpKey];
-    if (!entry) return "";
-
-    const ogolneList = Array.isArray(entry.uwagi_ogolne) ? entry.uwagi_ogolne : [];
-    const catererList = Array.isArray(entry.instrukcja_caterera) ? entry.instrukcja_caterera : [];
-    if (!ogolneList.length && !catererList.length) return "";
-
-    const ogolneHtml = ogolneList.length
-      ? `<div class="uwagi-box"><div class="uwagi-title">Uwagi ogólne</div><ul class="uwagi-list">${ogolneList.map((txt) => `<li>${txt}</li>`).join("")}</ul></div>`
-      : "";
-
-    const catererHtml = catererList.length
-      ? `<div class="uwagi-box caterer-box"><div class="uwagi-title">Instrukcja caterera</div><ul class="uwagi-list">${catererList.map((txt) => `<li>${txt}</li>`).join("")}</ul></div>`
-      : "";
-
-    return `
-      <div class="section-card">
-        <div class="section-banner uwagi-info">
-          <span>⚠️ WAŻNA INFORMACJA</span>
-        </div>
-        ${ogolneHtml}
-        ${catererHtml}
-      </div>
-    `;
-  }
-
-  /* [LOT] Заголовок карточки борта LOT */
-  function renderLotHeaderCard(plane) {
-    const badge = getBadgeInfo(plane);
-    const liveryTheme = resolveLiveryTheme(plane.livery);
-    const badgeBlueVal = String(plane.badge_blue || "").trim();
-    const fallbackCfg = String(plane.grupa_zaladunku || plane.typ_samolotu || "").trim();
-    const cfgText = (badgeBlueVal && badgeBlueVal !== "-")
-      ? badgeBlueVal
-      : (fallbackCfg && fallbackCfg !== "-" ? fallbackCfg : "");
-
-    const tintedClass = liveryTheme.tinted ? " plane-card--tinted" : "";
-    const cfgHTML = cfgText
-      ? `<span class="plane-card__cfg">${escapeHTML(cfgText)}</span>`
-      : "";
-
-    return `
-      <div class="plane-card${tintedClass} ${liveryTheme.cssClass}">
-        <div class="plane-card__left">
-          <span class="plane-card__type">${escapeHTML(badge.label)}</span>
-          <span class="plane-card__reg">${escapeHTML(plane.samolot)}</span>
-          ${cfgHTML}
-        </div>
-        <span class="plane-card__livery">${escapeHTML(liveryTheme.label)}</span>
-      </div>
-    `;
-  }
-
-  /* [ENTER] PLANE-HEADER-CARD-V2 (ENTER) — карточка заголовка борта Enter Air */
-  function renderEnterHeaderCard(plane) {
-    const badge = getBadgeInfo(plane);
-    const aircraftModel = getEnterAircraftModel(plane);
-    return `
-      <section class="enter-card-v2" data-variant="plane-header-card-v2-enter" aria-label="${escapeHTML(plane.samolot)} ${escapeHTML(badge.label)}">
-        <span class="enter-card-v2__stripes" aria-hidden="true"></span>
-        <div class="enter-card-v2__left">
-          <span class="enter-card-v2__reg">${escapeHTML(plane.samolot)}</span>
-          <span class="enter-card-v2__code-pill">${escapeHTML(badge.label)}</span>
-        </div>
-        <span class="enter-card-v2__model-badge">${escapeHTML(aircraftModel)}</span>
-      </section>
-    `;
-  }
-
-  /* [LOT] Полная карточка борта LOT */
-  function renderLotPlaneCard(plane) {
-    const modelName = plane.model_samolotu || "LOT Polish Airlines";
-    const equipmentRaw = plane.sprzet_zawartosc || "";
-    const equipmentItems = equipmentRaw
-      .split(/[;+]/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    const hasLotEquipmentBlock = Boolean(LOT_UWAGI_BY_ZALADUNEK[String(plane.grupa_zaladunku || "").trim()]);
-
-    const equipChecklistHTML = equipmentItems.length
-      ? `<div class="checklist">` + equipmentItems.map((item, idx) => {
-          const id = `lot_eq_${idx}`;
-          return `
-            <label class="check-item" for="${id}">
-              <input type="checkbox" id="${id}" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
-              <span>${item}</span>
-            </label>
-          `;
-        }).join("") + `</div>`
-      : `<div class="empty-unit">Brak informacji o sprzęcie</div>`;
-
-    const afterCheckNoteHTML = hasLotEquipmentBlock
-      ? `<div class="unit-after-check-note">${BASKET_ICE_LINE}</div>`
-      : "";
-
-    const pzWoz11 = plane.przod_wozki_1_1_limit || "-";
-    const pzWoz12 = plane.przod_wozki_1_2_limit || "-";
-    const pzPoj = plane.przod_poj_limit || "-";
-    const pzPiec = plane.przod_piec_limit || "-";
-
-    const tyWoz11 = plane.tyl_wozki_1_1_limit || "-";
-    const tyWoz12 = plane.tyl_wozki_1_2_limit || "-";
-    const tyPoj = plane.tyl_poj_limit || "-";
-    const tyPiec = plane.tyl_piec_limit || "-";
-
-    return `
-      ${renderLotHeaderCard(plane)}
-
-      <div class="section-card">
-        <div class="section-banner przod">
-          <span>✈️ ZAWARTOŚĆ SPRZĘTU</span>
-          <span class="lot-model-sub">${modelName}</span>
-        </div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
-          <div class="kpi-box">
-            <div class="kpi-label">Wózek 1/2</div>
-            <div class="kpi-val qty-neutral">${plane.wozek_1_2 || "-"}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Pojemnik</div>
-            <div class="kpi-val qty-neutral">${plane.pojemnik || "-"}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Torba</div>
-            <div class="kpi-val qty-neutral">${plane.torba || "-"}</div>
-          </div>
-        </div>
-        <div class="unit-block">
-          <div class="unit-subtitle">Sprawdź kompletność wyposażenia</div>
-          ${equipChecklistHTML}
-          ${afterCheckNoteHTML}
+        <label class="check-row">
+          <input type="checkbox" />
+          <span>śmietnik</span>
+        </label>
+        <div class="unit-after-check-note">
+          Sprawdź zamknięcie blokady drzwi oraz stan worka przed startem.
         </div>
       </div>
 
-      <div class="section-card">
-        <div class="section-banner przod">
-          <span>⬆️ PRZÓD KONFIGURACJA</span>
+      <div class="unit-block">
+        <div class="unit-header">
+          <h2 class="unit-title">Pojemnik — <strong>2 szt.</strong></h2>
+          <span class="limit-badge">Limit bufetu: 2</span>
         </div>
-        <div class="kpi-row">
-          <div class="kpi-box">
-            <div class="kpi-label">Wózki 1/1</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzWoz11}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Wózki 1/2</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzWoz12}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Pojemniki</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPoj}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Piecyki</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${pzPiec}</div>
-          </div>
-        </div>
+        <label class="check-row">
+          <input type="checkbox" />
+          <span>kawa/herbata</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" />
+          <span>sprzęt</span>
+        </label>
       </div>
 
-      <div class="section-card">
-        <div class="section-banner tyl">
-          <span>⬇️ TYŁ KONFIGURACJA</span>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi-box">
-            <div class="kpi-label">Wózki 1/1</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyWoz11}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Wózki 1/2</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyWoz12}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Pojemniki</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPoj}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Piecyki</div>
-            <div class="kpi-val qty-neutral" style="font-size:15px;">${tyPiec}</div>
-          </div>
-        </div>
-        ${plane.uwagi ? `
-          <div class="extra-tyl-box">
-            <div class="extra-tyl-title">Uwagi</div>
-            <div style="font-size:14px;font-weight:700;color:#92400e;">${plane.uwagi}</div>
-          </div>
-        ` : ""}
+      <div class="extra-tyl-box">
+        <h3 class="extra-tyl-box__title">Dodatkowe wyposażenie — TYŁ (AFT GALLEY)</h3>
+        <label class="check-row">
+          <input type="checkbox" />
+          <span>czajniki i termosy zabezpieczone</span>
+        </label>
       </div>
 
-      ${renderLotUwagiBlock(plane)}
-
-      <div class="actions-stack">
-        <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
-          🔄 Odznacz wszystkie pozycje
-        </button>
-        <button type="button" class="home-btn" onclick="goHome(false)">
-          🏠 Powrót na stronę główną
-        </button>
+      <div class="uwagi-box">
+        <label for="uwagiTextarea">Uwagi</label>
+        <textarea id="uwagiTextarea" placeholder="Wpisz uwagi dla zmiany..."></textarea>
       </div>
-    `;
-  }
-
-  function selectPlane(code) {
-    const fullCode = code.startsWith("SP-") ? code : `SP-${code}`;
-    const plane = planesDB.find((p) => (p.samolot || "").toUpperCase() === fullCode.toUpperCase());
-
-    const inputEl = document.getElementById("planeInput");
-    const clearBtn = document.getElementById("clearBtn");
-    inputEl.value = fullCode.replace(/^SP-/i, "");
-    clearBtn.classList.add("visible");
-
-    if (!plane) {
-      selectedPlane = null;
-      renderChips(inputEl.value);
-      document.getElementById("appMain").innerHTML = `
-        <div class="empty-state">
-          <h2>Nie znaleziono: ${fullCode}</h2>
-          <p>Sprawdź poprawność liter rejestracji i spróbuj ponownie.</p>
-          <button type="button" class="home-btn" onclick="goHome(false)">🏠 Powrót na stronę główną</button>
-        </div>
-      `;
-      return;
-    }
-
-    selectedPlane = plane;
-    activeOperatorFilter = plane._operator;
-    renderChips(inputEl.value);
-
-    if (plane._operator === "LOT") {
-      document.getElementById("appMain").innerHTML = renderLotPlaneCard(plane);
-      window.scrollTo(0, 0);
-      return;
-    }
-
-    /* [ENTER] Карточка борта Enter Air */
-    const p11Class = evaluateQtyStatus(plane.przod_1_1_ilosc, plane.przod_1_1_limit);
-    const p12Class = evaluateQtyStatus(plane.przod_1_2_ilosc, plane.przod_1_2_limit);
-    const pPojClass = evaluateQtyStatus(plane.przod_poj_ilosc, plane.przod_poj_limit);
-    const pPiecClass = "qty-neutral";
-
-    const t11Class = evaluateQtyStatus(plane.tyl_1_1_ilosc, plane.tyl_1_1_limit);
-    const t12Class = evaluateQtyStatus(plane.tyl_1_2_ilosc, plane.tyl_1_2_limit);
-    const tPojClass = evaluateQtyStatus(plane.tyl_poj_ilosc, plane.tyl_poj_limit);
-    const tPiecClass = "qty-neutral";
-
-    const main = document.getElementById("appMain");
-
-    main.innerHTML = `
-      ${renderEnterHeaderCard(plane)}
-
-      <div class="section-card">
-        <div class="section-banner przod">
-          <span>⬆️ PRZÓD (FRONT GALLEY)</span>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi-box">
-            <div class="kpi-label">Wózek 1/1</div>
-            <div class="kpi-val ${p11Class}">${plane.przod_1_1_ilosc}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Wózek 1/2</div>
-            <div class="kpi-val ${p12Class}">${plane.przod_1_2_ilosc}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Pojemnik</div>
-            <div class="kpi-val ${pPojClass}">${plane.przod_poj_ilosc}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Piec</div>
-            <div class="kpi-val ${pPiecClass}">${plane.przod_piec_limit}</div>
-          </div>
-        </div>
-        ${buildUnitHTML("Wózek 1/1", plane.przod_1_1_ilosc, plane.przod_1_1_limit, plane.przod_1_1_zawartosc, "p11", true)}
-        ${buildUnitHTML("Wózek 1/2", plane.przod_1_2_ilosc, plane.przod_1_2_limit, plane.przod_1_2_zawartosc, "p12", true)}
-        ${buildUnitHTML("Pojemnik", plane.przod_poj_ilosc, plane.przod_poj_limit, plane.przod_poj_zawartosc, "ppoj", true)}
-      </div>
-
-      <div class="section-card">
-        <div class="section-banner tyl">
-          <span>⬇️ TYŁ (AFT GALLEY)</span>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi-box">
-            <div class="kpi-label">Wózek 1/1</div>
-            <div class="kpi-val ${t11Class}">${plane.tyl_1_1_ilosc}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Wózek 1/2</div>
-            <div class="kpi-val ${t12Class}">${plane.tyl_1_2_ilosc}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Pojemnik</div>
-            <div class="kpi-val ${tPojClass}">${plane.tyl_poj_ilosc}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Piec</div>
-            <div class="kpi-val ${tPiecClass}">${plane.tyl_piec_limit}</div>
-          </div>
-        </div>
-        ${buildUnitHTML("Wózek 1/1", plane.tyl_1_1_ilosc, plane.tyl_1_1_limit, plane.tyl_1_1_zawartosc, "t11", true)}
-        ${buildUnitHTML("Wózek 1/2", plane.tyl_1_2_ilosc, plane.tyl_1_2_limit, plane.tyl_1_2_zawartosc, "t12", true)}
-        ${buildUnitHTML("Pojemnik", plane.tyl_poj_ilosc, plane.tyl_poj_limit, plane.tyl_poj_zawartosc, "tpoj", true)}
-
-        <div class="extra-tyl-box">
-          <div class="extra-tyl-title">Dodatkowe / przypomnienia</div>
-          <div class="checklist">
-            <label class="check-item" for="tyl_extra_sztucce">
-              <input type="checkbox" id="tyl_extra_sztucce" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
-              <span>Sztućce w torbie papierowej</span>
-            </label>
-            <label class="check-item alert-item" for="tyl_extra_lod">
-              <input type="checkbox" id="tyl_extra_lod" onchange="this.parentElement.classList.toggle('checked', this.checked)" />
-              <span class="alert-icon">❗</span>
-              <span>Pamiętaj o pojemnik z lodem</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions-stack">
-        <button type="button" class="reset-checks-btn" onclick="selectPlane('${plane.samolot}')">
-          🔄 Odznacz wszystkie pozycje
-        </button>
-        <button type="button" class="home-btn" onclick="goHome(false)">
-          🏠 Powrót na stronę główną
-        </button>
-      </div>
-    `;
-
-    window.scrollTo(0, 0);
-  }
-
-  function syncSearchBtnSlotWidth() {
-    const searchBtn = document.getElementById("searchBtn");
-    const headerTop = document.querySelector(".header-top");
-    if (searchBtn && headerTop && searchBtn.offsetWidth > 0) {
-      headerTop.style.setProperty("--search-btn-width", `${searchBtn.offsetWidth}px`);
-    }
-  }
-
-  function initUI() {
-    const inputEl = document.getElementById("planeInput");
-    const clearBtn = document.getElementById("clearBtn");
-    const searchBtn = document.getElementById("searchBtn");
-    syncSearchBtnSlotWidth();
-
-    bindBrandButton();
-    renderChips(inputEl ? inputEl.value : "");
-    if (!selectedPlane) {
-      renderHomeGrid();
-    }
-
-    if (inputEl.dataset.bound === "1") return;
-    inputEl.dataset.bound = "1";
-
-    inputEl.addEventListener("input", () => {
-      const suffix = normalizeQuery(inputEl.value);
-      inputEl.value = suffix;
-      selectedPlane = null;
-      clearBtn.classList.toggle("visible", suffix.length > 0);
-      renderChips(suffix);
-
-      if (suffix.length === 3) {
-        const pool = getFilteredPlanes();
-        const exact = pool.find((p) => p.samolot === `SP-${suffix}`) || planesDB.find((p) => p.samolot === `SP-${suffix}`);
-        if (exact) {
-          selectPlane(exact.samolot);
-          inputEl.blur();
-        }
-      }
-    });
-
-    inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const suffix = normalizeQuery(inputEl.value);
-        if (suffix) selectPlane(`SP-${suffix}`);
-        inputEl.blur();
-      }
-    });
-
-    searchBtn.addEventListener("click", () => {
-      const suffix = normalizeQuery(inputEl.value);
-      if (suffix) {
-        selectPlane(`SP-${suffix}`);
-      } else {
-        focusSearchInput();
-      }
-    });
-
-    clearBtn.addEventListener("click", () => {
-      goHome(true);
-    });
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    bindBrandButton();
-    syncSearchBtnSlotWidth();
-  });
-  window.addEventListener("resize", syncSearchBtnSlotWidth);
-
-  loadDatabase();
-</script>
+    </section>
+  </main>
 </body>
 </html>
