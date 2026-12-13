@@ -843,11 +843,10 @@
     }
 
     .unit-after-check-note {
-      margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
       background: #fffbeb;
-      border: 1px dashed #e2e8f0;
+      border: 1px solid #fcd34d;
       color: #78350f;
       font-size: 13px;
       font-weight: 700;
@@ -1355,7 +1354,7 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
     const ty11 = pick("tyl_wozki_1_1_limit", "tył limit wózków 1/1", "tyl limit wozkow 1/1");
     const ty12 = pick("tyl_wozki_1_2_limit", "tył limit wózków 1/2", "tyl limit wozkow 1/2");
     const tyPoj = pick("tyl_poj_limit", "tył limit pojemników", "tyl limit pojemnikow");
-    const tyPiec = pick("tyl_piec_limit", "tył limit piecyków", "tył limit piecykow");
+    const tyPiec = pick("tyl_piec_limit", "tył limit piecyków", "tyl limit piecykow");
 
     return {
       ...raw,
@@ -2333,10 +2332,12 @@ SP-LRF,Dalekodystansowe,Boeing,B788,B788,B788,Boeing 787-8 Dreamliner,Franek,SP-
             <div class="kpi-val qty-neutral">${plane.torba || "-"}</div>
           </div>
         </div>
-        <div class="unit-block">
-          <div class="unit-subtitle">Sprawdź kompletność wyposażenia</div>
-          ${equipChecklistHTML}
-          ${afterCheckNoteHTML}
+        <div class="unit-blocks-group">
+          <div class="unit-block">
+            <div class="unit-subtitle">Sprawdź kompletność wyposażenia</div>
+            ${equipChecklistHTML}
+          </div>
+          ${hasLotEquipmentBlock ? `<div class="unit-block">${afterCheckNoteHTML}</div>` : ""}
         </div>
       </div>
 
