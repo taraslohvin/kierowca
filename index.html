@@ -1143,13 +1143,19 @@
       }
     }
 
-    footer {
+	footer {
       text-align: center;
       padding: 12px 16px 20px;
       font-size: 12px;
       color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.35;
     }
-  </style>
+	
+</style>
 </head>
 <body>
 
@@ -1770,13 +1776,17 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
       if (liveEnter && !liveLot) sourceLabel = `Tryb: ONLINE ENTER + ${lotFallbackSource} LOT`;
       if (!liveEnter && liveLot) sourceLabel = `Tryb: ONLINE LOT + ${enterFallbackSource} ENTER`;
 
-      setDbStatus(liveLot || liveEnter);
-      footerEl.textContent = `Zaktualizowano: ${nowStr} • ${sourceLabel} • Samolotów: ${planesDB.length} (ENTER: ${enterData.length}, LOT: ${lotData.length})`;
+		setDbStatus(liveLot || liveEnter);
+      renderFooterLines([
+        `Zaktualizowano: ${nowStr}`,
+        `Samolotów: ${planesDB.length} (ENTER: ${enterData.length}, LOT: ${lotData.length})`,
+        sourceLabel
+      ]);
       initUI();
       return;
     }
 
-    const cachedPlanes = loadFromCache();
+	const cachedPlanes = loadFromCache();
     if (cachedPlanes && cachedPlanes.length > 0) {
       planesDB = cachedPlanes;
       await loadKierunkiDataset();
@@ -1787,17 +1797,24 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
       } catch (_) {}
       const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
       const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
-      footerEl.textContent = `Ostatnia synchronizacja: ${cachedTime} • Tryb: Cache only • Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
+      renderFooterLines([
+        `Ostatnia synchronizacja: ${cachedTime}`,
+        `Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`,
+        "Tryb: Cache only"
+      ]);
       initUI();
       return;
     }
 
-    planesDB = getEmbeddedFallbackDB();
+planesDB = getEmbeddedFallbackDB();
     await loadKierunkiDataset();
     setDbStatus(false);
     const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
     const lCnt = planesDB.filter((x) => x._operator === "LOT").length;
-    footerEl.textContent = `Tryb: Offline • Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`;
+    renderFooterLines([
+      `Samolotów: ${planesDB.length} (ENTER: ${eCnt}, LOT: ${lCnt})`,
+      "Tryb: Offline"
+    ]);
     initUI();
   }
 
