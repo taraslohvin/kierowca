@@ -26,6 +26,8 @@
       --enter-silver: #abb8c3;
       /* [LOT] Фирменный цвет LOT */
       --lot-color: #252668;
+      /* [KIERUNKI] Фирменный цвет направлений */
+      --kierunki-color: #53af32;
       --przod-bg: #e0f2fe;
       --przod-border: #38bdf8;
       --przod-text: #0369a1;
@@ -277,7 +279,7 @@
 
     /* [LOT KIERUNKI] Чип направления */
     .chip.chip-kierunek {
-      background: #53af32;
+      background: var(--kierunki-color);
       color: #ffffff;
       border-color: rgba(220, 252, 231, 0.6);
     }
@@ -367,7 +369,7 @@
       padding: 14px 22px;
       font-size: 16px;
       font-weight: 800;
-      background: #53af32;
+      background: var(--kierunki-color);
       color: #ffffff;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
@@ -1033,45 +1035,70 @@
       font-weight: 600;
     }
 
+    /* =========================================================
+       ЕДИНЫЙ СТИЛЬ НИЖНИХ КНОПОК НАВИГАЦИИ (КАК В КАРТОЧКЕ LOT)
+       ========================================================= */
     .actions-stack {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: 18px;
       margin-bottom: 24px;
     }
 
-    .reset-checks-btn {
+    .reset-checks-btn,
+    .home-btn,
+    .kierunki-btn {
       width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
       font-size: 14px;
-      font-weight: 700;
-      padding: 13px;
+      line-height: 1.25;
+      padding: 13px 16px;
       border-radius: 12px;
       cursor: pointer;
       touch-action: manipulation;
+      transition: transform 0.1s ease, filter 0.12s ease, background 0.12s ease;
+    }
+
+    .reset-checks-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .reset-checks-btn:active {
       background: #e2e8f0;
+      transform: scale(0.99);
     }
 
     .home-btn {
-      width: 100%;
       background: var(--primary);
       border: 1px solid var(--primary);
       color: #ffffff;
-      font-size: 14px;
       font-weight: 800;
-      padding: 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      touch-action: manipulation;
     }
 
     .home-btn:active {
       background: #1e293b;
+      transform: scale(0.99);
+    }
+
+    .kierunki-btn {
+      background: var(--kierunki-color);
+      border: 1px solid var(--kierunki-color);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .kierunki-btn:active {
+      filter: brightness(0.93);
+      transform: scale(0.99);
     }
 
     .uwagi-box {
@@ -1776,7 +1803,7 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
       if (liveEnter && !liveLot) sourceLabel = `Tryb: ONLINE ENTER + ${lotFallbackSource} LOT`;
       if (!liveEnter && liveLot) sourceLabel = `Tryb: ONLINE LOT + ${enterFallbackSource} ENTER`;
 
-		setDbStatus(liveLot || liveEnter);
+      setDbStatus(liveLot || liveEnter);
       renderFooterLines([
         `Zaktualizowano: ${nowStr}`,
         `Samolotów: ${planesDB.length} (ENTER: ${enterData.length}, LOT: ${lotData.length})`,
@@ -1786,7 +1813,7 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
       return;
     }
 
-	const cachedPlanes = loadFromCache();
+    const cachedPlanes = loadFromCache();
     if (cachedPlanes && cachedPlanes.length > 0) {
       planesDB = cachedPlanes;
       await loadKierunkiDataset();
@@ -1806,7 +1833,7 @@ I;;Charter SH;Tak;Tak;Tak;Nie;`;
       return;
     }
 
-planesDB = getEmbeddedFallbackDB();
+    planesDB = getEmbeddedFallbackDB();
     await loadKierunkiDataset();
     setDbStatus(false);
     const eCnt = planesDB.filter((x) => x._operator === "ENTER").length;
@@ -1819,22 +1846,22 @@ planesDB = getEmbeddedFallbackDB();
   }
   
   function renderFooterLines(lines) {
-  const footerEl = document.getElementById("footerInfo");
-  if (!footerEl) return;
+    const footerEl = document.getElementById("footerInfo");
+    if (!footerEl) return;
 
-  const safeEscape = typeof escapeHTML === "function"
-    ? escapeHTML
-    : (val) => String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    const safeEscape = typeof escapeHTML === "function"
+      ? escapeHTML
+      : (val) => String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
 
-  footerEl.innerHTML = (Array.isArray(lines) ? lines : [])
-    .filter(Boolean)
-    .map((line) => `<div>${safeEscape(line)}</div>`)
-    .join("");
-	}
+    footerEl.innerHTML = (Array.isArray(lines) ? lines : [])
+      .filter(Boolean)
+      .map((line) => `<div>${safeEscape(line)}</div>`)
+      .join("");
+  }
 
   function loadFromCache() {
     try {
@@ -1847,7 +1874,7 @@ planesDB = getEmbeddedFallbackDB();
     }
   }
 
-function normalizeQuery(raw) {
+  function normalizeQuery(raw) {
     let q = String(raw || "").toUpperCase().replace(/[^A-Z0-9+\-\s]/g, "");
     if (activeKierunekMode) {
       return q;
@@ -2158,7 +2185,7 @@ function normalizeQuery(raw) {
     const eCount = planesDB.filter((p) => p._operator === "ENTER").length;
     const lCount = planesDB.filter((p) => p._operator === "LOT").length;
 
-if (!activeOperatorFilter) {
+    if (!activeOperatorFilter) {
       main.innerHTML = `
         <div class="empty-state">
           <h2>Wybierz linię lotniczą</h2>
@@ -2182,21 +2209,21 @@ if (!activeOperatorFilter) {
     const enterInactiveClass = activeOperatorFilter === "ENTER" ? "" : " is-inactive";
     const lotInactiveClass = activeOperatorFilter === "LOT" ? "" : " is-inactive";
 
-	const bottomButtons = activeOperatorFilter === "LOT"
+    const bottomButtons = activeOperatorFilter === "LOT"
       ? `
-        <div class="actions-stack" style="margin-top:18px;margin-bottom:0;">
-          <button type="button" class="home-btn" onclick="openKierunkiMode()">🧭 Zobacz listę kierunków</button>
-          <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+        <div class="actions-stack">
+          <button type="button" class="kierunki-btn" onclick="openKierunkiMode()">✈ Zobacz listę kierunków</button>
+          <button type="button" class="home-btn" onclick="goHome(false)">🏠 Powrót na stronę główną</button>
         </div>
       `
       : `
-        <div class="actions-stack" style="margin-top:18px;margin-bottom:0;">
-          <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+        <div class="actions-stack">
+          <button type="button" class="home-btn" onclick="goHome(false)">🏠 Powrót na stronę główną</button>
         </div>
       `;
 
     main.innerHTML = `
-      <div class="empty-state" style="padding-top:16px;">
+      <div class="empty-state" style="padding-top:16px;padding-bottom:0;">
         <h2>${activeLabel}</h2>
         <p>Wpisz 3 ostatnie litery rejestracji w wyszukiwarkę, lub wybierz samolot z paska na górze albo poniżej.</p>
         <div class="airline-selector" style="margin-bottom:14px;">
@@ -2204,8 +2231,8 @@ if (!activeOperatorFilter) {
           <button type="button" class="airline-pick-btn lot${lotInactiveClass}" onclick="setOperatorFilter('LOT')">LOT (${lCount})</button>
         </div>
         <div id="planesContainer"></div>
-        ${bottomButtons}
       </div>
+      ${bottomButtons}
     `;
 
     const planesContainer = document.getElementById("planesContainer");
@@ -2278,14 +2305,14 @@ if (!activeOperatorFilter) {
     }).join("");
 
     main.innerHTML = `
-      <div class="empty-state" style="padding-top:16px;">
+      <div class="empty-state" style="padding-top:16px;padding-bottom:0;">
         <h2>Kierunki / Magazyny (${kierunkiDB.length})</h2>
         <p>Wybierz kierunek z listy lub wpisz nazwę trasy w wyszukiwarkę.</p>
         <div style="text-align:left;">${groupsHtml}</div>
-        <div class="actions-stack" style="margin-top:18px;">
-          <button type="button" class="home-btn" onclick="goToLotSection()">✈️ Przejdź do sekcji LOT</button>
-          <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
-        </div>
+      </div>
+      <div class="actions-stack">
+        <button type="button" class="reset-checks-btn" onclick="goToLotSection()">✈️ Przejdź do sekcji LOT</button>
+        <button type="button" class="home-btn" onclick="goHome(false)">🏠 Powrót na stronę główną</button>
       </div>
     `;
   }
@@ -2336,9 +2363,9 @@ if (!activeOperatorFilter) {
     document.getElementById("appMain").innerHTML = `
       ${renderKierunekSectionCard(k, "kr_single")}
       <div class="actions-stack">
-        <button type="button" class="reset-checks-btn" onclick="openKierunkiMode()">⬅️ Pełna lista kierunków</button>
-        <button type="button" class="home-btn" onclick="goToLotSection()">✈️ Przejdź do sekcji LOT</button>
-        <button type="button" class="reset-checks-btn" onclick="goHome(false)">🏠 Przejdź na stronę główną</button>
+        <button type="button" class="kierunki-btn" onclick="openKierunkiMode()">✈ Zobacz listę kierunków</button>
+        <button type="button" class="reset-checks-btn" onclick="goToLotSection()">✈️ Przejdź do sekcji LOT</button>
+        <button type="button" class="home-btn" onclick="goHome(false)">🏠 Powrót na stronę główną</button>
       </div>
     `;
     window.scrollTo(0, 0);
@@ -3019,9 +3046,11 @@ if (!activeOperatorFilter) {
       updateSearchPlaceholder();
       renderChips(inputEl ? inputEl.value : "");
       document.getElementById("appMain").innerHTML = `
-        <div class="empty-state">
+        <div class="empty-state" style="padding-bottom:0;">
           <h2>Nie znaleziono: ${fullCode}</h2>
           <p>Sprawdź poprawność liter rejestracji i spróbuj ponownie.</p>
+        </div>
+        <div class="actions-stack">
           <button type="button" class="home-btn" onclick="goHome(false)">🏠 Powrót na stronę główną</button>
         </div>
       `;
