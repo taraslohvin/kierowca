@@ -352,19 +352,19 @@
     }
 
     .list-buttons-divider {
-      height: 1px;
-      background: #e2e8f0;
+      height: 3px;
+      background: #ffffff;
       border-radius: 999px;
       margin: 14px 0 14px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     .category-model-header {
-      text-align: right;
+      text-align: left;
       font-size: 13px;
       font-weight: 800;
-      color: #64748b;
-      margin: 12px 10px 12px;
+      color: var(--primary);
+      margin: 12px 2px 6px;
       letter-spacing: 0.2px;
     }
 
@@ -2153,11 +2153,6 @@ C;C2;ZRH;Tak;Tak;Tak;Nie;`;
       modelMap.forEach((planesArr, modelName) => {
         const modelBlock = document.createElement("div");
         modelBlock.className = "lot-model-block";
-
-        const leftAboveModel = document.createElement("div");
-        leftAboveModel.className = "category-model-header";
-        leftAboveModel.textContent = modelName;
-        modelBlock.appendChild(leftAboveModel);
 
         const modelLabel = document.createElement("div");
         modelLabel.className = "lot-model-label";
