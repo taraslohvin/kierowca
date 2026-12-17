@@ -1640,7 +1640,7 @@ C;C2;ZRH;Tak;Tak;Tak;Nie;`;
     const headers = rows[0].map((h) => h.trim().toLowerCase());
     return rows
       .slice(1)
-      .filter((r) => r.length > 1 && r[0])
+      .filter((r) => r.length > 1 && r.some((cell) => String(cell).trim() !== ''))
       .map((r) => {
         const obj = {};
         headers.forEach((h, idx) => {
